@@ -272,6 +272,26 @@ const TERMOS = [
     exemploGlosa: 'EU-POWERPOINT-USAR-FAZER-APRESENTAÇÃO'
   },
   {
+    id: 'app',
+    termo: 'Aplicativo',
+    categoria: 'Software',
+    video: '/videos/app.mp4',
+    imagem: '/images/app.png',
+    descricao: 'Programa com função específica instalado no computador ou no celular.',
+    exemploPt: '',
+    exemploGlosa: ''
+  },
+  {
+    id: 'sistema-operacional',
+    termo: 'Sistema Operacional',
+    categoria: 'Software',
+    video: '/videos/sistema-operacional.mp4',
+    imagem: '/images/sistema-operacional.png',
+    descricao: 'Programa que gerencia os recursos do computador e permite a execução de outros programas.',
+    exemploPt: '',
+    exemploGlosa: ''
+  },
+  {
     id: 'algoritmo',
     termo: 'Algoritmo',
     categoria: 'Programação',
