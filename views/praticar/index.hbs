@@ -186,16 +186,26 @@
   </div>
 
   <div id="quizScreen" class="quiz-card quiz-screen">
-    <div class="quiz-header">
-      <div>
-        <button class="btn-back" type="button" onclick="voltarParaSelecao()"><i class="fa-solid fa-arrow-left"></i>
-          Voltar à Seleção</button>
-        <div class="quiz-header-info">
-          <span class="category-tag" id="qCategory">HARDWARE</span>
-          <h2 id="qTitle" tabindex="-1">Pergunta 1 de 1</h2>
-        </div>
+    <!-- Barra superior em uma única linha: Voltar | progresso | Pergunta X de Y -->
+    <div class="quiz-progress-header">
+      <button class="quiz-back" type="button" onclick="voltarParaSelecao()">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M15 10H5m4-4-4 4 4 4" />
+        </svg>
+        <span>Voltar</span>
+      </button>
+
+      <div class="quiz-progress" id="quizProgress" role="progressbar" aria-label="Progresso do quiz"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="quiz-progress-fill" id="quizProgressFill"></span>
       </div>
+
+      <span class="quiz-counter" id="qCounter">Pergunta 1 de 1</span>
     </div>
+
+    <h2 class="quiz-question-title" id="qTitle" tabindex="-1">Qual termo de
+      <span class="quiz-area">Hardware</span> está sendo sinalizado?</h2>
 
     <div class="quiz-body-grid">
       <div class="quiz-media-col">
@@ -207,16 +217,14 @@
             <span>Vídeo do sinal em breve</span>
           </div>
         </div>
-        <p class="quiz-media-hint">Assista ao vídeo e selecione o termo correspondente:</p>
       </div>
 
       <div class="quiz-options-col">
-        <h3 class="options-title">Qual é a resposta correta?</h3>
         <div class="options-list" id="optionsContainer"></div>
-        <span id="qFeedback" hidden></span>
-        <button id="qAvancar" class="btn btn-primary pratica-avancar" type="button"
-          aria-describedby="qFeedback" onclick="avancarPergunta()" hidden>
-          <span id="qAvancarTexto">Avançar</span>
+        <p class="quiz-feedback" id="qFeedback" role="status" aria-live="polite" hidden></p>
+        <button id="qConfirmar" class="btn btn-primary pratica-avancar" type="button"
+          aria-describedby="qFeedback" data-modo="confirmar" onclick="avancarPergunta()" disabled>
+          <span id="qAcaoTexto">Confirmar</span>
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M4 10h11m-5-5 5 5-5 5"/>
@@ -226,24 +234,68 @@
     </div>
 
     <div id="resultPanel" class="result-panel">
-      <span class="result-icon"><i class="fa-solid fa-flag-checkered"></i></span>
-      <h3 class="result-title">Quiz concluído!</h3>
-      <div class="result-stats">
-        <div class="result-stat result-stat-acertos">
-          <span class="result-num" id="resultAcertos">0</span>
-          <span class="result-label"><i class="fa-solid fa-check"></i> Acertos</span>
+      <!-- Coluna esquerda: conquista + ações -->
+      <div class="result-col result-col-info">
+        <div class="result-hero">
+          <span class="result-badge" id="resultIcon" aria-hidden="true">
+            <i class="fa-solid fa-trophy"></i>
+          </span>
+          <h3 class="result-title" id="resultTitle">Quiz concluído!</h3>
+          <p class="result-subtitle" id="resultSubtitle">Veja como você se saiu nesta rodada.</p>
         </div>
-        <div class="result-stat result-stat-erros">
-          <span class="result-num" id="resultErros">0</span>
-          <span class="result-label"><i class="fa-solid fa-xmark"></i> Erros</span>
+
+        <div class="result-actions">
+          <button class="btn btn-primary result-btn" type="button" onclick="iniciarQuiz(categoriaAtual)">
+            <i class="fa-solid fa-rotate-right"></i> Refazer Quiz
+          </button>
+          <button class="btn btn-outline result-btn" type="button" onclick="voltarParaSelecao()">
+            <i class="fa-solid fa-arrow-left"></i> Voltar às Áreas
+          </button>
         </div>
       </div>
-      <p class="result-pct" id="resultPct"></p>
-      <div class="result-actions">
-        <button class="btn-card-start" type="button" onclick="iniciarQuiz(categoriaAtual)"><i
-            class="fa-solid fa-rotate-right"></i> Tentar de novo</button>
-        <button class="btn-card-consult" type="button" onclick="voltarParaSelecao()"><i
-            class="fa-solid fa-arrow-left"></i> Voltar à seleção</button>
+
+      <!-- Coluna direita: desempenho e métricas -->
+      <div class="result-col result-col-metricas">
+        <div class="result-destaque">
+          <div class="result-anel" role="img" aria-label="Aproveitamento da rodada">
+            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="resultAnelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#7a05e0" />
+                  <stop offset="45%" stop-color="#d234a2" />
+                  <stop offset="100%" stop-color="#fca32b" />
+                </linearGradient>
+              </defs>
+              <circle class="result-anel-trilho" cx="60" cy="60" r="52"></circle>
+              <circle class="result-anel-valor" id="resultAnelValor" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="result-anel-centro">
+              <strong id="resultPercentual">0%</strong>
+            </div>
+          </div>
+
+          <div class="result-placar">
+            <strong id="resultPontuacao">0/0</strong>
+            <span>placar</span>
+          </div>
+        </div>
+
+        <div class="result-stats">
+          <div class="result-stat result-stat-acertos">
+            <span class="result-stat-icone"><i class="fa-solid fa-circle-check"></i></span>
+            <div class="result-stat-info">
+              <span class="result-num" id="resultAcertos">0</span>
+              <span class="result-label">Acertos</span>
+            </div>
+          </div>
+          <div class="result-stat result-stat-erros">
+            <span class="result-stat-icone"><i class="fa-solid fa-circle-xmark"></i></span>
+            <div class="result-stat-info">
+              <span class="result-num" id="resultErros">0</span>
+              <span class="result-label">Erros</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

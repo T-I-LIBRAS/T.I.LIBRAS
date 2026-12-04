@@ -29,10 +29,10 @@ const paginas = [
     urls: ['/home.html'],
     view: 'home/index',
     title: 'T.I Libras - Início',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/home.css?v=2'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/home.css?v=5'],
     // termos.js entra aqui para o "Progresso total" saber quantos termos existem
     headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/home.js?v=4']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/home.js?v=7']
   },
   {
     urls: ['/perfil.html'],
@@ -49,18 +49,18 @@ const paginas = [
     title: 'T.I Libras - Quiz Prático',
     // Aqui o Font Awesome vem DEPOIS do CSS do site (era assim no <head> original).
     // quiz.css também é carregado porque as duas páginas de quiz dividem .quiz-card e .quiz-header.
-    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=2', '/stylesheets/quiz.css', FONT_AWESOME_6_5_2],
+    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=3', '/stylesheets/quiz.css?v=10', FONT_AWESOME_6_5_2],
     headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=58']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=64']
   },
   {
     urls: ['/quiz.html'],
     view: 'quiz/index',
     title: 'T.I. Libras - Quiz Interativo',
     // Sem Font Awesome (como no original). praticar.css entra porque quiz-card/quiz-header estão definidos nele também.
-    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=2', '/stylesheets/quiz.css'],
+    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=3', '/stylesheets/quiz.css?v=10'],
     headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=50']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=51']
   },
   {
     urls: ['/ficha-tecnica.html'],

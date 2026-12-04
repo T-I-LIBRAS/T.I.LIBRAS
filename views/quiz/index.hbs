@@ -1,8 +1,23 @@
 <app-header></app-header>
 
 <div class="quiz-top-bar">
-  <span id="quizBreadcrumb">Hardware · Questão 1 de 1</span>
-  <span id="quizPercent">0% concluído</span>
+  <div class="quiz-top-bar-inner quiz-progress-header">
+    <a class="quiz-back" href="praticar.html">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M15 10H5m4-4-4 4 4 4" />
+      </svg>
+      <span>Voltar</span>
+    </a>
+    <div class="quiz-top-meta">
+      <span id="quizBreadcrumb">Hardware · Questão 1 de 1</span>
+      <span id="quizPercent">0% concluído</span>
+    </div>
+  </div>
+  <div class="quiz-progress" id="quizProgress" role="progressbar" aria-label="Progresso do quiz"
+    aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="quiz-progress-fill" id="quizProgressFill"></span>
+  </div>
 </div>
 
 <div class="container quiz-container">

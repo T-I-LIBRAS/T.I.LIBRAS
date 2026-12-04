@@ -13,6 +13,37 @@
     if (valor) valor.textContent = `${percentual}%`;
   }
 
+  // Subtítulo do banner com uma frase curta baseada no progresso real do aluno.
+  function atualizarSubtitulo() {
+    const el = document.getElementById('homeSubtitulo');
+    if (!el) return;
+
+    const resumo = window.Ofensiva && typeof window.Ofensiva.resumo === 'function'
+      ? window.Ofensiva.resumo()
+      : { atual: 0 };
+    const dias = Number(resumo.atual) || 0;
+    const quizzes = window.Progresso && typeof window.Progresso.quizzesConcluidos === 'function'
+      ? window.Progresso.quizzesConcluidos().length
+      : 0;
+
+    if (dias > 0) {
+      el.textContent = `Você pratica há ${dias} ${dias === 1 ? 'dia' : 'dias seguidos'}. Continue mantendo o ritmo!`;
+      return;
+    }
+
+    if (quizzes === 1) {
+      el.textContent = 'Você já completou 1 quiz. Que tal praticar hoje para iniciar uma nova sequência?';
+      return;
+    }
+
+    if (quizzes > 1) {
+      el.textContent = `Você já completou ${quizzes} quizzes. Que tal praticar hoje para iniciar uma nova sequência?`;
+      return;
+    }
+
+    el.textContent = 'Pronto para começar? Escolha uma área e dê seu primeiro passo em Libras hoje.';
+  }
+
   function renderizarOfensiva() {
     const semanaEl = document.getElementById('streakSemana');
     if (!semanaEl || !window.Ofensiva || typeof window.Ofensiva.resumo !== 'function') return;
@@ -20,11 +51,10 @@
     const resumo = window.Ofensiva.resumo();
     const diasEl = document.getElementById('streakDias');
     const rotuloEl = document.getElementById('streakDiasLabel');
-    const statusEl = document.getElementById('streakStatus');
     const chama = document.getElementById('streakFlame');
 
     if (diasEl) diasEl.textContent = String(resumo.atual);
-    if (rotuloEl) rotuloEl.textContent = resumo.atual === 1 ? 'dia de ofensiva' : 'dias de ofensiva';
+    if (rotuloEl) rotuloEl.textContent = resumo.atual === 1 ? 'dia' : 'dias';
     if (chama) chama.classList.toggle('ativa', resumo.ativoHoje);
 
     semanaEl.innerHTML = resumo.semana
@@ -37,16 +67,6 @@
         return `<span class="${classes.join(' ')}" role="listitem" title="${etiqueta}" aria-label="${etiqueta}">${dia.letra}</span>`;
       })
       .join('');
-
-    if (statusEl) {
-      if (resumo.atual === 0) {
-        statusEl.textContent = 'Faça uma atividade hoje e comece sua ofensiva!';
-      } else if (resumo.ativoHoje) {
-        statusEl.textContent = 'Ofensiva ativa hoje! Continue assim.';
-      } else {
-        statusEl.textContent = 'Estude hoje para manter sua ofensiva!';
-      }
-    }
   }
 
   function escapar(texto) {
@@ -106,19 +126,25 @@
     const percentual = window.Progresso.percentualGeral();
     mostrarProgresso(percentual === null ? 0 : percentual);
     mostrarUltimaAtividade();
+    atualizarSubtitulo();
   }
 
   window.addEventListener('auth-changed', () => {
     atualizarSaudacao();
     renderizarOfensiva();
+    atualizarSubtitulo();
     atualizarEstatisticas();
   });
   window.addEventListener('progresso-carregado', atualizarEstatisticas);
-  window.addEventListener('ofensiva-atualizada', renderizarOfensiva);
+  window.addEventListener('ofensiva-atualizada', () => {
+    renderizarOfensiva();
+    atualizarSubtitulo();
+  });
 
   document.addEventListener('DOMContentLoaded', () => {
     atualizarSaudacao();
     renderizarOfensiva();
+    atualizarSubtitulo();
     atualizarEstatisticas();
   });
 

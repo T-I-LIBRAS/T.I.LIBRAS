@@ -6,9 +6,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/monitor.mp4',
     imagem: '/images/monitor.avif',
-    descricao: 'Dispositivo de saída que exibe a interface visual do computador.',
-    exemploPt: 'O monitor exibe a imagem em alta definição.',
-    exemploGlosa: 'MONITOR MOSTRAR IMAGEM BONITO'
+    descricao: 'É um dispositivo de saída de dados que exibe informações textuais e visuais geradas por um computador.',
+    exemploPt: 'O monitor não está funcionando',
+    exemploGlosa: 'MONITOR-FUNCIONAR-NÃO'
   },
   {
     id: 'mouse',
@@ -16,9 +16,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/mouse.mp4',
     imagem: '/images/mouse.jpg',
-    descricao: 'Periférico de entrada usado para mover o ponteiro na tela.',
-    exemploPt: 'Clique com o botão direito do mouse.',
-    exemploGlosa: 'MOUSE APONTAR CLICAR TELA'
+    descricao: 'É um dispositivo periférico de entrada usado para controlar o cursor ou a seta na tela do computador.',
+    exemploPt: 'O mouse está em cima da mesa',
+    exemploGlosa: 'MESA-MOUSE-BONITO'
   },
   {
     id: 'teclado',
@@ -26,9 +26,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/teclado.mp4',
     imagem: '/images/teclado.jpg',
-    descricao: 'Periférico de entrada com teclas para digitação de texto e comandos.',
-    exemploPt: 'Estou digitando o código no teclado.',
-    exemploGlosa: 'TECLADO DIGITAR RÁPIDO CÓDIGO'
+    descricao: 'O teclado é um periférico de entrada usado para enviar comandos e dados para o computador.',
+    exemploPt: 'O teclado é velho',
+    exemploGlosa: 'TECLADO-VELHO'
   },
   {
     id: 'fone-de-ouvido',
@@ -36,9 +36,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/fone.mp4',
     imagem: '/images/fone-de-ouvido.avif',
-    descricao: 'Dispositivo de áudio individual colocado nas orelhas.',
-    exemploPt: 'Coloque os fones de ouvido para ouvir a aula.',
-    exemploGlosa: 'FONE ORELHA OUVIR AULA'
+    descricao: 'É um dispositivo eletroacústico projetado para ser usado próximo ou dentro dos ouvidos, permitindo a audição privada de áudio (música, chamadas, vídeos) a partir de um aparelho conectado.',
+    exemploPt: 'Esse fone de ouvido tem um áudio bom.',
+    exemploGlosa: 'FONE-BOM'
   },
   {
     id: 'microfone',
@@ -46,9 +46,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/microfone.mp4',
     imagem: '/images/microfone.jpg',
-    descricao: 'Equipamento que capta ondas sonoras e as converte em sinal elétrico.',
-    exemploPt: 'O microfone está mudo na reunião.',
-    exemploGlosa: 'MICROFONE FALAR SOM ENTAR'
+    descricao: 'Dispositivo de entrada que capta ondas sonoras e as converte em sinais elétricos ou digitais para o computador.',
+    exemploPt: 'Esse microfone é via bluetooth',
+    exemploGlosa: 'MICROFONE-ESSE-BLUETOOTH FIO TER-NÃO'
   },
   {
     id: 'webcam',
@@ -56,9 +56,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/webcam.mp4',
     imagem: '/images/webcam.jpg',
-    descricao: 'Câmera de vídeo conectada ao computador para transmissões ao vivo.',
-    exemploPt: 'Ligue a webcam para a videochamada.',
-    exemploGlosa: 'WEBCAM MOSTRAR ROSTO REUNIÃO'
+    descricao: 'Câmera de vídeo conectada ao computador utilizada para capturar imagens e realizar videochamadas ou gravações.',
+    exemploPt: 'A webcam está suja',
+    exemploGlosa: 'WEBCAM-SUJA'
   },
   {
     id: 'impressora',
@@ -66,9 +66,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/impressora.mp4',
     imagem: '/images/impressora.jpg',
-    descricao: 'Dispositivo que imprime documentos em papel.',
-    exemploPt: 'A impressora precisa de mais papel.',
-    exemploGlosa: 'IMPRESSORA PAPEL SAIR TEXTO'
+    descricao: 'Dispositivo periférico de saída que transfere dados digitais (textos, imagens ou modelos 3D) de um computador ou celular para um suporte físico.',
+    exemploPt: 'Falta tinta na impressora',
+    exemploGlosa: 'TINTA-IMPRESSORA - TINTA FALTAR'
   },
   {
     id: 'placa-mae',
@@ -76,9 +76,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/placa-mae.mp4',
     imagem: '/images/placa-mae.jpg',
-    descricao: 'Placa principal que conecta e interliga todos os componentes do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'É a principal placa de circuito impresso de um computador, responsável por conectar e unir todas as peças do sistema.',
+    exemploPt: 'A placa mãe está com defeito',
+    exemploGlosa: 'PLACA-MÃE-DEFEITO'
   },
   {
     id: 'memoria-ram',
@@ -86,9 +86,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/memoria-ram.mp4',
     imagem: '/images/memoria-ram.jpg',
-    descricao: 'Memória volátil que guarda temporariamente os dados em uso pelo sistema.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'A Memória RAM (Random Access Memory ou Memória de Acesso Aleatório) é a memória de trabalho do computador e do notebook, onde o sistema guarda temporariamente os dados e programas que estão sendo usados naquele momento, para o processador ter um acesso ultrarrápido.',
+    exemploPt: 'Tem que trocar a memória RAM',
+    exemploGlosa: 'RAM-TROCAR PRECISAR'
   },
   {
     id: 'fonte-de-alimentacao',
@@ -96,9 +96,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/fonte.mp4',
     imagem: '/images/fonte-de-alimentacao.jpg',
-    descricao: 'Componente que converte a energia da tomada nas tensões usadas pelo computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Componente que fornece energia elétrica aos componentes do computador.',
+    exemploPt: 'Parafusar a fonte de alimentação',
+    exemploGlosa: 'FONTE-DE-ALIMENTAÇÃO-PARAFUSO USAR APERTAR'
   },
   {
     id: 'hd',
@@ -106,9 +106,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/hd.mp4',
     imagem: '/images/hd.webp',
-    descricao: 'Disco rígido magnético usado para armazenar arquivos de forma permanente.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Dispositivo de armazenamento que utiliza discos magnéticos para guardar dados.',
+    exemploPt: 'O HD tem um terabyte.',
+    exemploGlosa: 'HD-TERABYTE-UM TER'
   },
   {
     id: 'ssd',
@@ -116,9 +116,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/ssd.mp4',
     imagem: '/images/ssd.jpg',
-    descricao: 'Unidade de armazenamento em estado sólido, mais rápida e silenciosa que o HD.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Dispositivo de armazenamento que utiliza memória flash para guardar dados.',
+    exemploPt: 'O SSD é mais rápido que o HD.',
+    exemploGlosa: 'SSD-MAIS-RÁPIDO-DO QUE HD'
   },
   {
     id: 'processador',
@@ -126,9 +126,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/processador.mp4',
     imagem: '/images/processador.jpg',
-    descricao: 'Chip que executa as instruções e processa os dados do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Componente responsável por executar instruções e realizar cálculos no computador.',
+    exemploPt: 'O processador está trabalhando muito.',
+    exemploGlosa: 'PROCESSADOR-TRABALHAR-MUITO'
   },
   {
     id: 'gabinete',
@@ -136,9 +136,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/gabinete.mp4',
     imagem: '/images/gabinete.jpg',
-    descricao: 'Estrutura que abriga e protege os componentes internos do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Estrutura que abriga e protege os principais componentes internos do computador.',
+    exemploPt: 'O gabinete protege as peças do computador',
+    exemploGlosa: 'GABINETE-PROTEGER-PEÇAS-COMPUTADOR'
   },
   {
     id: 'laptop',
@@ -146,9 +146,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/laptop.mp4',
     imagem: '/images/laptop.jpg',
-    descricao: 'Computador portátil que reúne tela, teclado e bateria em uma única peça.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Computador portátil que reúne tela, teclado, processamento e outros componentes em um único equipamento.',
+    exemploPt: 'Meu laptop é pequeno',
+    exemploGlosa: 'MEU-LAPTOP MEU-PEQUENO'
   },
   {
     id: 'cooler',
@@ -156,9 +156,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/cooler.mp4',
     imagem: '/images/cooler.jpg',
-    descricao: 'Ventilador responsável por resfriar os componentes internos do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Componente responsável por ajudar a retirar o calor dos componentes do computador.',
+    exemploPt: 'O cooler ajuda a resfriar o processador.',
+    exemploGlosa: 'COOLER-PROCESSADOR-RESFRIAR-AJUDAR'
   },
   {
     id: 'pendrive',
@@ -166,9 +166,9 @@ const TERMOS = [
     categoria: 'Hardware',
     video: '/videos/pendrive.mp4',
     imagem: '/images/pendrive.jpg',
-    descricao: 'Dispositivo removível de armazenamento conectado pela porta USB.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Dispositivo portátil de armazenamento que utiliza memória flash para guardar e transportar arquivos.',
+    exemploPt: 'Salvei o arquivo no pendrive',
+    exemploGlosa: 'ARQUIVO-PENDRIVE-SALVAR'
   },
   {
     id: 'linux',
@@ -176,9 +176,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/linux.mp4',
     imagem: '/images/linux.png',
-    descricao: 'Sistema operacional de código aberto bastante utilizado por desenvolvedores.',
-    exemploPt: 'Aprendemos a usar o terminal no Linux.',
-    exemploGlosa: 'LINUX SISTEMA LIVRE CÓDIGO'
+    descricao: 'O Linux é um sistema operacional (SO) gratuito e de código aberto que oferece segurança e flexibilidade. Linux é amplamente usado por profissionais de TI para gerenciar diversos tipos de sistemas em computadores, servidores, celulares e outros dispositivos.',
+    exemploPt: 'O Linux é um sistema operacional gratuito.',
+    exemploGlosa: 'LINUX-SISTEMA-OPERACIONAL GRATUITO'
   },
   {
     id: 'windows',
@@ -186,9 +186,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/windows.mp4',
     imagem: '/images/windows.png',
-    descricao: 'Sistema operacional desenvolvido pela empresa Microsoft.',
-    exemploPt: 'O Windows atualizou ontem à noite.',
-    exemploGlosa: 'WINDOWS SISTEMA JANELAS POPULAR'
+    descricao: 'O Microsoft Windows é a principal família de sistemas operacionais para computadores e dispositivos desenvolvida pela Microsoft. Ele gerencia todo o hardware e os programas do seu PC, oferecendo uma interface visual prática para o uso diário.',
+    exemploPt: 'O Windows é um sistema operacional muito utilizado.',
+    exemploGlosa: 'WINDOWS-SISTEMA-OPERACIONAL-MUITO-USADO SEMPRE'
   },
   {
     id: 'office',
@@ -196,9 +196,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/office.mp4',
     imagem: '/images/office.avif',
-    descricao: 'Pacote de programas de escritório para textos, planilhas e apresentações.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O Microsoft 365 (antigo Office 365) é um serviço de assinatura da Microsoft que reúne aplicativos de produtividade e ferramentas de computação em nuvem.',
+    exemploPt: 'O Office é usado para fazer trabalhos e documentos.',
+    exemploGlosa: 'OFFICE-USAR-FAZER-TRABALHO-DOCUMENTO'
   },
   {
     id: 'aplicativo',
@@ -206,9 +206,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/aplicativo.mp4',
     imagem: '/images/aplicativo.png',
-    descricao: 'Programa com função específica instalado no computador ou no celular.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Aplicativo é um programa de computador ou celular feito para ajudar você a realizar tarefas específicas do dia a dia.',
+    exemploPt: 'Eu uso um aplicativo para estudar.',
+    exemploGlosa: 'EU-APLICATIVO-EU USAR ESTUDAR'
   },
   {
     id: 'kernel',
@@ -216,9 +216,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/kernel.mp4',
     imagem: '/images/kernel.webp',
-    descricao: 'Núcleo do sistema operacional que faz a ponte entre o software e o hardware.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O kernel (núcleo) é o componente central do sistema operacional que atua como uma ponte segura entre o hardware do computador e os programas em execução.',
+    exemploPt: 'O kernel controla as funções principais do sistema operacional.',
+    exemploGlosa: 'KERNEL-CONTROLAR-FUNÇÃO PRINCIPAL-SISTEMA-OPERACIONAL'
   },
   {
     id: 'email',
@@ -226,19 +226,20 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/email.mp4',
     imagem: '/images/email.webp',
-    descricao: 'Serviço de mensagens eletrônicas enviadas pela internet.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'E-mail (abreviação de electronic mail) ou correio eletrônico é um método digital para enviar e receber mensagens através de redes de computadores e da internet.',
+    exemploPt: 'Eu enviei um e-mail para o professor.',
+    exemploGlosa: 'EU-E-MAIL-ENVIAR-PROFESSOR EU ENVIAR'
   },
   {
     id: 'mac',
-    termo: 'Mac',
+    termo: 'MacOS',
     categoria: 'Software',
     video: '/videos/mac.mp4',
     imagem: '/images/mac.jpg',
-    descricao: 'Sistema operacional da Apple usado nos computadores Macintosh.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O macOS é o sistema operacional proprietário da Apple desenvolvido exclusivamente para a linha de computadores Macintosh.',
+    exemploPt: 'O macOS é o sistema operacional dos computadores Mac.',
+    exemploGlosa: 'MACOS-SISTEMA-OPERACIONAL-COMPUTADOR-MAC SISTEMA-OPERACIONAL-PRÓPRIO MAC',
+    sinonimos: ['Mac', 'Macintosh']
   },
   {
     id: 'word',
@@ -246,9 +247,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/word.mp4',
     imagem: '/images/word.png',
-    descricao: 'Editor de textos do pacote Office usado para criar documentos.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O Microsoft Word é um programa de processamento de texto criado pela Microsoft.',
+    exemploPt: 'Eu uso o Word para fazer trabalhos.',
+    exemploGlosa: 'EU-WORD-USAR-FAZER-ATIVIDADE ESCOLA TRABALHO'
   },
   {
     id: 'excel',
@@ -256,9 +257,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/excel.mp4',
     imagem: '/images/excel.jpg',
-    descricao: 'Programa de planilhas do pacote Office usado para cálculos e gráficos.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O Microsoft Excel é um programa de computador criado pela Microsoft que serve para organizar, calcular e analisar dados por meio de planilhas eletrônicas.',
+    exemploPt: 'Eu uso o Excel para fazer planilhas.',
+    exemploGlosa: 'EU-EXCEL-USAR-FAZER-PLANILHA'
   },
   {
     id: 'powerpoint',
@@ -266,9 +267,9 @@ const TERMOS = [
     categoria: 'Software',
     video: '/videos/powerpoint.mp4',
     imagem: '/images/powerpoint.png',
-    descricao: 'Programa do pacote Office usado para criar apresentações de slides.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'O Microsoft PowerPoint é um programa de computador criado pela Microsoft para fazer apresentações de slides.',
+    exemploPt: 'Eu uso o PowerPoint para fazer apresentações.',
+    exemploGlosa: 'EU-POWERPOINT-USAR-FAZER-APRESENTAÇÃO'
   },
   {
     id: 'algoritmo',
@@ -276,9 +277,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/algoritmo.mp4',
     imagem: '/images/algoritmo.gif',
-    descricao: 'Sequência finita de passos lógicos para resolver um problema.',
-    exemploPt: 'O algoritmo ordena a lista de nomes.',
-    exemploGlosa: 'ALGORITMO PASSO PASSO RESOLVER'
+    descricao: 'Sequência organizada de instruções ou passos utilizada para resolver um problema ou realizar uma tarefa.',
+    exemploPt: 'O algoritmo mostra os passos para resolver um problema.',
+    exemploGlosa: 'ALGORITMO-ENSINAR COMO PASSO-PROBLEMA-RESOLVER'
   },
   {
     id: 'variavel',
@@ -286,9 +287,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/variavel.mp4',
     imagem: '/images/variavel.jpg',
-    descricao: 'Espaço na memória reservado para armazenar dados que podem mudar.',
-    exemploPt: 'Declare uma variável para guardar a idade.',
-    exemploGlosa: 'VARIÁVEL MEMÓRIA GUARDAR MUDAR'
+    descricao: 'Espaço na memória utilizado para armazenar um valor que pode ser utilizado ou alterado durante a execução de um programa.',
+    exemploPt: 'A variável armazena o nome do usuário.',
+    exemploGlosa: 'VARIÁVEL-NOME-USUÁRIO/PESSOA-VARIÁVEL GUARDAR'
   },
   {
     id: 'laco-de-repeticao',
@@ -296,9 +297,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/laco-de-repeticao.mp4',
     imagem: '/images/laco-de-repeticao.png',
-    descricao: 'Estrutura que repete um bloco de comandos enquanto a condição for verdadeira.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Estrutura utilizada para executar um conjunto de instruções repetidamente enquanto uma condição for atendida ou durante uma quantidade determinada de vezes.',
+    exemploPt: 'O laço de repetição executa o código várias vezes.',
+    exemploGlosa: 'REPETIÇÃO-CÓDIGO-REPETIR EXECUTAR-VÁRIAS-VEZES'
   },
   {
     id: 'java',
@@ -306,9 +307,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/java.mp4',
     imagem: '/images/java.png',
-    descricao: 'Linguagem de programação orientada a objetos muito usada em sistemas corporativos.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Linguagem de programação orientada a objetos utilizada para desenvolver diferentes tipos de aplicações.',
+    exemploPt: 'Eu uso Java para desenvolver programas.',
+    exemploGlosa: 'EU-JAVA-USAR-PROGRAMA-DESENVOLVER'
   },
   {
     id: 'html',
@@ -316,9 +317,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/html.mp4',
     imagem: '/images/html.png',
-    descricao: 'Linguagem de marcação que estrutura o conteúdo das páginas web.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Linguagem de marcação utilizada para estruturar o conteúdo de páginas da Web.',
+    exemploPt: 'Eu uso HTML para criar a estrutura de uma página.',
+    exemploGlosa: 'EU-HTML-USAR-CRIAR-ESTRUTURA-PÁGINA'
   },
   {
     id: 'css',
@@ -326,9 +327,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/css.mp4',
     imagem: '/images/css.png',
-    descricao: 'Linguagem de estilo que define a aparência das páginas web.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Linguagem de estilos utilizada para definir a aparência e a apresentação de páginas da Web.',
+    exemploPt: 'Eu uso o CSS para alterar o visual da página.',
+    exemploGlosa: 'EU-CSS-IMAGEM SITE CRIAR USAR-MUDAR-APARÊNCIA-PÁGINA'
   },
   {
     id: 'javascript',
@@ -336,9 +337,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/javascript.mp4',
     imagem: '/images/javascript.jpg',
-    descricao: 'Linguagem de programação que adiciona interatividade às páginas web.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Linguagem de programação utilizada principalmente para adicionar comportamentos e interatividade a páginas e aplicações Web.',
+    exemploPt: 'Eu uso JavaScript para adicionar interatividade ao site.',
+    exemploGlosa: 'EU-JAVASCRIPT-USAR-SITE-INTERAÇÃO PESSOA'
   },
   {
     id: 'python',
@@ -346,9 +347,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/python.mp4',
     imagem: '/images/python.webp',
-    descricao: 'Linguagem de programação de alto nível conhecida pela sintaxe simples.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Linguagem de programação de alto nível, conhecida por sua sintaxe relativamente simples e utilizada em áreas como Web, automação, análise de dados e inteligência artificial.',
+    exemploPt: 'Eu uso Python para programar.',
+    exemploGlosa: 'EU-PYTHON-USAR-PROGRAMAR FAZER'
   },
   {
     id: 'vscode',
@@ -366,9 +367,9 @@ const TERMOS = [
     categoria: 'Programação',
     video: '/videos/github.mp4',
     imagem: '/images/github.jpg',
-    descricao: 'Plataforma de hospedagem de código que usa o sistema de controle de versão Git.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Plataforma utilizada para hospedar projetos de software, armazenar código e facilitar a colaboração entre desenvolvedores.',
+    exemploPt: 'Eu uso o GitHub para armazenar e compartilhar meus projetos.',
+    exemploGlosa: 'EU-PLATAFORMA GITHUB-USAR-PROJETO-GUARDAR TAMBÉM-COMPARTILHAR'
   },
   {
     id: 'potencia',
@@ -376,9 +377,9 @@ const TERMOS = [
     categoria: 'Eletricidade',
     video: '/videos/potencia.mp4',
     imagem: '/images/potencia.jpg',
-    descricao: 'Grandeza que mede a quantidade de energia elétrica consumida por segundo.',
-    exemploPt: 'A potência da fonte é de 500 Watts.',
-    exemploGlosa: 'POTÊNCIA ENERGIA FORÇA MEDIR'
+    descricao: 'Quantidade de energia elétrica transferida ou consumida por unidade de tempo, medida em watts (W).',
+    exemploPt: 'A potência do aparelho é alta.',
+    exemploGlosa: 'APARELHO-POTÊNCIA-ALTA'
   },
   {
     id: 'resistor',
@@ -386,9 +387,9 @@ const TERMOS = [
     categoria: 'Eletricidade',
     video: '/videos/resistor.mp4',
     imagem: '/images/resistor.jpg',
-    descricao: 'Componente elétrico que limita e opõe resistência à passagem de corrente.',
-    exemploPt: 'O resistor protege o LED contra sobrecarga.',
-    exemploGlosa: 'RESISTOR SEGURAR CORRENTE ELÉTRICA'
+    descricao: 'Componente que limita a passagem da corrente elétrica e transforma parte da energia elétrica em calor.',
+    exemploPt: 'O resistor limita a corrente elétrica.',
+    exemploGlosa: 'RESISTOR-CORRENTE-ELÉTRICA-LIMITAR / CONTROLAR'
   },
   {
     id: 'tensao',
@@ -396,9 +397,9 @@ const TERMOS = [
     categoria: 'Eletricidade',
     video: '/videos/tensao.mp4',
     imagem: '/images/tensao.png',
-    descricao: 'Diferença de potencial elétrico entre dois pontos do circuito, medida em volts.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Diferença de potencial elétrico que impulsiona a corrente elétrica em um circuito, medida em volts (V).',
+    exemploPt: 'A tensão da tomada é alta.',
+    exemploGlosa: 'TOMADA-TENSÃO-ALTA'
   },
   {
     id: 'corrente-eletrica',
@@ -406,9 +407,9 @@ const TERMOS = [
     categoria: 'Eletricidade',
     video: '/videos/corrente-eletrica.mp4',
     imagem: '/images/corrente-eletrica.jpg',
-    descricao: 'Fluxo ordenado de cargas elétricas que percorre um condutor.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Movimento ordenado de cargas elétricas através de um condutor, medido em ampères (A).',
+    exemploPt: 'A corrente elétrica está passando pelo fio.',
+    exemploGlosa: 'FIO-CORRENTE-ELÉTRICA-TER PASSAR'
   },
   {
     id: 'cabo',
@@ -416,9 +417,19 @@ const TERMOS = [
     categoria: 'Eletricidade',
     video: '/videos/cabo.mp4',
     imagem: '/images/cabo.jpg',
-    descricao: 'Fio condutor coberto por isolante usado para ligar pontos de um circuito.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Conjunto de fios ou condutores, geralmente revestidos por isolamento, usado para transportar energia elétrica ou sinais.',
+    exemploPt: 'O cabo está conectado ao computador.',
+    exemploGlosa: 'CABO-COMPUTADOR-CONECTAR'
+  },
+  {
+    id: 'multimetro',
+    termo: 'Multímetro',
+    categoria: 'Eletricidade',
+    video: '/videos/multimetro.mp4',
+    imagem: '/images/multimetro.webp',
+    descricao: 'Instrumento usado para medir grandezas elétricas, como tensão, corrente e resistência.',
+    exemploPt: 'O multímetro mede a tensão elétrica.',
+    exemploGlosa: 'MULTÍMETRO-TENSÃO-ELÉTRICA-MEDIR'
   },
   {
     id: 'circuito-serie',
@@ -427,8 +438,8 @@ const TERMOS = [
     video: '/videos/circuito-serie.mp4',
     imagem: '/images/circuito-serie.jpg',
     descricao: 'Circuito onde os componentes estão conectados em sequência, formando um único caminho para a corrente.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'Os componentes do circuito em série estão conectados em sequência.',
+    exemploGlosa: 'CIRCUITO-SÉRIE-COMPONENTES-SEQUÊNCIA-CONECTAR'
   },
   {
     id: 'circuito-paralelo',
@@ -437,8 +448,8 @@ const TERMOS = [
     video: '/videos/circuito-paralelo.mp4',
     imagem: '/images/circuito-paralelo.jpg',
     descricao: 'Circuito onde os componentes estão conectados em paralelo, formando múltiplos caminhos para a corrente.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'Os componentes do circuito em paralelo têm caminhos separados.',
+    exemploGlosa: 'CIRCUITO-PARALELO-CAMINHOS-SEPARADOS'
   },
   {
     id: 'alicate-universal',
@@ -447,8 +458,8 @@ const TERMOS = [
     video: '/videos/alicate-universal.mp4',
     imagem: '/images/alicate.jpg',
     descricao: 'Ferramenta de mão usada para segurar, cortar e dobrar fios elétricos.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'O alicate universal segura e corta fios.',
+    exemploGlosa: 'ALICATE-UNIVERSAL-FIO-SEGURAR-CORTAR'
   },
   {
     id: 'alicate-de-corte',
@@ -457,8 +468,8 @@ const TERMOS = [
     video: '/videos/alicate-corte.mp4',
     imagem: '/images/alicate-de-corte.jpg',
     descricao: 'Ferramenta de mão usada para cortar fios elétricos.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'O alicate de corte corta os fios elétricos.',
+    exemploGlosa: 'ALICATE-DE-CORTE-FIO-CORTAR'
   },
   {
     id: 'alicate-decapador',
@@ -467,18 +478,8 @@ const TERMOS = [
     video: '/videos/alicate-decapador.mp4',
     imagem: '/images/alicate-decapador.jpg',
     descricao: 'Ferramenta de mão usada para remover o isolante dos fios elétricos.',
-    exemploPt: '',
-    exemploGlosa: ''
-  },
-  {
-    id: 'multimetro',
-    termo: 'Multímetro',
-    categoria: 'Eletricidade',
-    video: '/videos/multimetro.mp4',
-    imagem: '/images/multimetro.webp',
-    descricao: 'Instrumento de medição de tensão, corrente e resistência elétrica.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'O alicate decapador remove o isolante do fio.',
+    exemploGlosa: 'ALICATE-DECAPADOR-FIO-ISOLANTE-REMOVER'
   },
   {
     id: 'navegador-de-internet',
@@ -486,9 +487,39 @@ const TERMOS = [
     categoria: 'Redes',
     video: '/videos/navegador-de-internet.mp4',
     imagem: '/images/navegador-de-internet.png',
-    descricao: 'Software que permite acessar e visualizar páginas da World Wide Web.',
-    exemploPt: 'Abra o navegador de internet para pesquisar.',
-    exemploGlosa: 'NAVEGADOR PROGRAMA ENTRAR INTERNET'
+    descricao: 'Programa usado para acessar e visualizar páginas e conteúdos da Internet.',
+    exemploPt: 'O navegador de Internet está aberto.',
+    exemploGlosa: 'NAVEGADOR-INTERNET-ABRIR'
+  },
+  {
+    id: 'Google Chrome',
+    termo: 'Google Chrome',
+    categoria: 'Redes',
+    video: '/videos/google-chrome.mp4',
+    imagem: '/images/google-chrome.jpg',
+    descricao: 'Navegador desenvolvido pelo Google usado para acessar sites e conteúdos da Internet.',
+    exemploPt: 'Eu uso o Google Chrome para acessar sites.',
+    exemploGlosa: 'EU-GOOGLE-CHROME-USAR-ACESSAR-SITE'
+  },
+  {
+    id: 'edge',
+    termo: 'Edge',
+    categoria: 'Redes',
+    video: '/videos/edge.mp4',
+    imagem: '/images/edge.jpg',
+    descricao: 'Navegador desenvolvido pela Microsoft para acessar sites e serviços da Internet.',
+    exemploPt: 'Eu uso o Edge para navegar na Internet.',
+    exemploGlosa: 'EU-EDGE-USAR-NAVEGAR-INTERNET'
+  },
+  {
+    id: 'firefox',
+    termo: 'Firefox',
+    categoria: 'Redes',
+    video: '/videos/firefox.mp4',
+    imagem: '/images/firefox.jpg',
+    descricao: 'Navegador desenvolvido pela Mozilla usado para acessar páginas e conteúdos da Internet.',
+    exemploPt: 'Eu uso o Firefox para acessar páginas da Web.',
+    exemploGlosa: 'EU-FIREFOX-USAR-ACESSAR-PÁGINA'
   },
   {
     id: 'internet-explorer',
@@ -511,44 +542,24 @@ const TERMOS = [
     exemploGlosa: 'SAFARI NAVEGADOR INTERNET ACESSAR'
   },
   {
-    id: 'edge',
-    termo: 'Edge',
-    categoria: 'Redes',
-    video: '/videos/edge.mp4',
-    imagem: '/images/edge.jpg',
-    descricao: 'Navegador de internet desenvolvido pela Microsoft.',
-    exemploPt: '',
-    exemploGlosa: ''
-  },
-  {
-    id: 'Google Chrome',
-    termo: 'Google Chrome',
-    categoria: 'Redes',
-    video: '/videos/google-chrome.mp4',
-    imagem: '/images/google-chrome.jpg',
-    descricao: 'Navegador de internet desenvolvido pelo Google.',
-    exemploPt: '',
-    exemploGlosa: ''
-  },
-  {
-    id: 'firefox',
-    termo: 'Firefox',
-    categoria: 'Redes',
-    video: '/videos/firefox.mp4',
-    imagem: '/images/firefox.jpg',
-    descricao: 'Navegador de internet de código aberto desenvolvido pela Mozilla.',
-    exemploPt: '',
-    exemploGlosa: ''
-  },
-  {
     id: 'abas',
     termo: 'Abas',
     categoria: 'Redes',
     video: '/videos/abas.mp4',
     imagem: '/images/abas.webp',
-    descricao: 'Recurso do navegador que permite abrir várias páginas na mesma janela.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Espaços separados dentro do navegador que permitem abrir várias páginas ao mesmo tempo.',
+    exemploPt: 'Eu abri várias abas no navegador.',
+    exemploGlosa: 'EU-ABRIR-VÁRIAS-ABAS VÁRIAS-ABRIR'
+  },
+  {
+    id: 'maximizar-e-minimizar',
+    termo: 'Maximizar e Minimizar',
+    categoria: 'Redes',
+    video: '/videos/maximizar.mp4',
+    imagem: '/images/maximizar-e-minimizar.jpg',
+    descricao: 'Funções que aumentam ou reduzem a janela do programa na tela.',
+    exemploPt: 'Eu posso maximizar e minimizar a janela.',
+    exemploGlosa: 'JANELA-MAXIMIZAR-MINIMIZAR'
   },
   {
     id: 'maximizar',
@@ -557,8 +568,8 @@ const TERMOS = [
     video: '/videos/maximizar.mp4',
     imagem: '/images/maximizar-e-minimizar.jpg',
     descricao: 'Ação da janela que amplia o tamanho na tela.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'Eu posso maximizar a janela do programa.',
+    exemploGlosa: 'JANELA-MAXIMIZAR'
   },
   {
     id: 'minimizar',
@@ -567,8 +578,8 @@ const TERMOS = [
     video: '/videos/minimizar.mp4',
     imagem: '/images/maximizar-e-minimizar.jpg',
     descricao: 'Ação da janela que reduz o tamanho na tela.',
-    exemploPt: '',
-    exemploGlosa: ''
+    exemploPt: 'Eu posso minimizar a janela do programa.',
+    exemploGlosa: 'JANELA-MINIMIZAR'
   },
   {
     id: 'virus',
@@ -576,9 +587,9 @@ const TERMOS = [
     categoria: 'Redes',
     video: '/videos/virus.mp4',
     imagem: '/images/virus.jpg',
-    descricao: 'Programa malicioso que se espalha e danifica os arquivos do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Programa ou código malicioso que pode prejudicar, alterar ou roubar dados de um computador ou sistema.',
+    exemploPt: 'O vírus infectou o computador.',
+    exemploGlosa: 'VÍRUS-COMPUTADOR-VÍRUS-INFECTAR'
   },
   {
     id: 'antivirus',
@@ -586,9 +597,9 @@ const TERMOS = [
     categoria: 'Redes',
     video: '/videos/antivirus.mp4',
     imagem: '/images/antivirus.webp',
-    descricao: 'Programa que detecta e remove ameaças digitais do computador.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Programa criado para detectar, bloquear e remover vírus e outros tipos de malware.',
+    exemploPt: 'O antivírus protege o computador.',
+    exemploGlosa: 'ANTIVÍRUS-COMPUTADOR-PROTEGER'
   },
   {
     id: 'backup',
@@ -596,9 +607,9 @@ const TERMOS = [
     categoria: 'Redes',
     video: '/videos/backup.mp4',
     imagem: '/images/backup.jpg',
-    descricao: 'Cópia de segurança dos arquivos para evitar perdas de dados.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Cópia de segurança de arquivos e dados feita para evitar sua perda.',
+    exemploPt: 'Eu fiz um backup dos meus arquivos.',
+    exemploGlosa: 'EU-BACKUP-ARQUIVO-FAZER'
   },
   {
     id: 'link',
@@ -606,9 +617,9 @@ const TERMOS = [
     categoria: 'Redes',
     video: '/videos/link.mp4',
     imagem: '/images/link.jpg',
-    descricao: 'Endereço clicável que leva a outra página ou arquivo na internet.',
-    exemploPt: '',
-    exemploGlosa: ''
+    descricao: 'Endereço que permite acessar outra página, arquivo ou recurso na Internet.',
+    exemploPt: 'Eu cliquei no link para abrir a página.',
+    exemploGlosa: 'EU-LINK-CLICAR-ABRIR-PÁGINA'
   }
 ];
 

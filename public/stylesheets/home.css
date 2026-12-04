@@ -19,15 +19,27 @@
   border-radius: 16px;
   color: #ffffff;
   overflow: hidden;
+  /* Gradiente da marca: roxo -> violeta -> magenta/rosa -> laranja -> amarelo,
+     distribuído ao longo de todo o card (135deg) para todas as cores aparecerem. */
   background:
-    radial-gradient(ellipse 60% 120% at 100% 100%, rgba(245, 179, 1, 0.95) 0%, rgba(245, 179, 1, 0) 70%),
-    linear-gradient(100deg, #5b21b6 0%, #7c3aed 40%, #9333ea 62%, #f5b301 100%);
+    radial-gradient(ellipse 60% 130% at 96% 118%, rgba(252, 222, 38, 0.85) 0%, rgba(252, 222, 38, 0) 62%),
+    linear-gradient(135deg,
+      #4c1d95 0%,
+      #6d28d9 16%,
+      #7c3aed 32%,
+      #a21caf 48%,
+      #d234a2 62%,
+      #f36c4f 78%,
+      #fca32b 90%,
+      #f5b301 100%);
 }
 
 .home-banner-text {
   position: relative;
   z-index: 1;
   max-width: 560px;
+  /* Mantém o texto legível sobre as faixas mais claras do gradiente. */
+  text-shadow: 0 1px 3px rgba(46, 16, 101, 0.4);
 }
 
 .home-banner-text h1 {
@@ -209,7 +221,7 @@
   grid-template-columns: 1fr 1fr;
   align-items: stretch;
   gap: clamp(12px, 1.6vw, 18px);
-  margin-bottom: 8px;
+  margin-bottom: 20px;
 }
 
 .home-box {
@@ -287,66 +299,88 @@
 }
 
 /* ---------- Ofensiva (streak) ---------- */
+/* Card compacto: padding/gap reduzidos, mesma altura do card de Histórico. */
 .home-streak {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 15px 22px 16px;
+  justify-content: flex-start;
+  gap: 10px;
+  height: 100%;
+  padding: 12px 16px;
 }
 
+/* Título no topo, no mesmo padrão do card de Histórico */
 .home-streak .home-box-topo {
   margin-bottom: 10px;
 }
 
+/* Ícone de fogo + contador + dias da semana na MESMA linha horizontal. */
 .streak-main {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 0;
 }
 
 .streak-flame {
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 16px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  font-size: 1.7rem;
+  font-size: 1.8rem;
   background: var(--cor-lilas-claro);
   color: var(--cor-texto-claro);
-  transition: var(--transicao);
 }
 
+/* Ícone de fogo sem brilho, sombra, glow ou animação. */
 .streak-flame.ativa {
   background: linear-gradient(140deg, #f5b301, #ef7d00);
   color: #ffffff;
-  box-shadow: 0 8px 20px rgba(245, 179, 1, 0.35);
+  box-shadow: none;
+  filter: none;
+  text-shadow: none;
+  animation: none;
+}
+
+.streak-flame,
+.streak-flame.ativa,
+.streak-flame i,
+.streak-flame.ativa i {
+  box-shadow: none;
+  filter: none;
+  text-shadow: none;
+  animation: none;
 }
 
 .streak-count {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  flex-shrink: 0;
+  line-height: 1;
 }
 
 .streak-count strong {
-  font-size: 2.2rem;
+  font-size: 1.7rem;
   font-weight: 800;
   color: var(--cor-titulo);
 }
 
 .streak-dias-label {
-  font-size: 0.9rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: var(--cor-texto-suave);
 }
 
+/* Marcador da semana ao lado da contagem (não empilhado). */
 .streak-week {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 7px;
-  margin-bottom: 10px;
+  gap: 6px;
+  flex: 1 1 190px;
+  margin: 0;
 }
 
 .streak-day {
@@ -354,13 +388,13 @@
   place-items: center;
   aspect-ratio: 1 / 1;
   width: 100%;
-  max-width: 40px;
+  max-width: 30px;
   margin: 0 auto;
   border-radius: 50%;
   border: var(--borda);
   background: var(--cor-fundo-alt);
   color: var(--cor-texto-claro);
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   font-weight: 800;
   transition: var(--transicao);
 }
@@ -372,18 +406,7 @@
 }
 
 .streak-day.hoje {
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
-}
-
-.streak-status {
-  margin: 0;
-  padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--cor-lilas-claro);
-  color: var(--cor-lilas-2-texto);
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.35;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.22);
 }
 
 .home-box-vazio {
@@ -399,9 +422,10 @@
   font-weight: 700;
 }
 
-/* Card de histórico: ocupa a mesma altura da Ofensiva e distribui o conteúdo */
+/* Card de histórico: exatamente a mesma altura do card de Ofensiva */
 .home-historico {
   justify-content: space-between;
+  height: 100%;
   padding: 15px 22px 16px;
 }
 

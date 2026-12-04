@@ -49,6 +49,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const cardQuiz = document.querySelector('.quiz-card');
   const videoQuiz = document.getElementById('quizVideo');
   const botaoVideo = document.getElementById('quizPlayBtn');
+  const barraProgresso = document.getElementById('quizProgress');
+  const preenchimentoProgresso = document.getElementById('quizProgressFill');
 
   const parametros = new URLSearchParams(window.location.search);
   const categoriaDaUrl = parametros.get('categoria') || 'hardware';
@@ -57,6 +59,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const termos = termosDoProjeto().filter((item) => item.categoria === nomeCategoria);
   const { perguntas: perguntasAtivas, respostas } = TentativasQuiz.abrir(nomeCategoria, termos);
   let indicePerguntaAtual = respostas.length;
+
+  function atualizarBarraDeProgresso(percentual) {
+    const valor = Math.max(0, Math.min(100, Math.round(percentual)));
+    if (preenchimentoProgresso) preenchimentoProgresso.style.width = `${valor}%`;
+    if (barraProgresso) barraProgresso.setAttribute('aria-valuenow', String(valor));
+  }
 
   function atualizarIconeDoVideo() {
     if (!botaoVideo || !videoQuiz) return;
@@ -141,6 +149,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const total = perguntasAtivas.length;
     const progresso = Math.round((indicePerguntaAtual / total) * 100);
 
+    atualizarBarraDeProgresso(progresso);
+
     caminhoQuiz.innerText = `${nomeCategoria} · Questão ${indicePerguntaAtual + 1} de ${total}`;
     porcentagemQuiz.innerText = `${progresso}% concluído`;
     numeroPergunta.innerText = String(indicePerguntaAtual + 1);
@@ -163,6 +173,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const acertou = opcaoEscolhida === opcaoCorreta;
     respostas.push(acertou);
+
+    // A barra acompanha as questões já respondidas, com animação suave.
+    atualizarBarraDeProgresso(((indicePerguntaAtual + 1) / perguntasAtivas.length) * 100);
     window.Progresso.incrementarPontuacao(nomeCategoria, { questoes_feitas: 1 });
     TentativasQuiz.registrar(nomeCategoria, perguntasAtivas, respostas);
     if (acertou) {
@@ -213,6 +226,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     gradeOpcoes.innerHTML = '';
     botaoProxima.style.display = 'none';
     porcentagemQuiz.innerText = '100% concluído';
+    atualizarBarraDeProgresso(100);
   }
 
   if (botaoVideo) {

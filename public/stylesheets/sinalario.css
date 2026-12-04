@@ -301,8 +301,8 @@
   color: #FACC15;
 }
 
-/* Estrelas de favoritar: sem contorno externo e sem qualquer sombra/brilho.
-   O degradê e as pontas arredondadas vêm do próprio SVG. */
+/* Estrelas de favoritar: o degradê e as pontas arredondadas vêm do próprio SVG.
+   Quando marcada, a estrela recebe um brilho suave para destacar a seleção. */
 .btn-fav .icone-estrela,
 .btn-fav .icone-estrela.preenchida,
 .btn-fav-large .icone-estrela,
@@ -310,6 +310,12 @@
   display: block;
   filter: none;
   transition: transform 0.18s ease;
+}
+
+.btn-fav .icone-estrela.preenchida,
+.btn-fav-large .icone-estrela.preenchida {
+  filter: drop-shadow(0 0 4px rgba(255, 110, 199, 0.55))
+    drop-shadow(0 0 9px rgba(255, 224, 102, 0.45));
 }
 
 .btn-fav:hover .icone-estrela,
@@ -411,7 +417,8 @@
 }
 
 .btn-fav-large.favoritado {
-  background-color: rgba(250, 204, 21, 0.25);
+  background-color: rgba(255, 224, 102, 0.28);
+  box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.18);
 }
 
 .card-video-container {

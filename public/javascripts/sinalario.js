@@ -61,9 +61,9 @@ function estrelaFavoritoHtml(preenchida) {
   const defs = preenchida
     ? `<defs>
         <linearGradient id="${idGradiente}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#EC4899" />
-          <stop offset="45%" stop-color="#F97316" />
-          <stop offset="100%" stop-color="#FACC15" />
+          <stop offset="0%" stop-color="#FF6EC7" />
+          <stop offset="45%" stop-color="#FF9E4D" />
+          <stop offset="100%" stop-color="#FFE066" />
         </linearGradient>
       </defs>`
     : '';

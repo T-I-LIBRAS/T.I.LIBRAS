@@ -13,6 +13,8 @@ let perguntaAtual = 0;
 let respostasDaTentativa = [];
 let perguntaRespondida = false;
 let progressoPronto = false;
+// Alternativa marcada na etapa 1 (ainda não confirmada).
+let alternativaSelecionada = null;
 
 function termosDoProjeto() {
   return typeof TERMOS_LOCAIS !== 'undefined' && Array.isArray(TERMOS_LOCAIS) ? TERMOS_LOCAIS : [];
@@ -20,6 +22,19 @@ function termosDoProjeto() {
 
 function termoPorNome(nome) {
   return termosDoProjeto().find((item) => item.termo === nome) || null;
+}
+
+// Escapa texto antes de entrar em innerHTML (nomes de área vêm dos dados locais).
+function escaparHtml(texto) {
+  const mapa = {
+    '\u0026': '\u0026amp;',
+    '\u003C': '\u0026lt;',
+    '\u003E': '\u0026gt;',
+    '"': '\u0026quot;',
+    "'": '\u0026#39;'
+  };
+
+  return String(texto).replace(/[&<>"']/g, (c) => mapa[c]);
 }
 
 function termosDaCategoria(categoria) {
@@ -257,6 +272,7 @@ function iniciarQuiz(categoria) {
 
 function voltarParaSelecao() {
   perguntaRespondida = false;
+  alternativaSelecionada = null;
 
   const tela = document.getElementById('quizScreen');
   const selecao = document.getElementById('selectionScreen');
@@ -264,6 +280,8 @@ function voltarParaSelecao() {
   if (selecao) selecao.style.display = 'block';
 
   pararVideoDaPergunta();
+  atualizarBarraDeProgresso(0);
+  atualizarContadorDaPergunta(0, perguntasAtivas.length);
   atualizarProgresso();
   celebrarNaSelecao();
 }
@@ -285,6 +303,34 @@ function pararVideoDaPergunta() {
   if (!video) return;
   video.pause();
   if (window.VideoYoutube) window.VideoYoutube.esconder(video);
+}
+
+// Largura da barra de progresso (gradiente da marca) dentro do cabeçalho do quiz.
+function atualizarBarraDeProgresso(percentual) {
+  const valor = Math.max(0, Math.min(100, Math.round(Number(percentual) || 0)));
+  const preenchimento = document.getElementById('quizProgressFill');
+  const barra = document.getElementById('quizProgress');
+
+  if (preenchimento) preenchimento.style.width = `${valor}%`;
+  if (barra) {
+    barra.setAttribute('aria-valuenow', String(valor));
+    barra.style.setProperty('--quiz-progresso', `${valor}%`);
+  }
+}
+
+// Contador "Pergunta X de Y" exibido na extremidade direita do cabeçalho.
+function atualizarContadorDaPergunta(indice, total) {
+  const contador = document.getElementById('qCounter');
+  if (!contador) return;
+
+  const totalSeguro = Number(total) || 0;
+  if (!totalSeguro) {
+    contador.textContent = 'Pergunta 1 de 1';
+    return;
+  }
+
+  const atual = Math.min(Math.max(Number(indice) || 0, 0) + 1, totalSeguro);
+  contador.textContent = `Pergunta ${atual} de ${totalSeguro}`;
 }
 
 function carregarVideoDaPergunta(pergunta) {
@@ -327,8 +373,8 @@ function nomesDasOpcoes(pergunta) {
 
 function carregarPergunta(indice) {
   perguntaRespondida = false;
-  document.getElementById('qAvancar').hidden = true;
-  document.getElementById('qFeedback').textContent = '';
+  alternativaSelecionada = null;
+  prepararEtapaDeSelecao();
 
   if (indice >= perguntasAtivas.length) {
     mostrarResultado();
@@ -336,11 +382,18 @@ function carregarPergunta(indice) {
   }
 
   const pergunta = perguntasAtivas[indice];
+  const total = perguntasAtivas.length;
 
-  const categoriaEl = document.getElementById('qCategory');
   const tituloEl = document.getElementById('qTitle');
-  if (categoriaEl) categoriaEl.textContent = pergunta.categoria.toUpperCase();
-  if (tituloEl) tituloEl.textContent = `Pergunta ${indice + 1} de ${perguntasAtivas.length}`;
+  if (tituloEl) {
+    // A área em roxo + negrito; o restante do enunciado em texto normal.
+    tituloEl.innerHTML =
+      `Qual termo de <span class="quiz-area">${escaparHtml(pergunta.categoria)}</span> está sendo sinalizado?`;
+  }
+
+  // Mantém o contador e a barra sincronizados com a pergunta exibida.
+  atualizarContadorDaPergunta(indice, total);
+  atualizarBarraDeProgresso((indice / total) * 100);
 
   carregarVideoDaPergunta(pergunta);
 
@@ -355,7 +408,8 @@ function carregarPergunta(indice) {
     card.type = 'button';
     card.className = 'option-btn-card';
     card.dataset.termo = opcao.termo;
-    card.addEventListener('click', () => verificarResposta(opcao.termo, pergunta.termo, card));
+    card.setAttribute('aria-pressed', 'false');
+    card.addEventListener('click', () => selecionarAlternativa(opcao.termo, card));
 
     const forma = FORMAS_DAS_ALTERNATIVAS[indice % FORMAS_DAS_ALTERNATIVAS.length];
     const marcador = document.createElement('span');
@@ -382,28 +436,70 @@ function marcarCorreto(card, rotulo) {
   card.appendChild(marcador);
 }
 
-function avancarPergunta() {
-  if (!perguntaRespondida) return;
-  perguntaAtual += 1;
-  carregarPergunta(perguntaAtual);
-  document.getElementById('qTitle').focus();
+// Volta o rodapé para a ETAPA 1 (selecionar): sem feedback e com "Confirmar" desabilitado.
+function prepararEtapaDeSelecao() {
+  const feedback = document.getElementById('qFeedback');
+  if (feedback) {
+    feedback.hidden = true;
+    feedback.textContent = '';
+    feedback.classList.remove('is-correct', 'is-wrong');
+  }
+
+  const botao = document.getElementById('qConfirmar');
+  if (botao) {
+    botao.disabled = true;
+    botao.dataset.modo = 'confirmar';
+  }
+
+  const texto = document.getElementById('qAcaoTexto');
+  if (texto) texto.textContent = 'Confirmar';
 }
 
-function verificarResposta(respostaEscolhida, respostaCorreta, cardClicado) {
+// ETAPA 1: apenas destaca a alternativa escolhida (o usuário pode trocar livremente).
+function selecionarAlternativa(termo, card) {
   if (perguntaRespondida) return;
+
+  alternativaSelecionada = { termo, card };
+
+  document.querySelectorAll('#optionsContainer .option-btn-card').forEach((outro) => {
+    const escolhido = outro === card;
+    outro.classList.toggle('selected', escolhido);
+    outro.setAttribute('aria-pressed', escolhido ? 'true' : 'false');
+  });
+
+  const botao = document.getElementById('qConfirmar');
+  if (botao) botao.disabled = false;
+}
+
+// ETAPA 2: valida a resposta, pinta certa/errada, mostra o feedback e libera o "Avançar".
+function confirmarResposta() {
+  if (perguntaRespondida || !alternativaSelecionada) return;
+
+  const pergunta = perguntasAtivas[perguntaAtual];
+  if (!pergunta) return;
+
   perguntaRespondida = true;
+
+  const respostaEscolhida = alternativaSelecionada.termo;
+  const cardClicado = alternativaSelecionada.card;
+  const respostaCorreta = pergunta.termo;
 
   const todosOsCards = document.querySelectorAll('#optionsContainer .option-btn-card');
   todosOsCards.forEach((card) => {
     card.disabled = true;
+    card.classList.remove('selected');
   });
 
   const feedback = document.getElementById('qFeedback');
   const acertou = respostaEscolhida === respostaCorreta;
   respostasDaTentativa.push(acertou);
+
   if (acertou) {
     marcarCorreto(cardClicado, 'Correto');
-    feedback.textContent = `Correto! O sinal é ${respostaCorreta}.`;
+    if (feedback) {
+      feedback.textContent = 'Parabéns! Você acertou!';
+      feedback.classList.add('is-correct');
+    }
   } else {
     cardClicado.classList.add('wrong');
     const marcador = document.createElement('span');
@@ -413,42 +509,132 @@ function verificarResposta(respostaEscolhida, respostaCorreta, cardClicado) {
     todosOsCards.forEach((card) => {
       if (card.dataset.termo === respostaCorreta) marcarCorreto(card, 'Resposta Certa');
     });
-    feedback.textContent = `Incorreto. O sinal é ${respostaCorreta}.`;
+    if (feedback) {
+      feedback.textContent = `Resposta incorreta. O sinal é ${respostaCorreta}.`;
+      feedback.classList.add('is-wrong');
+    }
   }
+
+  if (feedback) feedback.hidden = false;
 
   const respondidas = perguntaAtual + 1;
   const total = perguntasAtivas.length;
   const ultimaPergunta = respondidas === total;
+
+  // A barra avança assim que a resposta é confirmada.
+  atualizarBarraDeProgresso((respondidas / total) * 100);
+
   TentativasQuiz.registrar(categoriaAtual, perguntasAtivas, respostasDaTentativa);
   atualizarProgresso();
 
-  const botao = document.getElementById('qAvancar');
-  document.getElementById('qAvancarTexto').textContent = ultimaPergunta ? 'Ver resultado' : 'Avançar';
-  botao.hidden = false;
-  botao.focus({ preventScroll: true });
+  const botao = document.getElementById('qConfirmar');
+  const texto = document.getElementById('qAcaoTexto');
+  if (texto) texto.textContent = ultimaPergunta ? 'Ver Resultado' : 'Avançar';
+  if (botao) {
+    botao.dataset.modo = ultimaPergunta ? 'resultado' : 'avancar';
+    botao.disabled = false;
+    botao.focus({ preventScroll: true });
+  }
+}
+
+// ETAPA 3: um único botão alterna entre "Confirmar" e "Avançar"/"Ver Resultado".
+function avancarPergunta() {
+  const botao = document.getElementById('qConfirmar');
+  const modo = botao ? botao.dataset.modo : 'confirmar';
+
+  if (modo === 'confirmar') {
+    confirmarResposta();
+    return;
+  }
+
+  if (!perguntaRespondida) return;
+
+  if (perguntaAtual + 1 >= perguntasAtivas.length) {
+    mostrarResultado();
+    return;
+  }
+
+  perguntaAtual += 1;
+  carregarPergunta(perguntaAtual);
+  document.getElementById('qTitle').focus();
+}
+
+// Título, subtítulo e ícone do cabeçalho de conquista de acordo com o desempenho.
+function classificarDesempenho(percentual) {
+  if (percentual >= 90) {
+    return {
+      titulo: 'Excelente desempenho!',
+      subtitulo: 'Você dominou o quiz de {categoria}. Continue assim!',
+      icone: 'fa-trophy'
+    };
+  }
+
+  if (percentual >= 70) {
+    return {
+      titulo: 'Muito bem!',
+      subtitulo: 'Ótimo resultado em {categoria}. Falta pouco para acertar tudo.',
+      icone: 'fa-medal'
+    };
+  }
+
+  if (percentual >= 50) {
+    return {
+      titulo: 'Bom trabalho!',
+      subtitulo: 'Você está no caminho certo em {categoria}. Continue praticando.',
+      icone: 'fa-star'
+    };
+  }
+
+  return {
+    titulo: 'Continue praticando!',
+    subtitulo: 'Revise os sinais de {categoria} e tente novamente.',
+    icone: 'fa-seedling'
+  };
 }
 
 function mostrarResultado() {
   const { acertos, erros } = TentativasQuiz.placar(respostasDaTentativa);
+  const total = perguntasAtivas.length || respostasDaTentativa.length;
+  const percentual = total ? Math.round((acertos / total) * 100) : 0;
 
   pararVideoDaPergunta();
 
   const corpo = document.querySelector('#quizScreen .quiz-body-grid');
   const painel = document.getElementById('resultPanel');
   if (corpo) corpo.style.display = 'none';
-  if (painel) painel.style.display = 'block';
+  // O card de resultado é um grid de 2 colunas (definido no quiz.css).
+  if (painel) painel.style.display = 'grid';
 
   const tituloEl = document.getElementById('qTitle');
   if (tituloEl) tituloEl.textContent = 'Resultado final';
+
+  const contadorEl = document.getElementById('qCounter');
+  if (contadorEl) contadorEl.textContent = 'Quiz concluído';
+  atualizarBarraDeProgresso(100);
 
   const definirTexto = (id, texto) => {
     const el = document.getElementById(id);
     if (el) el.textContent = texto;
   };
 
+  const desempenho = classificarDesempenho(percentual);
+
+  definirTexto('resultTitle', desempenho.titulo);
+  definirTexto('resultSubtitle', desempenho.subtitulo.replace('{categoria}', categoriaAtual));
+  definirTexto('resultPercentual', `${percentual}%`);
+  definirTexto('resultPontuacao', `${acertos}/${total}`);
   definirTexto('resultAcertos', String(acertos));
   definirTexto('resultErros', String(erros));
-  definirTexto('resultPct', TentativasQuiz.resumoResultado(categoriaAtual, respostasDaTentativa));
+
+  const iconeEl = document.getElementById('resultIcon');
+  if (iconeEl) iconeEl.innerHTML = `<i class="fa-solid ${desempenho.icone}"></i>`;
+
+  // Anel de progresso desenhado com o gradiente da marca.
+  const anel = document.getElementById('resultAnelValor');
+  if (anel) {
+    anel.style.strokeDasharray = String(PERIMETRO_DO_ANEL);
+    anel.style.strokeDashoffset = String(PERIMETRO_DO_ANEL * (1 - percentual / 100));
+  }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
