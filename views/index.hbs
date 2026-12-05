@@ -2,83 +2,133 @@
 
   <main class="main-inicio">
     <div id="viewInicio" class="landing">
+      <!-- ===== Hero ===== -->
       <section class="hero" id="inicio">
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-brand">
               <span class="hero-tag">Plataforma Educacional</span>
             </div>
-            <h1>Aprenda TI em <span class="hero-highlight">Libras</span></h1>
-            <p>Vídeos de sinais, quizzes interativos e sinalário com várias categorias. Tecnologia acessível, do jeito que você precisa.</p>
+
+            <h1 class="hero-title">
+              Aprenda termos de
+              <span class="hero-rotator" id="heroRotator" aria-hidden="true">
+                <span class="hero-word is-active">Redes</span>
+                <span class="hero-word">Programação</span>
+                <span class="hero-word">Eletricidade</span>
+                <span class="hero-word">Hardware</span>
+                <span class="hero-word">Software</span>
+              </span>
+              <span class="sr-only">TI</span>
+              <span class="hero-title-break">em <span class="hero-highlight">Libras</span></span>
+            </h1>
+
+            <p class="hero-subtitle">Vídeos de sinais, quizzes interativos e sinalário com várias categorias. Tecnologia acessível, do jeito que você precisa.</p>
+
             <div class="hero-actions">
-              <button class="btn btn-light" id="openLogin"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
-              <button class="btn btn-ghost-light" id="openRegister"><i class="fa-solid fa-user-plus"></i> Criar conta gratuita</button>
+              <button class="btn btn-light btn-3d" id="openRegister" type="button">
+                <i class="fa-solid fa-rocket"></i> Começar agora
+              </button>
+              <button class="btn btn-ghost-light btn-3d" id="openLogin" type="button">
+                <i class="fa-solid fa-right-to-bracket"></i> Entrar
+              </button>
             </div>
           </div>
 
+          <!-- ===== Coluna do mascote ===== -->
           <div class="hero-media">
-            <div class="video-card">
-              <div class="video-card-top">
-                <span class="video-card-title">Conheça a plataforma</span>
-              </div>
-              <div class="video-card-frame">
-                <video
-                  id="videoApresentacao"
-                  src="/videos/apresentacao.mp4"
-                  title="Vídeo de apresentação do T.I. Libras"
-                  preload="metadata"
-                  playsinline
-                  controls>
-                </video>
+            <div class="mascot-stage">
+              <!-- Anéis/círculos translúcidos de fundo -->
+              <span class="mascot-ring mascot-ring--outer" aria-hidden="true"></span>
+              <span class="mascot-ring mascot-ring--middle" aria-hidden="true"></span>
+              <span class="mascot-ring mascot-ring--inner" aria-hidden="true"></span>
+
+              <!-- Balões flutuantes animados -->
+              <span class="mascot-bubble mascot-bubble--oi" aria-hidden="true">Oi!</span>
+              <span class="mascot-bubble mascot-bubble--bora" aria-hidden="true">Bora aprender?</span>
+
+              <!-- Centro vazio reservado para a imagem oficial do mascote -->
+              <div class="mascot-slot">
+                <!-- INSERIR IMAGEM DO MASCOTE AQUI -->
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="presentation" id="sobre">
-        <div class="pres-card pres-feature">
-          <div class="pres-media">
-            <i class="fa-solid fa-users"></i>
-          </div>
-          <div class="pres-body">
-            <h2>Quem somos?</h2>
-            <p>Somos um grupo de <strong>projeto de extensão e pesquisa do IFRN Campus Santa Cruz</strong>, unindo Tecnologia da Informação e Libras para ensinar de forma acessível e inclusiva.</p>
-            <p>Nosso objetivo é democratizar o acesso ao conhecimento, oferecendo um site acessível e prático, focado em termos e categorias de Tecnologia da Informação (TI) em Libras.</p>
-            <p>A plataforma foi desenvolvida para ser um espaço interativo, onde os usuários podem aprender e praticar esses conceitos de forma totalmente gratuita.</p>
+      <!-- ===== Bloco 1 — Números e diferenciais da plataforma (5 cards integrados) ===== -->
+      <section class="section stats-section" id="numeros">
+        <div class="section-inner">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-hands-asl-interpreting"></i></span>
+              <strong class="stat-number">+60</strong>
+              <span class="stat-title">Termos</span>
+              <p class="stat-desc">Sinais em vídeo com exemplos</p>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--amarelo" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+              <strong class="stat-number">5</strong>
+              <span class="stat-title">Áreas de TI</span>
+              <p class="stat-desc">Redes, Programação, Eletricidade, Hardware e Software</p>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-gift"></i></span>
+              <strong class="stat-number">100%</strong>
+              <span class="stat-title">Gratuito</span>
+              <p class="stat-desc">Acesso livre para estudantes e entusiastas</p>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon stat-icon--amarelo" aria-hidden="true"><i class="fa-solid fa-universal-access"></i></span>
+              <strong class="stat-number stat-number--texto">Acessível</strong>
+              <p class="stat-desc">Interface pensada para ser usada por qualquer pessoa</p>
+            </article>
+
+            <article class="stat-card">
+              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+              <strong class="stat-number stat-number--texto">Progresso Sincronizado</strong>
+              <p class="stat-desc">Salve favoritos e acompanhe seu avanço na conta</p>
+            </article>
           </div>
         </div>
       </section>
-      <section class="presentation" id="recursos">
-      <div class="perks">
-      <div class="perk-card">
-      <span class="perk-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
-      <div>
-      <strong>100% Gratuito</strong>
-      <p>Ensino acessível e sem custo</p>
-      </div>
-      </div>
-          <div class="perk-card">
-            <span class="perk-icon"><i class="fa-solid fa-universal-access"></i></span>
-            <div>
-              <strong>Acessível</strong>
-              <p>Feito para todos os públicos</p>
-            </div>
-          </div>
-          <div class="perk-card">
-            <span class="perk-icon"><i class="fa-solid fa-chart-line"></i></span>
-            <div>
-              <strong>Progresso Sincronizado</strong>
-              <p>Salve favoritos e acompanhe seu avanço na conta.</p>
+
+      <!-- ===== Bloco 2 — Conheça a plataforma (vídeo em destaque) ===== -->
+      <section class="section video-section" id="video">
+        <div class="section-inner">
+          <header class="section-head">
+            <span class="eyebrow">Conheça a plataforma</span>
+            <h2>Veja como a plataforma funciona</h2>
+            <p>Em poucos minutos você entende como aprender os sinais, praticar com quizzes e acompanhar o seu progresso.</p>
+          </header>
+
+          <div class="video-feature">
+            <div class="video-frame">
+              <video
+                id="videoApresentacao"
+                src="/videos/apresentacao.mp4"
+                title="Vídeo de apresentação do T.I. Libras"
+                preload="metadata"
+                playsinline
+                controls>
+              </video>
             </div>
           </div>
         </div>
       </section>
-      <section class="presentation" id="categorias">
-        <div class="cat-showcase">
-          <div class="cat-showcase-head">
+
+      <!-- ===== Bloco 3 — Categorias disponíveis ===== -->
+      <section class="section categories" id="categorias">
+        <div class="section-inner">
+          <header class="section-head">
+            <span class="eyebrow">Explore o conteúdo</span>
             <h2>Categorias disponíveis</h2>
-          </div>
+            <p>Cinco áreas da Tecnologia da Informação para você aprender no seu ritmo.</p>
+          </header>
+
           <div class="cat-showcase-grid">
             <div class="cat-tile cat-redes">
               <span class="cat-tile-icon"><i class="fa-solid fa-tower-broadcast"></i></span>
@@ -108,7 +158,61 @@
           </div>
         </div>
       </section>
+
+      <!-- ===== Bloco 4 — Quem somos? (pílula + título centralizados, card clean) ===== -->
+      <section class="section about-section" id="sobre">
+        <div class="section-inner">
+          <!-- Cabeçalho centralizado FORA do card, no mesmo padrão da seção de vídeo -->
+          <header class="section-head">
+            <span class="eyebrow">Sobre o projeto</span>
+            <h2>Quem somos?</h2>
+          </header>
+
+          <!-- Card clean: sem sombra, borda sutil e apenas os parágrafos -->
+          <div class="about-card">
+            <p>Somos estudantes do <strong>curso técnico integrado em Informática</strong> (turno vespertino) do <strong>IFRN Campus Santa Cruz</strong>, reunidos em um projeto de extensão desenvolvido com o apoio e a orientação de uma <strong>intérprete de Libras</strong> e de nossos <strong>professores</strong>.</p>
+            <p>A partir dessa parceria dentro do campus, unimos os conhecimentos da área de tecnologia com a prática da Língua Brasileira de Sinais para criar uma ferramenta educacional que facilite o aprendizado de vocabulário técnico de informática de forma visual, acessível e bem estruturada.</p>
+            <p>O <strong>T.I. Libras</strong> reúne todo esse trabalho em uma plataforma gratuita e aberta para estudantes, docentes e entusiastas. Aqui, você pode explorar um sinalário organizado por áreas da computação, assistir a vídeos demonstrativos com exemplos de uso e testar seus conhecimentos na prática com quizzes interativos, acompanhando seu progresso ao longo dos estudos.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Chamada final — título/botão no meio-termo entre as ondas laterais ===== -->
+      <section class="final-cta" id="comecar">
+        <!-- Bloco do CTA: ancorado sobre a onda, no vale central entre os picos
+             laterais, com ~150px de folga até a linha mais baixa do vale -->
+        <div class="cta-inner">
+          <h2>Pronto para começar?</h2>
+          <button class="btn btn-cta btn-3d" id="ctaComecar" type="button">
+            <i class="fa-solid fa-rocket"></i> Começar agora
+          </button>
+        </div>
+
+        <div class="cta-wave" aria-hidden="true">
+          <svg viewBox="0 0 1440 320" preserveAspectRatio="none" focusable="false">
+            <!-- Gradiente equilibrado metade/metade: roxo na onda esquerda,
+                 transição longa e suave pelo rosa/magenta no vale central e
+                 laranja/amarelado em toda a onda direita. -->
+            <defs>
+              <linearGradient id="gradiente-onda-cta" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6D28D9"></stop>
+                <stop offset="22%" stop-color="#7C3AED"></stop>
+                <stop offset="50%" stop-color="#C026D3"></stop>
+                <stop offset="76%" stop-color="#EC4899"></stop>
+                <stop offset="100%" stop-color="#F59E0B"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Duas ondas suaves e simétricas. O ponto mais baixo do vale central fica
+                 em y=265 (de 320), sobrando 55 unidades de gradiente sólido contínuo
+                 abaixo do vale: o preenchimento desce até y=320 e nunca corta reto. -->
+            <path
+              fill="url(#gradiente-onda-cta)"
+              d="M0,40 C160,40 220,175 370,175 C490,175 560,265 720,265 C880,265 950,175 1070,175 C1220,175 1280,40 1440,40 L1440,320 L0,320 Z"></path>
+          </svg>
+        </div>
+      </section>
     </div>
+
     {{> login-view}}
 
     {{> register-view}}

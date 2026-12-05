@@ -209,12 +209,67 @@
 
     <div class="quiz-body-grid">
       <div class="quiz-media-col">
-        <div class="quiz-video-box">
-          <video id="qVideo" autoplay loop muted playsinline preload="auto">
-          </video>
-          <div class="quiz-video-aviso" id="qVideoAviso">
-            <i class="fa-solid fa-video-slash"></i>
-            <span>Vídeo do sinal em breve</span>
+        <!-- Mesmo player customizado do Sinalário: progresso em gradiente,
+             play/pause, contador de tempo, velocidade e tela cheia -->
+        <div class="card-video-container quiz-video-card" id="prVideoPlayer">
+          <div class="video-wrapper">
+            <video class="video-sinal" id="prVideo" autoplay loop muted playsinline
+              disablepictureinpicture preload="auto" aria-label="Vídeo do sinal em Libras">
+            </video>
+            <div class="video-indisponivel" id="prVideoAviso">
+              <i class="fa-solid fa-video-slash"></i>
+              <span>Vídeo do sinal em breve</span>
+            </div>
+          </div>
+
+          <div class="controles-sinal" id="prVideoControles">
+            <div class="linha-reproducao" role="group" aria-label="Reprodução do sinal">
+              <button class="acao-video" id="prPlayBtn" type="button" aria-label="Reproduzir"
+                title="Reproduzir">
+                <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false">
+                  <path id="prIconeReproducao" d="M6 3v14l11-7z"/>
+                </svg>
+              </button>
+              <input id="prPosicao" type="range" min="0" max="1" step="0.1" value="0" disabled
+                aria-label="Posição do vídeo">
+              <span id="prTempo" class="tempo-sinal">0:00 / 0:00</span>
+              <button class="acao-video" id="prTelaCheia" type="button" aria-label="Tela cheia"
+                title="Tela cheia" hidden>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3 7V3h4m6 0h4v4m0 6v4h-4m-6 0H3v-4"/>
+                </svg>
+              </button>
+              <div class="controle-velocidade">
+                <span class="velocidade-icone" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+                    <path d="M4.2 18a9 9 0 1 1 15.6 0H4.2ZM12 5v2M5.8 8.8l1.4 1.4M17.5 8.5l-4.3 4.3"/>
+                    <circle cx="12" cy="14" r="1.5"/>
+                  </svg>
+                </span>
+                <div class="velocidade-menu">
+                  <button type="button" class="velocidade-toggle" id="prVelocidade"
+                    aria-haspopup="listbox" aria-expanded="false" aria-label="Velocidade do vídeo">
+                    <span id="prVelocidadeAtual">Normal</span>
+                    <svg class="velocidade-seta" width="12" height="12" viewBox="0 0 16 16" fill="none"
+                      stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true" focusable="false">
+                      <path d="m4 6 4 4 4-4"/>
+                    </svg>
+                  </button>
+                  <ul class="velocidade-lista" id="prVelocidadeLista" role="listbox"
+                    aria-label="Velocidade do vídeo" hidden>
+                    <li role="option" data-taxa="0.25" tabindex="0">0,25×</li>
+                    <li role="option" data-taxa="0.5" tabindex="0">0,5×</li>
+                    <li role="option" data-taxa="0.75" tabindex="0">0,75×</li>
+                    <li role="option" data-taxa="1" tabindex="0" aria-selected="true">Normal</li>
+                    <li role="option" data-taxa="1.25" tabindex="0">1,25×</li>
+                    <li role="option" data-taxa="1.5" tabindex="0">1,5×</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

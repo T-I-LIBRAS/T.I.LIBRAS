@@ -126,13 +126,33 @@ class AppHeader extends HTMLElement {
       </header>
     `;
 
+    // Marca o botão da seção atual. O Quiz também pertence a "Praticar".
     const caminho = window.location.pathname;
-    if (caminho.includes('home.html')) {
-      this.querySelector('#nav-inicio')?.classList.add('active');
-    } else if (caminho.includes('sinalario.html')) {
-      this.querySelector('#nav-sinalario')?.classList.add('active');
-    } else if (caminho.includes('praticar.html')) {
-      this.querySelector('#nav-praticar')?.classList.add('active');
+    const secoes = [
+      { id: 'nav-inicio', rotas: ['home.html', '/home'] },
+      { id: 'nav-sinalario', rotas: ['sinalario.html', '/sinalario'] },
+      { id: 'nav-praticar', rotas: ['praticar.html', 'quiz.html', '/praticar', '/quiz'] }
+    ];
+
+    secoes.forEach(({ id, rotas }) => {
+      const link = this.querySelector(`#${id}`);
+      if (!link) return;
+
+      const ativo = rotas.some((rota) => caminho.includes(rota));
+      link.classList.toggle('active', ativo);
+
+      if (ativo) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+
+    // Botão "Eduardo" (Perfil) recebe o mesmo estado de seleção do menu:
+    // apenas o contorno fica colorido, sem preencher o fundo.
+    const perfilLink = this.querySelector('#headerPerfil');
+    if (perfilLink) {
+      const perfilAtivo = caminho.includes('perfil.html') || caminho.includes('/perfil');
+      perfilLink.classList.toggle('active', perfilAtivo);
+      if (perfilAtivo) perfilLink.setAttribute('aria-current', 'page');
+      else perfilLink.removeAttribute('aria-current');
     }
 
     const aplicarEstado = () => {
@@ -192,21 +212,22 @@ class AppFooter extends HTMLElement {
             </div>
           </div>
           <div class="footer-social">
-            <a href="${LINK_GITHUB}" target="_blank" rel="noopener noreferrer" class="social-round github" aria-label="GitHub" title="GitHub">
+            <a href="${LINK_GITHUB}" target="_blank" rel="noopener noreferrer" class="social-round" aria-label="GitHub" title="GitHub">
               <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">
                 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.62 7.62 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
               </svg>
             </a>
-            <a href="https://www.instagram.com/t.i.libras/" target="_blank" rel="noopener noreferrer" class="social-round instagram" aria-label="Instagram do T.I Libras" title="Instagram">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <a href="https://www.instagram.com/t.i.libras/" target="_blank" rel="noopener noreferrer" class="social-round" aria-label="Instagram do T.I Libras" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>
-                <circle cx="12" cy="12" r="4.2"/>
-                <circle cx="17.5" cy="6.7" r="1.15" fill="currentColor" stroke="none"/>
+                <circle cx="12" cy="12" r="4.1"/>
+                <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
               </svg>
             </a>
-            <a href="https://www.youtube.com/@t.i.libras" target="_blank" rel="noopener noreferrer" class="social-round youtube" aria-label="YouTube" title="YouTube">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                <path fill-rule="evenodd" d="M3.7 5.3C5.3 4.8 8 4.7 12 4.7s6.7.1 8.3.6c1.3.4 2 1.5 2.3 3.1.5 2.4.5 4.8 0 7.2-.3 1.6-1 2.7-2.3 3.1-1.6.5-4.3.6-8.3.6s-6.7-.1-8.3-.6c-1.3-.4-2-1.5-2.3-3.1-.5-2.4-.5-4.8 0-7.2.3-1.6 1-2.7 2.3-3.1ZM10 8.4v7.2l6-3.6-6-3.6Z"/>
+            <a href="https://www.youtube.com/@t.i.libras" target="_blank" rel="noopener noreferrer" class="social-round" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2.5" y="5.5" width="19" height="13" rx="4"/>
+                <path d="M10.2 9.3v5.4l4.6-2.7-4.6-2.7Z" fill="currentColor" stroke="none"/>
               </svg>
             </a>
           </div>

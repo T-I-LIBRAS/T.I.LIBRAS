@@ -41,8 +41,17 @@
   --raio: 6px;
   --raio-pequeno: 4px;
   --transicao: all 0.2s ease;
-  --gradiente-marca: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
-  --gradiente-suave: linear-gradient(135deg, #a855f7 0%, #f5b301 100%);
+  /* Gradiente suave da marca: roxo -> violeta -> magenta/rosa -> laranja -> amarelo.
+     Vários pontos de parada deixam a transição fluida, sem faixas duras. */
+  --gradiente-marca: linear-gradient(135deg,
+    #6d28d9 0%,
+    #7c3aed 18%,
+    #a21caf 38%,
+    #d234a2 58%,
+    #f36c4f 76%,
+    #fca32b 90%,
+    #f5b301 100%);
+  --gradiente-suave: linear-gradient(135deg, #a855f7 0%, #d234a2 50%, #f5b301 100%);
 }
 
 * {
@@ -125,24 +134,101 @@ app-footer {
   gap: 4px;
 }
 
+/* Botões de navegação (Início, Sinalário, Praticar)
+   Todos têm contorno visível + detalhe inferior tátil desde o estado normal.
+   Ativo: fundo na cor da seção + contorno na mesma cor. */
 .nav-links a {
   padding: 8px 14px;
+  border: var(--borda);
+  border-color: var(--cor-borda-forte);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-borda-forte);
   border-radius: var(--raio);
+  background: var(--cor-card);
   font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--cor-texto-suave);
+  font-weight: 700;
+  color: var(--cor-texto-medio);
   text-decoration: none;
   transition: var(--transicao);
 }
 
 .nav-links a:hover {
-  background: var(--cor-lilas-claro);
-  color: var(--cor-texto);
+  background: var(--cor-fundo-alt);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-texto-medio);
 }
 
-.nav-links a.active {
-  background: var(--cor-lilas-hover);
+/* Ativo: fundo e contorno na cor da seção */
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
   color: var(--cor-primaria-texto);
+}
+
+.nav-links a.active:hover,
+.nav-links a[aria-current="page"]:hover {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+
+/* Início: roxo da marca */
+.nav-links a#nav-inicio.active,
+.nav-links a#nav-inicio[aria-current="page"] {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+
+/* Sinalário: rosa da marca, com hover no mesmo rosa do estado ativo */
+.nav-links a#nav-sinalario.active,
+.nav-links a#nav-sinalario[aria-current="page"] {
+  background: #fce7f3;
+  border-color: #ec4899;
+  border-bottom-color: #ec4899;
+  color: #9d174d;
+}
+
+.nav-links a#nav-sinalario:hover {
+  background: #fbcfe8;
+  border-color: #ec4899;
+  border-bottom-color: #ec4899;
+  color: #9d174d;
+}
+
+.nav-links a#nav-sinalario.active:hover,
+.nav-links a#nav-sinalario[aria-current="page"]:hover {
+  background: #fbcfe8;
+  border-color: #ec4899;
+  border-bottom-color: #ec4899;
+  color: #9d174d;
+}
+
+/* Praticar: amarelo da marca, com hover no mesmo amarelo do estado ativo */
+.nav-links a#nav-praticar.active,
+.nav-links a#nav-praticar[aria-current="page"] {
+  background: var(--cor-amarelo-claro);
+  border-color: #D97706;
+  border-bottom-color: #D97706;
+  color: var(--cor-amarelo-escuro);
+}
+
+.nav-links a#nav-praticar:hover {
+  background: #fde68a;
+  border-color: #D97706;
+  border-bottom-color: #D97706;
+  color: #92400e;
+}
+
+.nav-links a#nav-praticar.active:hover,
+.nav-links a#nav-praticar[aria-current="page"]:hover {
+  background: #fde68a;
+  border-color: #D97706;
+  border-bottom-color: #D97706;
+  color: #92400e;
 }
 
 .header-actions {
@@ -163,30 +249,81 @@ app-footer {
   transition: var(--transicao);
 }
 
+/* Botões do cabeçalho com elevação inferior (toque físico) */
 .auth-btn.auth-login {
   background: var(--cor-primaria);
   color: #ffffff;
+  border: 1px solid transparent;
+  border-bottom: 3px solid #5b21b6;
 }
 
 .auth-btn.auth-register {
-  background: var(--cor-amarelo);
-  color: #3b2a04;
+  background: #F59E0B;
+  color: #ffffff;
+  font-weight: 700;
   border: 1px solid transparent;
+  border-bottom: 3px solid #B45309;
 }
 
 .auth-btn:hover {
   filter: brightness(1.05);
 }
 
+.auth-btn.auth-login:active,
+.auth-btn.auth-register:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* Perfil: contorno visível por padrão + detalhe inferior tátil.
+   Ativo: fundo lilás/roxo suave + contorno colorido. */
 .auth-btn.auth-perfil {
   gap: 8px;
-  background: var(--cor-fundo-alt);
-  color: var(--cor-primaria-texto);
+  background: var(--cor-card);
+  color: var(--cor-texto-medio);
   border: var(--borda);
+  border-color: var(--cor-borda-forte);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-borda-forte);
 }
 
 .auth-btn.auth-perfil:hover {
-  background: var(--cor-lilas-hover);
+  background: var(--cor-fundo-alt);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-texto-medio);
+  filter: none;
+}
+
+/* Clique/foco não preenchem com bloco roxo: apenas o contorno é realçado. */
+.auth-btn.auth-perfil:active,
+.auth-btn.auth-perfil:focus,
+.auth-btn.auth-perfil:focus-visible {
+  background: var(--cor-card);
+}
+
+.auth-btn.auth-perfil:active,
+.auth-btn.auth-perfil:focus-visible {
+  border-color: var(--cor-primaria);
+}
+
+.auth-btn.auth-perfil:focus-visible {
+  outline: 2px solid var(--cor-primaria-texto);
+  outline-offset: 2px;
+}
+
+.auth-btn.auth-perfil.active,
+.auth-btn.auth-perfil[aria-current="page"] {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+
+.auth-btn.auth-perfil.active:hover,
+.auth-btn.auth-perfil[aria-current="page"]:hover {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
   filter: none;
 }
 
@@ -203,18 +340,33 @@ app-footer {
   text-transform: uppercase;
 }
 
+/* Sair: contorno vermelho visível desde o estado normal + detalhe inferior.
+   Hover/clique usam o mesmo vermelho de alerta como fundo coerente. */
 .auth-btn.auth-logout {
   gap: 7px;
-  background: transparent;
-  color: var(--cor-texto-medio);
+  background: var(--cor-card);
+  color: var(--cor-erro-texto);
   border: var(--borda);
+  border-color: var(--cor-erro-borda);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-erro-texto);
 }
 
 .auth-btn.auth-logout:hover {
   background: var(--cor-erro-fundo);
   color: var(--cor-erro-texto);
-  border-color: var(--cor-erro-borda);
+  border-color: var(--cor-erro-texto);
+  border-bottom-color: var(--cor-erro-texto);
   filter: none;
+}
+
+.auth-btn.auth-logout:active,
+.auth-btn.auth-logout.active {
+  background: var(--cor-erro-fundo);
+  border-color: var(--cor-erro-texto);
+  border-bottom-color: var(--cor-erro-texto);
+  color: var(--cor-erro-texto);
+  transform: translateY(1px);
 }
 
 .icon-btn {
@@ -272,47 +424,45 @@ app-footer {
 .footer-social {
   display: grid;
   grid-auto-flow: column;
-  gap: 8px;
+  align-items: center;
+  gap: 14px;
 }
 
+/* Ícones monocromáticos na cor da marca, sem caixas/círculos de fundo. */
 .social-round {
-  width: 38px;
-  height: 38px;
-  border-radius: var(--raio);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  font-size: 1.1rem;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--cor-primaria-texto);
+  font-size: 1.15rem;
   text-decoration: none;
+  opacity: 0.85;
   transition: var(--transicao);
 }
 
 .social-round:hover {
-  filter: brightness(1.1);
+  background: transparent;
+  color: var(--cor-primaria-hover);
+  opacity: 1;
+  transform: translateY(-1px);
 }
 
 .social-round svg {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 
 .social-round:focus-visible {
-  outline: 2px solid var(--cor-lilas-texto);
+  outline: 2px solid var(--cor-primaria-texto);
   outline-offset: 3px;
-}
-
-.social-round.github {
-  background: #24292e;
-}
-
-.social-round.instagram {
-  background: linear-gradient(145deg, #7236a5, #a32771 58%, #b64432);
-}
-
-.social-round.youtube {
-  background: #dc2626;
+  border-radius: 4px;
 }
 
 .footer-links {
@@ -388,13 +538,31 @@ app-footer {
   transition: var(--transicao);
 }
 
+/* Acabamento tátil 3D: borda inferior mais espessa que "afunda" ao clicar */
+.btn-3d {
+  border-bottom-width: 4px;
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
 .btn-primary {
   background: var(--cor-primaria);
   color: #ffffff;
+  border: 1px solid transparent;
+  border-bottom: 4px solid #5b21b6;
 }
 
 .btn-primary:hover {
   background: var(--cor-primaria-hover);
+  border-bottom-color: #4c1d95;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .btn-ghost,
@@ -562,14 +730,43 @@ app-footer {
     height: 44px;
     padding: 0;
     flex-shrink: 0;
-    border: 0;
     border-radius: var(--raio);
-    background: transparent;
     color: var(--cor-primaria-texto);
     cursor: pointer;
   }
 
+  /* Acessibilidade: contorno visível e fundo coerente também no celular. */
+  .header .acess-btn {
+    border: var(--borda);
+    border-color: var(--cor-borda-forte);
+    border-bottom-width: 3px;
+    border-bottom-color: var(--cor-borda-forte);
+    background: var(--cor-card);
+  }
+
+  .mobile-menu-toggle {
+    border: 0;
+    background: transparent;
+  }
+
   .header .acess-btn:hover,
+  .header .acess-btn:active,
+  .header .acess-btn:focus {
+    background: var(--cor-fundo-alt);
+    border-color: var(--cor-borda-forte);
+  }
+
+  .header .acess-btn:focus-visible {
+    background: var(--cor-card);
+    border-color: var(--cor-primaria);
+  }
+
+  .header .acess-btn[aria-expanded="true"] {
+    background: var(--cor-lilas-claro);
+    border-color: var(--cor-primaria);
+    border-bottom-color: var(--cor-primaria);
+  }
+
   .mobile-menu-toggle:hover,
   .mobile-menu-toggle[aria-expanded="true"] {
     background: var(--cor-lilas-hover);

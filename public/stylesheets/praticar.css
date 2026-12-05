@@ -236,40 +236,36 @@
   border-color: var(--cor-borda-forte);
 }
 
+/* A cor da categoria fica nos ícones/anéis; a borda do card é neutra
+   para evitar contornos coloridos duros nos cantos arredondados. */
 .category-card.cat-hardware {
   --cor-categoria: #8B5CF6;
   --cor-categoria-suave: rgba(139, 92, 246, 0.14);
-  border-color: #8B5CF6;
 }
 
 .category-card.cat-software {
   --cor-categoria: #2E86DE;
   --cor-categoria-suave: rgba(46, 134, 222, 0.12);
-  border-color: #2E86DE;
 }
 
 .category-card.cat-programacao {
   --cor-categoria: #f59e0b;
   --cor-categoria-suave: rgba(245, 158, 11, 0.14);
-  border-color: #f59e0b;
 }
 
 .category-card.cat-eletricidade {
   --cor-categoria: #ef4444;
   --cor-categoria-suave: rgba(239, 68, 68, 0.12);
-  border-color: #ef4444;
 }
 
 .category-card.cat-redes {
   --cor-categoria: #10b981;
   --cor-categoria-suave: rgba(16, 185, 129, 0.12);
-  border-color: #10b981;
 }
 
 .category-card.cat-todos {
   --cor-categoria: #EC4899;
   --cor-categoria-suave: rgba(236, 72, 153, 0.12);
-  border-color: #EC4899;
 }
 
 .card-top {
@@ -470,10 +466,16 @@
   background: var(--cor-categoria, var(--cor-primaria));
   color: #ffffff;
   border: 1px solid transparent;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.28);
 }
 
 .btn-card-start:hover {
   filter: brightness(0.92);
+}
+
+.btn-card-start:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
 }
 
 .btn-card-consult {
@@ -540,22 +542,65 @@
   color: var(--cor-texto);
 }
 
+/* Vídeo à esquerda e alternativas à direita.
+   A coluna das opções recebe uma fatia maior (1.25fr x 1fr) para preencher
+   melhor a largura ao lado do player, sem ficar apertada no centro. */
 .quiz-body-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  gap: 24px;
   align-items: start;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
+/* Impede que o conteúdo mínimo de uma coluna estoure o grid. */
+.quiz-body-grid > * {
+  min-width: 0;
+}
+
+/* A moldura visual agora é o próprio .card-video-container do player
+   (mesmo do Sinalário), então a coluna fica limpa. */
 .quiz-media-col {
-  background: var(--cor-fundo);
-  border: var(--borda);
-  border-radius: 10px;
-  padding: 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.quiz-media-col .card-video-container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.quiz-media-col .video-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* O vídeo nunca ultrapassa o card nem invade a coluna das alternativas. */
+.quiz-media-col .video-sinal {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 14px;
 }
 
 .quiz-video-box {
@@ -620,6 +665,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
 .options-title {
@@ -849,7 +896,11 @@
 
 @media (max-width: 900px) {
   .quiz-body-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quiz-media-col .video-sinal {
+    max-height: 420px;
   }
 }
 

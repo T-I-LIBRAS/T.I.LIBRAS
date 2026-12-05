@@ -32,9 +32,8 @@
   border-radius: 16px;
   color: #ffffff;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 55% 120% at 100% 100%, rgba(245, 179, 1, 0.95) 0%, rgba(245, 179, 1, 0) 70%),
-    linear-gradient(100deg, #5b21b6 0%, #7c3aed 42%, #9333ea 62%, #f5b301 100%);
+  /* Mesmo gradiente suave da página Praticar, com transição fluida. */
+  background: var(--gradiente-marca);
 }
 
 .perfil-avatar {
@@ -228,6 +227,26 @@
   margin-top: 20px;
 }
 
+/* "Voltar ao início": botão tátil com borda inferior, sem fundo roxo no hover */
+.perfil-actions .btn-outline {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-borda-forte);
+  color: var(--cor-texto);
+}
+
+.perfil-actions .btn-outline:hover {
+  background: var(--cor-card);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-primaria-texto);
+}
+
+.perfil-actions .btn-outline:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
 /* ---------- Progresso ---------- */
 .perfil-stats {
   display: grid;
@@ -261,7 +280,7 @@
 }
 
 .perfil-stat-favoritos .perfil-stat-icone {
-  color: #d63031;
+  color: var(--cor-amarelo-escuro);
 }
 
 .perfil-stat strong {
@@ -305,7 +324,7 @@
   height: 100%;
   width: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #7c3aed, #5b21b6);
+  background: linear-gradient(90deg, #7a05e0 0%, #d234a2 38%, #f36c4f 66%, #fca32b 84%, #fcde26 100%);
   transition: width 0.6s ease;
 }
 
@@ -525,23 +544,42 @@
   font-size: 0.92rem;
 }
 
+/* Vermelho de alerta, mas com o mesmo acabamento tátil dos botões do projeto:
+   borda inferior mais grossa, elevação suave e resposta ao clique. */
 .btn-excluir {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 10px 18px;
-  border: 1px solid #991b1b;
+  border: 1px solid #b91c1c;
+  border-bottom: 3px solid #7f1d1d;
   border-radius: var(--raio);
-  background: #b91c1c;
+  background: #dc2626;
   color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
+  box-shadow: 0 2px 0 rgba(127, 29, 29, 0.18);
   transition: var(--transicao);
 }
 
 .btn-excluir:hover:not(:disabled) {
-  background: #991b1b;
+  background: #b91c1c;
+  border-color: #991b1b;
+  border-bottom-color: #7f1d1d;
+  color: #ffffff;
+}
+
+.btn-excluir:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+  box-shadow: none;
+}
+
+.btn-excluir:focus-visible {
+  outline: 3px solid var(--cor-amarelo);
+  outline-offset: 2px;
 }
 
 .btn-excluir:disabled {

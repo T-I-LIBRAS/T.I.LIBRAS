@@ -76,6 +76,7 @@
   width: 100%;
   padding: 10px 16px;
   background-color: var(--sl-superficie);
+  background-clip: padding-box;
   border: 1px solid var(--sl-borda);
   border-radius: var(--sl-raio-sm);
   font-family: inherit;
@@ -85,12 +86,20 @@
   text-align: left;
   cursor: pointer;
   box-sizing: border-box;
+  box-shadow: none;
+  outline: none;
   transition: var(--transicao);
 }
 
 .custom-select-trigger:hover,
+.custom-select-trigger:active,
 .custom-select-container.open .custom-select-trigger {
-  border-color: var(--cor-primaria);
+  border-color: var(--cor-borda-forte);
+}
+
+.custom-select-trigger:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
 }
 
 .selected-option {
@@ -142,23 +151,34 @@
   gap: 10px;
   margin: 0;
   padding: 10px 14px;
+  border: 1px solid transparent;
   border-radius: 8px;
+  background: transparent;
+  background-clip: padding-box;
+  box-sizing: border-box;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--cor-texto);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .custom-option:hover {
-  background: var(--cor-lilas-claro);
-  color: #7c3aed;
+  background: rgba(128, 128, 128, 0.12);
+  border-color: transparent;
+  color: var(--cor-texto);
 }
 
-.custom-option.active {
-  background: var(--cor-lilas-hover);
-  color: #7c3aed;
-  font-weight: 600;
+/* Selecionado/clicado: apenas contorno discreto, sem fundo roxo/lilás. */
+.custom-option:active,
+.custom-option.active,
+.custom-option.selecionado {
+  background: transparent;
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-primaria-texto);
+  font-weight: 700;
+  box-shadow: none;
+  outline: none;
 }
 
 .custom-option i,
@@ -174,7 +194,15 @@
 .icon-programacao { color: #f59e0b; }
 .icon-eletricidade { color: #ef4444; }
 .icon-redes { color: #10b981; }
-.icon-favoritos { color: #D63031; }
+/* Estrela dos favoritos com degradê dourado aplicado no próprio ícone
+   (sem borda, anel ou caixa ao redor). */
+.icon-favoritos {
+  color: #F5B301;
+  background: linear-gradient(135deg, #FDE047 0%, #F5B301 55%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 .search-box {
   flex: 0 0 auto;
@@ -245,17 +273,33 @@
   padding: 8px 10px;
   border-radius: var(--sl-raio-sm);
   border: 1px solid transparent;
+  /* Sem fundo por padrão: a cor da área só aparece no item selecionado. */
+  background: transparent;
+  /* Mantém qualquer fundo dentro do raio, sem sobras/camadas nos cantos. */
+  background-clip: padding-box;
+  box-shadow: none;
+  outline: none;
+  overflow: hidden;
   cursor: pointer;
   margin-bottom: 4px;
   transition: var(--transicao);
 }
 
+/* Hover neutro (sem cor de área), apenas para indicar interatividade. */
 .term-item:hover {
-  background: var(--cor-lilas-claro);
+  background: var(--sl-superficie-alt);
+  background-clip: padding-box;
 }
 
-.term-item.active {
-  background: var(--cor-lilas-hover);
+/* Termo selecionado: única camada de fundo na cor da área + borda simples.
+   Sem box-shadow/outline para não criar borda dupla ou artefato nos cantos. */
+.term-item.active,
+.term-item.active:hover {
+  background: var(--termo-fundo-ativo, transparent);
+  border-color: var(--cor-borda-forte);
+  background-clip: padding-box;
+  box-shadow: none;
+  outline: none;
 }
 
 .term-item-content {
@@ -287,35 +331,52 @@
   opacity: 0.62;
 }
 
+/* Botão da estrela: sem caixa, borda, fundo ou brilho — apenas o SVG. */
 .btn-fav {
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-size: 1rem;
-  padding: 2px;
-  color: var(--cor-texto);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
   flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: var(--transicao);
 }
 
-.btn-fav:hover {
-  color: #FACC15;
+.btn-fav:hover,
+.btn-fav[aria-pressed="true"] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
-/* Estrelas de favoritar: o degradê e as pontas arredondadas vêm do próprio SVG.
-   Quando marcada, a estrela recebe um brilho suave para destacar a seleção. */
+.btn-fav:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* Estrelas: gradiente radial no próprio preenchimento do SVG, deixando as
+   pontas/cantos levemente mais escuros. Sem stroke, borda ou glow. */
 .btn-fav .icone-estrela,
 .btn-fav .icone-estrela.preenchida,
 .btn-fav-large .icone-estrela,
 .btn-fav-large .icone-estrela.preenchida {
   display: block;
+  width: 21px;
+  height: 21px;
   filter: none;
   transition: transform 0.18s ease;
 }
 
-.btn-fav .icone-estrela.preenchida,
+.btn-fav-large .icone-estrela,
 .btn-fav-large .icone-estrela.preenchida {
-  filter: drop-shadow(0 0 4px rgba(255, 110, 199, 0.55))
-    drop-shadow(0 0 9px rgba(255, 224, 102, 0.45));
+  width: 23px;
+  height: 23px;
 }
 
 .btn-fav:hover .icone-estrela,
@@ -351,9 +412,17 @@
   align-items: stretch;
   align-content: center;
   position: relative;
-  background-color: var(--cor-lilas);
+  /* Card colorido pela área (--cor-categoria), sem borda/camada extra. */
+  background-color: var(--cor-categoria, var(--cor-lilas));
+  background-clip: padding-box;
   color: #ffffff;
-  border-radius: var(--sl-raio-sm);
+  border: 0;
+  border-radius: 14px;
+  /* Sem borda lateral, box-shadow, outline ou camada dupla:
+     nada vaza/desalinha nas pontas arredondadas. */
+  box-shadow: none;
+  outline: none;
+  overflow: hidden;
   padding: 10px 20px;
   height: auto;
   min-height: unset;
@@ -370,6 +439,11 @@
 .category-row i {
   font-size: 0.8rem;
   opacity: 0.92;
+  color: #ffffff;
+}
+
+.term-header .category-tag {
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .term-title-row {
@@ -402,23 +476,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(255, 255, 255, 0.18);
-  border: none;
-  border-radius: 50%;
-  color: var(--cor-texto);
+  /* Sem círculo, fundo, borda ou brilho: apenas a estrela do SVG. */
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  color: #ffffff;
   font-size: 1.1rem;
   cursor: pointer;
   transition: var(--transicao);
 }
 
-.btn-fav-large:hover {
-  background-color: rgba(255, 255, 255, 0.32);
-  color: #FACC15;
+.btn-fav-large:hover,
+.btn-fav-large.favoritado {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
-.btn-fav-large.favoritado {
-  background-color: rgba(255, 224, 102, 0.28);
-  box-shadow: 0 0 0 4px rgba(255, 224, 102, 0.18);
+.btn-fav-large:hover {
+  color: #FDE047;
+}
+
+.btn-fav-large:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 50%;
 }
 
 .card-video-container {

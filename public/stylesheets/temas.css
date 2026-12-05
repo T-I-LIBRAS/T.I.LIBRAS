@@ -44,6 +44,46 @@
   color: #fff;
 }
 
+/* ---------- Navegação no TEMA ESCURO ---------- */
+/* Sinalário ativo: fundo rosa escuro bem definido, texto claro e contorno rosa.
+   O :not([data-contraste="alto"]) preserva a borda sólida do alto contraste. */
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario.active,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario[aria-current="page"] {
+  background: #831843;
+  border-color: #f472b6;
+  border-bottom-color: #f472b6;
+  color: #fce7f3;
+}
+
+/* Hover do Sinalário no mesmo rosa (tom mais vivo). */
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario:hover,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario.active:hover,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario[aria-current="page"]:hover {
+  background: #9d174d;
+  border-color: #f9a8d4;
+  border-bottom-color: #f9a8d4;
+  color: #fff1f2;
+}
+
+/* Praticar ativo: amarelo escuro legível com contorno amarelo. */
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-praticar.active,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-praticar[aria-current="page"] {
+  background: #3f3009;
+  border-color: #fbbf24;
+  border-bottom-color: #fbbf24;
+  color: #fde68a;
+}
+
+/* Hover do Praticar no mesmo amarelo. */
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-praticar:hover,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-praticar.active:hover,
+:root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-praticar[aria-current="page"]:hover {
+  background: #4d3a0d;
+  border-color: #fcd34d;
+  border-bottom-color: #fcd34d;
+  color: #fef3c7;
+}
+
 /* ---------- ALTO CONTRASTE (claro) ---------- */
 :root[data-contraste="alto"] {
   --cor-fundo: #ffffff;
@@ -172,7 +212,22 @@
   border: 2px solid var(--cor-borda);
 }
 
+/* No alto contraste, os itens ativos usam cor sólida da marca e borda visível,
+   independentemente da cor específica de cada seção. */
+:root[data-contraste="alto"] .nav-links a#nav-inicio.active,
+:root[data-contraste="alto"] .nav-links a#nav-inicio[aria-current="page"],
+:root[data-contraste="alto"] .nav-links a#nav-sinalario.active,
+:root[data-contraste="alto"] .nav-links a#nav-sinalario[aria-current="page"],
+:root[data-contraste="alto"] .nav-links a#nav-praticar.active,
+:root[data-contraste="alto"] .nav-links a#nav-praticar[aria-current="page"] {
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-borda);
+  color: #ffffff;
+  text-decoration: underline;
+}
+
 :root[data-contraste="alto"] .auth-btn,
+:root[data-contraste="alto"] .acess-btn,
 :root[data-contraste="alto"] .btn-primary {
   border: 2px solid var(--cor-borda);
 }
@@ -217,6 +272,8 @@
   position: relative;
 }
 
+/* Acessibilidade: contorno visível por padrão + detalhe inferior tátil.
+   Expandido/selecionado: fundo lilás suave + contorno roxo. */
 .acess-btn {
   display: inline-flex;
   align-items: center;
@@ -225,16 +282,42 @@
   height: 40px;
   border-radius: var(--raio);
   border: var(--borda);
+  border-color: var(--cor-borda-forte);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-borda-forte);
   background: var(--cor-card);
-  color: var(--cor-texto);
+  color: var(--cor-texto-medio);
   font-size: 1.15rem;
   cursor: pointer;
   transition: var(--transicao);
 }
 
 .acess-btn:hover,
+.acess-btn:active {
+  background: var(--cor-fundo-alt);
+  background-color: var(--cor-fundo-alt);
+  border-color: var(--cor-borda-forte);
+}
+
+/* Foco apenas realça o contorno, sem bloco de fundo colorido. */
+.acess-btn:focus,
+.acess-btn:focus-visible {
+  background: var(--cor-card);
+  background-color: var(--cor-card);
+}
+
 .acess-btn[aria-expanded="true"] {
-  background: var(--cor-lilas-hover);
+  background: var(--cor-lilas-claro);
+  background-color: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+
+.acess-btn:focus-visible {
+  border-color: var(--cor-primaria);
+  outline: 2px solid var(--cor-primaria-texto);
+  outline-offset: 2px;
 }
 
 .acess-icone-tema {
@@ -351,14 +434,24 @@
   cursor: pointer;
 }
 
-.acess-opcao:hover {
-  background: var(--cor-lilas-hover);
+/* Estado das opções sem bloco colorido: apenas borda/texto em destaque. */
+.acess-opcao:hover,
+.acess-opcao:active,
+.acess-opcao:focus,
+.acess-opcao:focus-visible {
+  background: var(--cor-card);
 }
 
 .acess-opcao[aria-pressed="true"] {
-  background: var(--cor-primaria);
+  background: transparent;
   border-color: var(--cor-primaria);
-  color: #ffffff;
+  color: var(--cor-primaria-texto);
+  font-weight: 800;
+}
+
+.acess-opcao:focus-visible {
+  outline: 2px solid var(--cor-primaria-texto);
+  outline-offset: 2px;
 }
 
 .acess-restaurar {

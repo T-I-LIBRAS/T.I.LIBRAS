@@ -51,25 +51,35 @@
   overflow: hidden;
 }
 
+/* Mesmo padrão do botão "Voltar" do quiz: pill sutil, borda fina e
+   ícone centralizado, com hover limpo (sem sublinhado). */
 .btn-back-inline {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 0;
-  border: none;
-  background: none;
-  box-shadow: none;
+  gap: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  background: var(--cor-card);
   color: var(--cor-primaria-texto);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: var(--transicao);
 }
 
 .btn-back-inline:hover {
-  color: var(--cor-primaria-2);
-  text-decoration: underline;
+  background: var(--cor-lilas-suave);
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+  text-decoration: none;
+}
+
+.btn-back-inline i {
+  font-size: 0.8rem;
+  line-height: 1;
 }
 
 .auth-card .btn-back-inline {
@@ -94,10 +104,8 @@
   margin: 0;
   background: var(--cor-card);
   border: none;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-  border-top-right-radius: 24px;
-  border-bottom-right-radius: 24px;
+  /* Divisão reta entre o painel branco e o painel em gradiente */
+  border-radius: 0;
   padding: 40px clamp(24px, 4vw, 56px);
   display: flex;
   flex-direction: column;
@@ -112,12 +120,14 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* Formulário + links de alternância formam um grupo coeso e centrado,
+     sem o rodapé ser empurrado para o fim do card. */
+  justify-content: center;
   gap: 18px;
 }
 
 .auth-form-main {
-  margin: auto 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
 }
@@ -130,6 +140,11 @@
 .auth-heading {
   font-size: 1.35rem;
   margin-bottom: 12px;
+}
+
+/* Título "Entrar" centralizado (mantém o respiro vertical do heading) */
+.auth-heading--center {
+  text-align: center;
 }
 
 .form .field {
@@ -235,6 +250,11 @@
   margin-top: 16px;
 }
 
+/* Botão "Entrar" do login: mais respiro em relação ao "Lembrar de mim" */
+#loginForm .form-actions {
+  margin-top: 26px;
+}
+
 .btn-full {
   width: 100%;
 }
@@ -247,7 +267,7 @@
 }
 
 .auth-switch {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 0.9rem;
   color: var(--cor-texto-suave);
   text-align: center;
@@ -267,15 +287,23 @@
   text-decoration: underline;
 }
 
-.small-info {
-  margin-top: 12px;
+/* Aviso legal do login (Termos + Política de Privacidade) */
+.auth-legal {
+  margin: 12px 0 0;
   color: var(--cor-texto-suave);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
-.small-info a {
+.auth-legal a {
   color: var(--cor-primaria-texto);
+  font-weight: 600;
   text-decoration: none;
+}
+
+.auth-legal a:hover {
+  text-decoration: underline;
 }
 
 .btn-create {
@@ -349,7 +377,8 @@
     flex: none;
     max-width: none;
     margin: 0;
-    gap: 0;
+    justify-content: flex-start;
+    gap: 12px;
   }
 
   .auth-form-main {

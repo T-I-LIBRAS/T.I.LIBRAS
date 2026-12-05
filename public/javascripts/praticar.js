@@ -291,11 +291,11 @@ function obterImagemPadrao() {
 }
 
 function videoDaPergunta() {
-  return document.getElementById('qVideo');
+  return document.getElementById('prVideo');
 }
 
 function avisoDaPergunta() {
-  return document.getElementById('qVideoAviso');
+  return document.getElementById('prVideoAviso');
 }
 
 function pararVideoDaPergunta() {
@@ -336,9 +336,11 @@ function atualizarContadorDaPergunta(indice, total) {
 function carregarVideoDaPergunta(pergunta) {
   const video = videoDaPergunta();
   const aviso = avisoDaPergunta();
+  const controles = document.getElementById('prVideoControles');
   if (!video) return;
 
   if (aviso) aviso.classList.remove('esta-visivel');
+  if (controles) controles.hidden = false;
 
   const fonte = pergunta && pergunta.video ? pergunta.video : '';
 
@@ -348,11 +350,15 @@ function carregarVideoDaPergunta(pergunta) {
     video.removeAttribute('src');
     video.load();
     if (aviso) aviso.classList.add('esta-visivel');
+    if (controles) controles.hidden = true;
     return;
   }
 
   // Link do YouTube: toca no iframe, sem controles para não entregar a resposta.
-  if (window.VideoYoutube && window.VideoYoutube.exibir(video, fonte, { controles: false })) return;
+  if (window.VideoYoutube && window.VideoYoutube.exibir(video, fonte, { controles: false })) {
+    if (controles) controles.hidden = true;
+    return;
+  }
 
   video.pause();
   video.src = fonte;
@@ -361,6 +367,173 @@ function carregarVideoDaPergunta(pergunta) {
 
   const promessa = video.play();
   if (promessa && typeof promessa.catch === 'function') promessa.catch(() => {});
+}
+
+// Player customizado idêntico ao do Sinalário:
+// play/pause, barra de progresso em gradiente, tempo, velocidade e tela cheia.
+function conectarPlayerDoQuiz() {
+  const video = videoDaPergunta();
+  if (!video) return;
+
+  const botao = document.getElementById('prPlayBtn');
+  const icone = document.getElementById('prIconeReproducao');
+  const posicao = document.getElementById('prPosicao');
+  const tempo = document.getElementById('prTempo');
+  const player = document.getElementById('prVideoPlayer');
+  const telaCheia = document.getElementById('prTelaCheia');
+
+  const tentarReproduzir = () => {
+    const promessa = video.play();
+    if (promessa && typeof promessa.catch === 'function') promessa.catch(() => {});
+  };
+
+  function atualizarBotao() {
+    if (!botao || !icone) return;
+    const parado = video.paused;
+    icone.setAttribute('d', parado ? 'M6 3v14l11-7z' : 'M4 3h4v14H4zM12 3h4v14h-4z');
+    botao.title = parado ? 'Reproduzir' : 'Pausar';
+    botao.setAttribute('aria-label', parado ? 'Reproduzir' : 'Pausar');
+  }
+
+  function formatarTempo(segundos) {
+    const valor = Math.floor(Number(segundos) || 0);
+    return `${Math.floor(valor / 60)}:${String(valor % 60).padStart(2, '0')}`;
+  }
+
+  function atualizarPosicao() {
+    if (!posicao || !tempo) return;
+
+    const duracao = Number.isFinite(video.duration) ? video.duration : 0;
+    const atual = Math.min(video.currentTime || 0, duracao);
+
+    posicao.disabled = duracao <= 0;
+    posicao.max = String(duracao || 1);
+    posicao.value = String(atual);
+    tempo.textContent = `${formatarTempo(atual)} / ${formatarTempo(duracao)}`;
+    posicao.setAttribute('aria-valuetext', tempo.textContent);
+
+    const percentual = duracao > 0 ? (atual / duracao) * 100 : 0;
+    posicao.style.setProperty(
+      '--progresso-sinal',
+      `${Math.max(0, Math.min(100, percentual))}%`
+    );
+  }
+
+  function alternarReproducao() {
+    if (video.paused) tentarReproduzir();
+    else video.pause();
+  }
+
+  if (botao) botao.addEventListener('click', alternarReproducao);
+  video.addEventListener('click', alternarReproducao);
+  video.addEventListener('play', atualizarBotao);
+  video.addEventListener('pause', atualizarBotao);
+  video.addEventListener('emptied', atualizarBotao);
+
+  for (const evento of ['timeupdate', 'durationchange', 'emptied', 'loadedmetadata']) {
+    video.addEventListener(evento, atualizarPosicao);
+  }
+
+  if (posicao) {
+    posicao.addEventListener('input', () => {
+      if (!posicao.disabled) video.currentTime = Number(posicao.value);
+    });
+  }
+
+  video.addEventListener('volumechange', () => {
+    if (!video.muted) video.muted = true;
+  });
+
+  if (telaCheia && player && document.fullscreenEnabled && player.requestFullscreen) {
+    telaCheia.hidden = false;
+    telaCheia.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === player) await document.exitFullscreen();
+        else await player.requestFullscreen();
+      } catch {
+        // O navegador pode cancelar a transição; o vídeo continua na página.
+      }
+    });
+
+    document.addEventListener('fullscreenchange', () => {
+      const texto = document.fullscreenElement === player ? 'Sair da tela cheia' : 'Tela cheia';
+      telaCheia.title = texto;
+      telaCheia.setAttribute('aria-label', texto);
+    });
+  }
+
+  const menuVelocidade = document.querySelector('#prVideoPlayer .velocidade-menu');
+  const botaoVelocidade = document.getElementById('prVelocidade');
+  const listaVelocidade = document.getElementById('prVelocidadeLista');
+  const rotuloVelocidade = document.getElementById('prVelocidadeAtual');
+
+  if (menuVelocidade && botaoVelocidade && listaVelocidade && rotuloVelocidade
+      && !menuVelocidade.dataset.pronto) {
+    menuVelocidade.dataset.pronto = 'true';
+
+    const rotuloDaTaxa = (taxa) => (Number(taxa) === 1
+      ? 'Normal'
+      : `${Number(taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×`);
+
+    const marcarTaxa = (taxa) => {
+      rotuloVelocidade.textContent = rotuloDaTaxa(taxa);
+      Array.from(listaVelocidade.querySelectorAll('[data-taxa]')).forEach((item) => {
+        item.setAttribute('aria-selected', String(Number(item.dataset.taxa) === Number(taxa)));
+      });
+    };
+
+    const abrirLista = (abrir) => {
+      listaVelocidade.hidden = !abrir;
+      botaoVelocidade.setAttribute('aria-expanded', String(abrir));
+    };
+
+    const aplicarTaxa = (taxa) => {
+      video.defaultPlaybackRate = taxa;
+      video.playbackRate = taxa;
+      marcarTaxa(taxa);
+    };
+
+    botaoVelocidade.addEventListener('click', (evento) => {
+      evento.stopPropagation();
+      abrirLista(listaVelocidade.hidden);
+    });
+
+    const escolherItem = (evento) => {
+      const item = evento.target.closest('[data-taxa]');
+      if (!item) return;
+      evento.preventDefault();
+      aplicarTaxa(Number(item.dataset.taxa));
+      abrirLista(false);
+      botaoVelocidade.focus();
+    };
+
+    listaVelocidade.addEventListener('click', escolherItem);
+    listaVelocidade.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Enter' || evento.key === ' ') escolherItem(evento);
+    });
+
+    document.addEventListener('click', (evento) => {
+      if (!(evento.target instanceof Element)
+        || !evento.target.closest('#prVideoPlayer .velocidade-menu')) {
+        abrirLista(false);
+      }
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') abrirLista(false);
+    });
+
+    video.addEventListener('ratechange', () => {
+      const taxa = video.playbackRate;
+      marcarTaxa(taxa);
+      if (video.defaultPlaybackRate !== taxa) video.defaultPlaybackRate = taxa;
+    });
+
+    marcarTaxa(Number(video.playbackRate) || 1);
+  }
+
+  atualizarBotao();
+  atualizarPosicao();
 }
 
 function nomesDasOpcoes(pergunta) {
@@ -652,6 +825,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const video = videoDaPergunta();
   const aviso = avisoDaPergunta();
+
+  conectarPlayerDoQuiz();
 
   if (video) {
     video.addEventListener('error', () => {

@@ -20,27 +20,28 @@ const paginas = [
   {
     urls: ['/', '/index.html'],
     view: 'index',
-    title: 'T.I. Libras - Aprenda TI em Libras',
-    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=2', '/stylesheets/inicio.css', '/stylesheets/auth.css'],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js'],
-    scripts: ['/javascripts/inicio.js', '/javascripts/auth.js', '/javascripts/auth-guard.js']
+    title: 'T.I. Libras - Aprenda termos de TI em Libras',
+    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=7', '/stylesheets/inicio.css?v=5', '/stylesheets/auth.css'],
+    // termos.js entra aqui para os números reais da plataforma (total de termos)
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
+    scripts: ['/javascripts/inicio.js?v=5', '/javascripts/auth.js', '/javascripts/auth-guard.js']
   },
   {
     urls: ['/home.html'],
     view: 'home/index',
     title: 'T.I Libras - Início',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/home.css?v=5'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=7', '/stylesheets/home.css?v=5'],
     // termos.js entra aqui para o "Progresso total" saber quantos termos existem
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
     scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/home.js?v=7']
   },
   {
     urls: ['/perfil.html'],
     view: 'perfil/index',
     title: 'T.I Libras - Meu Perfil',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/perfil.css'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=7', '/stylesheets/perfil.css'],
     // termos.js entra aqui para o progresso geral saber quantos termos existem
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
     scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/perfil.js?v=3']
   },
   {
@@ -49,42 +50,44 @@ const paginas = [
     title: 'T.I Libras - Quiz Prático',
     // Aqui o Font Awesome vem DEPOIS do CSS do site (era assim no <head> original).
     // quiz.css também é carregado porque as duas páginas de quiz dividem .quiz-card e .quiz-header.
-    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=3', '/stylesheets/quiz.css?v=10', FONT_AWESOME_6_5_2],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=64']
+    // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
+    styles: ['/stylesheets/style.css?v=7', '/stylesheets/praticar.css?v=6', '/stylesheets/sinalario.css?v=7', '/stylesheets/quiz.css?v=13', FONT_AWESOME_6_5_2],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=65']
   },
   {
     urls: ['/quiz.html'],
     view: 'quiz/index',
     title: 'T.I. Libras - Quiz Interativo',
     // Sem Font Awesome (como no original). praticar.css entra porque quiz-card/quiz-header estão definidos nele também.
-    styles: ['/stylesheets/style.css?v=2', '/stylesheets/praticar.css?v=3', '/stylesheets/quiz.css?v=10'],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=51']
+    // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
+    styles: ['/stylesheets/style.css?v=7', '/stylesheets/praticar.css?v=6', '/stylesheets/sinalario.css?v=7', '/stylesheets/quiz.css?v=13'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=52']
   },
   {
     urls: ['/ficha-tecnica.html'],
     view: 'ficha-tecnica/index',
     title: 'T.I Libras - Ficha Técnica',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/ficha-tecnica.css'],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=7', '/stylesheets/ficha-tecnica.css'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js'],
     scripts: ['/javascripts/auth.js']
   },
   {
     urls: ['/termos.html'],
     view: 'termos/index',
     title: 'T.I Libras - Termos de Uso e Privacidade',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/termos.css'],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=7', '/stylesheets/termos.css'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js'],
     scripts: ['/javascripts/auth.js']
   },
   {
     urls: ['/sinalario.html'],
     view: 'sinalario/index',
     title: 'T.I Libras - Sinalário',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=2', '/stylesheets/sinalario.css?v=2'],
-    headScripts: ['/javascripts/components.js?v=3', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/youtube-video.js', '/javascripts/busca-sinalario.js', '/javascripts/sinalario.js?v=52']
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=7', '/stylesheets/sinalario.css?v=7'],
+    headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/youtube-video.js', '/javascripts/busca-sinalario.js', '/javascripts/sinalario.js?v=54']
   }
 ];
 

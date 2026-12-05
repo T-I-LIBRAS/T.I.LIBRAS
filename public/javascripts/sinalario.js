@@ -32,7 +32,7 @@ const ICONES_DO_FILTRO = {
   programacao: 'fa-laptop-code',
   eletricidade: 'fa-plug',
   redes: 'fa-tower-broadcast',
-  favoritos: 'fa-heart'
+  favoritos: 'fa-star'
 };
 
 const ANTECEDENCIA_DO_FIM = 1;
@@ -50,33 +50,50 @@ function normalizar(texto) {
   return String(texto).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-// Estrela do favorito: quando favoritada, usa um degradê quente de rosa vibrante,
-// coral e amarelo dourado (#EC4899 -> #F97316 45% -> #FACC15), sem contorno e sem sombra.
-// Quando não favoritada, fica vazada com contorno fino na cor do tema.
-// O stroke usa o próprio degradê apenas para arredondar levemente as pontas.
-let contadorGradienteEstrela = 0;
+let estrelaFavoritoContador = 0;
 
+// Estrela do favorito: sem stroke/contorno e sem qualquer caixa ao redor.
+// O preenchimento usa um gradiente radial no próprio SVG, deixando as pontas
+// e cantos levemente mais escuros/densos de forma suave.
 function estrelaFavoritoHtml(preenchida) {
-  const idGradiente = `logo-star-gradient-${++contadorGradienteEstrela}`;
-  const defs = preenchida
-    ? `<defs>
-        <linearGradient id="${idGradiente}" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FF6EC7" />
-          <stop offset="45%" stop-color="#FF9E4D" />
-          <stop offset="100%" stop-color="#FFE066" />
-        </linearGradient>
-      </defs>`
-    : '';
-
+  const gradienteId = `estrelaFavorito${++estrelaFavoritoContador}`;
+  const paradas = preenchida
+    ? ['#FDE68A', '#F5B301', '#B45309']
+    : ['#F1F5F9', '#CBD5E1', '#94A3B8'];
   return `
     <svg class="icone-estrela${preenchida ? ' preenchida' : ''}" viewBox="0 0 24 24"
-      width="20" height="20" aria-hidden="true" focusable="false">
-      ${defs}
+      width="21" height="21" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="${gradienteId}" cx="50%" cy="42%" r="65%">
+          <stop offset="0%" stop-color="${paradas[0]}" />
+          <stop offset="55%" stop-color="${paradas[1]}" />
+          <stop offset="100%" stop-color="${paradas[2]}" />
+        </radialGradient>
+      </defs>
       <path d="M12 2.6l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.62l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.6Z"
-        fill="${preenchida ? `url(#${idGradiente})` : 'none'}"
-        stroke="${preenchida ? `url(#${idGradiente})` : 'currentColor'}"
-        stroke-width="${preenchida ? '1.6' : '2'}" stroke-linejoin="round" stroke-linecap="round" />
+        fill="url(#${gradienteId})"
+        stroke="none"
+        stroke-linejoin="round"
+        stroke-linecap="round" />
     </svg>`;
+}
+
+// Converte a cor da área em um rgba bem suave para o fundo dos itens do menu.
+function fundoDaArea(cor, alfa) {
+  const hex = String(cor || '').replace('#', '');
+  const completo = hex.length === 3
+    ? hex.split('').map((caractere) => caractere + caractere).join('')
+    : hex;
+
+  const valor = parseInt(completo, 16);
+  if (!Number.isFinite(valor) || completo.length !== 6) {
+    return `rgba(139, 92, 246, ${alfa})`;
+  }
+
+  const r = (valor >> 16) & 255;
+  const g = (valor >> 8) & 255;
+  const b = valor & 255;
+  return `rgba(${r}, ${g}, ${b}, ${alfa})`;
 }
 
 function videoDoSinal() {
@@ -413,8 +430,10 @@ function renderizarLista() {
     `;
 
     if (ativo) {
+      // Somente o item selecionado recebe o fundo na cor da área.
+      // A borda única e o fundo ficam dentro do raio, sem borda dupla.
+      linha.style.setProperty('--termo-fundo-ativo', fundoDaArea(cor, 0.12));
       linha.style.borderColor = cor;
-      linha.style.backgroundColor = cor + '1a';
 
       const nomeEl = linha.querySelector('.term-item-content strong');
       if (nomeEl) nomeEl.style.color = cor;
@@ -445,7 +464,8 @@ function exibirTermoAtual() {
   const cor = CORES_DAS_AREAS[termoAtual.categoria] || '#8B5CF6';
 
   const cabecalho = document.getElementById('termHeader');
-  if (cabecalho) cabecalho.style.background = cor;
+  // Sem fundo chapado: a cor da área vira um filete/realce sutil no card.
+  if (cabecalho) cabecalho.style.setProperty('--cor-categoria', cor);
 
   document.getElementById('displayTerm').textContent = termoAtual.termo;
   document.getElementById('displayCategory').textContent = termoAtual.categoria.toUpperCase();

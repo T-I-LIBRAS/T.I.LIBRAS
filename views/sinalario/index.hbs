@@ -33,7 +33,7 @@
               <i class="fa-solid fa-tower-broadcast icon-redes"></i> Redes
             </div>
             <div class="custom-option" data-value="favoritos" role="option">
-              <i class="fa-solid fa-heart icon-favoritos"></i> Favoritos
+              <i class="fa-solid fa-star icon-favoritos"></i> Favoritos
             </div>
           </div>
         </div>
@@ -61,9 +61,18 @@
       <div class="term-title-row">
         <h2 id="displayTerm">Monitor</h2>
         <button class="btn-fav-large" id="btnMainFav" type="button" title="Favoritar termo" aria-pressed="false">
-          <svg class="icone-estrela" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <svg class="icone-estrela" viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="gradEstrelaMain" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#F1F5F9" />
+                <stop offset="55%" stop-color="#CBD5E1" />
+                <stop offset="100%" stop-color="#94A3B8" />
+              </radialGradient>
+            </defs>
             <path d="M12 2.6l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.62l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.6Z"
-              fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+              fill="url(#gradEstrelaMain)"
+              stroke="none"
+              stroke-linejoin="round" stroke-linecap="round" />
           </svg>
         </button>
       </div>
