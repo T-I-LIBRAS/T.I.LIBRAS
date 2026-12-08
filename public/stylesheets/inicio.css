@@ -60,6 +60,13 @@
   top: -220px;
   right: -140px;
   background: radial-gradient(circle, rgba(255, 255, 255, 0.20) 0%, transparent 68%);
+  /* Única animação de fundo além dos anéis: respiração muito sutil do brilho */
+  animation: hero-glow-breathe 14s ease-in-out infinite;
+}
+
+@keyframes hero-glow-breathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.07); opacity: 0.72; }
 }
 
 .hero::after {
@@ -240,7 +247,7 @@
 
 .mascot-stage {
   position: relative;
-  width: min(100%, 440px);
+  width: min(100%, 468px);
   margin: 0 auto;
   aspect-ratio: 1 / 1;
   display: flex;
@@ -274,12 +281,35 @@
   background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
 }
 
-/* Centro reservado para a imagem oficial do mascote (vazio por enquanto) */
+/* Centro dos anéis: imagem oficial do mascote (retrato 3:4).
+   62% de largura => ~83% de altura, com folga nos anéis externos e nos balões. */
 .mascot-slot {
   position: relative;
   z-index: 1;
-  width: 58%;
-  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  max-width: 300px;
+  aspect-ratio: 3 / 4;
+  /* leve subida para não encostar no balão "Bora aprender?" */
+  transform: translateY(-2%);
+  pointer-events: none;
+}
+
+/* A imagem se ajusta ao slot sem distorção e sem estourar os anéis.
+   O mascote é estático: nenhuma animação de flutuação/movimento. */
+.mascot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 16px 28px rgba(46, 16, 101, 0.30));
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Balões flutuantes ao redor do mascote */
@@ -306,9 +336,11 @@
   transform: rotate(45deg);
 }
 
+/* Balão "Oi!" na diagonal superior direita, rente à cabeça/mão que acena:
+   próximo o bastante para parecer que o mascote fala, mas fora do desenho. */
 .mascot-bubble--oi {
-  top: 6%;
-  right: 2%;
+  top: 26%;
+  right: 13%;
   animation: mascot-float 4.6s ease-in-out infinite;
 }
 
@@ -317,9 +349,10 @@
   left: 22%;
 }
 
+/* Balão inferior esquerdo mantendo o equilíbrio diagonal com o "Oi!" */
 .mascot-bubble--bora {
-  bottom: 8%;
-  left: 0;
+  bottom: 6%;
+  left: -2%;
   animation: mascot-float 5.4s ease-in-out infinite 0.8s;
 }
 
@@ -468,37 +501,333 @@
 }
 
 /* =====================================================================
-   BLOCO 2 — VÍDEO DE APRESENTAÇÃO (moldura abraçando o player)
+   BLOCO 2 — CONHEÇA A PLATAFORMA
+   Duas colunas: à esquerda o cabeçalho (tag, título e subtítulo) alinhado
+   à esquerda logo acima do player; à direita a ilustração do mascote.
    ===================================================================== */
 .video-feature {
   width: 100%;
-  max-width: 820px;
+  max-width: 1240px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3.4vw, 56px);
 }
 
-/* Moldura com borda em gradiente da marca: padding + background, sem sombra */
-.video-frame {
-  display: block;
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
-  padding: 5px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 48%, #f59e0b 100%);
-  border: 0;
-  box-shadow: none !important;
+/* Coluna esquerda: texto + player empilhados */
+.video-column {
+  min-width: 0;
 }
 
-/* O player preenche a moldura por inteiro: nenhum espaço vazio à direita/embaixo */
-.video-frame video,
-.video-frame iframe {
+/* Cabeçalho da seção no fluxo da coluna, alinhado à esquerda */
+.video-head {
+  max-width: 620px;
+  margin: 0 0 clamp(16px, 2vw, 24px);
+  text-align: left;
+}
+
+.video-head h2 {
+  font-size: clamp(1.5rem, 2.7vw, 2.05rem);
+  line-height: 1.25;
+  color: var(--cor-titulo);
+  margin: 10px 0 8px;
+}
+
+.video-head p {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+/* Card do player: mesmo componente customizado do Sinalário e do Quiz,
+   reproduzido aqui com escopo próprio (a home não carrega sinalario.css) */
+.video-player-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(46, 16, 101, 0.10);
+}
+
+.video-player-card .video-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* O vídeo de apresentação é 16:9: preenche o card sem tarjas */
+.video-player-card .video-sinal {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 9;
   border: 0;
-  border-radius: 15px;
-  object-fit: contain;
+  border-radius: 12px;
   background: var(--cor-texto);
+  object-fit: contain;
+  overflow: hidden;
+}
+
+.video-player-card .controles-sinal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.video-player-card .controles-sinal[hidden],
+.video-player-card .acao-video[hidden] {
+  display: none;
+}
+
+.video-player-card .linha-reproducao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--cor-texto-medio);
+}
+
+.video-player-card .acao-video {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: var(--borda);
+  border-radius: 50%;
+  background: var(--cor-card);
+  color: var(--cor-lilas-texto);
+  cursor: pointer;
+  transition: var(--transicao);
+}
+
+.video-player-card .acao-video:hover {
+  background: var(--cor-lilas-claro);
+}
+
+.video-player-card .acao-video svg {
+  width: 16px;
+  height: 16px;
+}
+
+.video-player-card .linha-reproducao :focus-visible {
+  outline: 2px solid var(--cor-lilas-texto);
+  outline-offset: 2px;
+}
+
+.video-player-card .linha-reproducao input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 14px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Progresso em gradiente da marca, igual ao Sinalário */
+.video-player-card .linha-reproducao input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%) 0 0 / var(--progresso-sinal, 0%) 100% no-repeat,
+    var(--cor-trilho);
+}
+
+.video-player-card .linha-reproducao input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--cor-card);
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
+  cursor: pointer;
+}
+
+.video-player-card .linha-reproducao input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cor-trilho);
+}
+
+.video-player-card .linha-reproducao input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
+}
+
+.video-player-card .linha-reproducao input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--cor-card);
+  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
+  cursor: pointer;
+}
+
+.video-player-card .linha-reproducao input[type="range"]:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.video-player-card .tempo-sinal {
+  font-size: 0.75rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tela cheia: o card ocupa toda a área, como no Sinalário */
+.video-player-card:fullscreen {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 0;
+}
+
+.video-player-card:fullscreen .video-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+.video-player-card:fullscreen .video-sinal {
+  height: 100%;
+  aspect-ratio: auto;
+  background: #131016;
+}
+
+/* Seletor de velocidade (mesmo padrão do Sinalário/Quiz) */
+.video-player-card .controle-velocidade {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cor-texto-medio);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+
+.video-player-card .velocidade-icone {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cor-lilas-texto);
+}
+
+.video-player-card .velocidade-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.video-player-card .velocidade-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px 5px 12px;
+  border: var(--borda);
+  border-radius: 999px;
+  background: var(--cor-card);
+  color: var(--cor-lilas-2-texto);
+  font: inherit;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.video-player-card .velocidade-toggle:hover,
+.video-player-card .velocidade-toggle[aria-expanded="true"] {
+  border-color: var(--cor-primaria-texto);
+}
+
+.video-player-card .velocidade-toggle:focus-visible {
+  outline: 2px solid var(--cor-lilas-texto);
+  outline-offset: 2px;
+}
+
+.video-player-card .velocidade-seta {
+  transition: transform 0.2s ease;
+}
+
+.video-player-card .velocidade-toggle[aria-expanded="true"] .velocidade-seta {
+  transform: rotate(180deg);
+}
+
+.video-player-card .velocidade-lista {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 30;
+  min-width: 120px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--cor-card);
+  border: var(--borda);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(20, 10, 40, 0.18);
+}
+
+.video-player-card .velocidade-lista[hidden] {
+  display: none;
+}
+
+.video-player-card .velocidade-lista li {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.video-player-card .velocidade-lista li:hover,
+.video-player-card .velocidade-lista li:focus-visible {
+  background: var(--cor-lilas-claro);
+  outline: none;
+}
+
+.video-player-card .velocidade-lista li[aria-selected="true"] {
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  font-weight: 800;
+}
+
+/* Coluna direita: mascote em tamanho proporcional ao conjunto */
+.video-mascot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-width: 0;
+}
+
+.video-mascot-img {
+  display: block;
+  width: 100%;
+  max-width: 305px;
+  height: auto;
+  max-height: min(365px, 100%);
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgba(46, 16, 101, 0.16));
+  /* Mesma flutuação suave dos balões do hero */
+  animation: mascot-float 5.2s ease-in-out infinite;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* =====================================================================
@@ -728,7 +1057,23 @@
   }
 
   .mascot-stage {
-    width: min(100%, 360px);
+    width: min(100%, 380px);
+  }
+
+  .mascot-slot {
+    width: 63%;
+    max-width: 260px;
+  }
+
+  /* Player e mascote empilhados em telas estreitas (mascote centralizado) */
+  .video-feature {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .video-mascot-img {
+    max-width: 225px;
+    max-height: 275px;
   }
 
   .stats-grid {
@@ -775,6 +1120,11 @@
   .stats-grid {
     grid-template-columns: 1fr;
   }
+
+  .video-mascot-img {
+    max-width: 170px;
+    max-height: 230px;
+  }
 }
 
 @media (max-width: 460px) {
@@ -791,12 +1141,19 @@
     width: 100%;
   }
 
+  .mascot-slot {
+    width: 60%;
+    max-width: 230px;
+  }
+
   .mascot-bubble--oi {
-    right: -2%;
+    top: 23%;
+    right: 8%;
   }
 
   .mascot-bubble--bora {
-    left: -2%;
+    bottom: 2%;
+    left: 0;
   }
 }
 
@@ -811,10 +1168,19 @@
     transition: none;
   }
 
+  .hero::before,
   .mascot-ring--outer,
   .mascot-ring--middle,
   .mascot-bubble--oi,
-  .mascot-bubble--bora {
+  .mascot-bubble--bora,
+  .video-mascot-img {
     animation: none;
+  }
+}
+
+/* Em telas de toque, o seletor de velocidade ganha área maior (igual ao Sinalário) */
+@media (pointer: coarse) {
+  .video-player-card .velocidade-toggle {
+    min-height: 40px;
   }
 }

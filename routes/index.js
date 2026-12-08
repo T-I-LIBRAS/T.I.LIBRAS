@@ -21,10 +21,10 @@ const paginas = [
     urls: ['/', '/index.html'],
     view: 'index',
     title: 'T.I. Libras - Aprenda termos de TI em Libras',
-    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=7', '/stylesheets/inicio.css?v=5', '/stylesheets/auth.css'],
+    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=7', '/stylesheets/inicio.css?v=10', '/stylesheets/auth.css'],
     // termos.js entra aqui para os números reais da plataforma (total de termos)
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/inicio.js?v=5', '/javascripts/auth.js', '/javascripts/auth-guard.js']
+    scripts: ['/javascripts/inicio.js?v=6', '/javascripts/auth.js', '/javascripts/auth-guard.js']
   },
   {
     urls: ['/home.html'],
