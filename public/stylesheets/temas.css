@@ -45,24 +45,24 @@
 }
 
 /* ---------- Navegação no TEMA ESCURO ---------- */
-/* Sinalário ativo: fundo rosa escuro bem definido, texto claro e contorno rosa.
+/* Sinalário ativo: roxo da marca (sem rosa/vermelho), com texto claro.
    O :not([data-contraste="alto"]) preserva a borda sólida do alto contraste. */
 :root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario.active,
 :root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario[aria-current="page"] {
-  background: #831843;
-  border-color: #f472b6;
-  border-bottom-color: #f472b6;
-  color: #fce7f3;
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-primaria-texto);
+  border-bottom-color: var(--cor-primaria-texto);
+  color: var(--cor-primaria-texto);
 }
 
-/* Hover do Sinalário no mesmo rosa (tom mais vivo). */
+/* Hover do Sinalário no mesmo roxo (tom mais vivo). */
 :root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario:hover,
 :root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario.active:hover,
 :root[data-tema="escuro"]:not([data-contraste="alto"]) .nav-links a#nav-sinalario[aria-current="page"]:hover {
-  background: #9d174d;
-  border-color: #f9a8d4;
-  border-bottom-color: #f9a8d4;
-  color: #fff1f2;
+  background: var(--cor-lilas-hover);
+  border-color: var(--cor-lilas-2-texto);
+  border-bottom-color: var(--cor-lilas-2-texto);
+  color: var(--cor-lilas-2-texto);
 }
 
 /* Praticar ativo: amarelo escuro legível com contorno amarelo. */

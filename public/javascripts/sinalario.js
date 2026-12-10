@@ -52,48 +52,28 @@ function normalizar(texto) {
 
 let estrelaFavoritoContador = 0;
 
-// Estrela do favorito: sem stroke/contorno e sem qualquer caixa ao redor.
-// O preenchimento usa um gradiente radial no próprio SVG, deixando as pontas
-// e cantos levemente mais escuros/densos de forma suave.
+// Estrela do favorito: gradiente vibrante amarelo -> laranja -> magenta/roxo.
+// Favoritada: preenchida com gradiente + contorno branco. Não favoritada:
+// contorno no próprio gradiente (legível tanto no fundo branco quanto no roxo).
 function estrelaFavoritoHtml(preenchida) {
   const gradienteId = `estrelaFavorito${++estrelaFavoritoContador}`;
-  const paradas = preenchida
-    ? ['#FDE68A', '#F5B301', '#B45309']
-    : ['#F1F5F9', '#CBD5E1', '#94A3B8'];
   return `
     <svg class="icone-estrela${preenchida ? ' preenchida' : ''}" viewBox="0 0 24 24"
-      width="21" height="21" aria-hidden="true" focusable="false">
+      width="19" height="19" aria-hidden="true" focusable="false">
       <defs>
-        <radialGradient id="${gradienteId}" cx="50%" cy="42%" r="65%">
-          <stop offset="0%" stop-color="${paradas[0]}" />
-          <stop offset="55%" stop-color="${paradas[1]}" />
-          <stop offset="100%" stop-color="${paradas[2]}" />
-        </radialGradient>
+        <linearGradient id="${gradienteId}" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FDE047" />
+          <stop offset="52%" stop-color="#F59E0B" />
+          <stop offset="100%" stop-color="#D946EF" />
+        </linearGradient>
       </defs>
       <path d="M12 2.6l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.62l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.6Z"
-        fill="url(#${gradienteId})"
-        stroke="none"
+        fill="${preenchida ? `url(#${gradienteId})` : 'none'}"
+        stroke="${preenchida ? '#ffffff' : `url(#${gradienteId})`}"
+        stroke-width="${preenchida ? '1.1' : '1.9'}"
         stroke-linejoin="round"
         stroke-linecap="round" />
     </svg>`;
-}
-
-// Converte a cor da área em um rgba bem suave para o fundo dos itens do menu.
-function fundoDaArea(cor, alfa) {
-  const hex = String(cor || '').replace('#', '');
-  const completo = hex.length === 3
-    ? hex.split('').map((caractere) => caractere + caractere).join('')
-    : hex;
-
-  const valor = parseInt(completo, 16);
-  if (!Number.isFinite(valor) || completo.length !== 6) {
-    return `rgba(139, 92, 246, ${alfa})`;
-  }
-
-  const r = (valor >> 16) & 255;
-  const g = (valor >> 8) & 255;
-  const b = valor & 255;
-  return `rgba(${r}, ${g}, ${b}, ${alfa})`;
 }
 
 function videoDoSinal() {
@@ -304,75 +284,48 @@ function conectarVideo() {
     definirVideoIndisponivel(true);
   });
 
-  const menuVelocidade = document.querySelector('.velocidade-menu');
-  const botaoVelocidade = document.getElementById('velocidadeSinal');
-  const listaVelocidade = document.getElementById('velocidadeLista');
-  const rotuloVelocidade = document.getElementById('velocidadeAtual');
-
-  if (menuVelocidade && botaoVelocidade && listaVelocidade && rotuloVelocidade
-      && !menuVelocidade.dataset.pronto) {
-    menuVelocidade.dataset.pronto = 'true';
-
-    const rotuloDaTaxa = (taxa) => (Number(taxa) === 1
-      ? 'Normal'
-      : `${Number(taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×`);
-
-    const marcarTaxa = (taxa) => {
-      rotuloVelocidade.textContent = rotuloDaTaxa(taxa);
-      Array.from(listaVelocidade.querySelectorAll('[data-taxa]')).forEach((item) => {
-        item.setAttribute('aria-selected', String(Number(item.dataset.taxa) === Number(taxa)));
-      });
+  // Repetir / Loop: fica ativado por padrão para facilitar o estudo do sinal.
+  const botaoLoop = document.getElementById('loopSinal');
+  if (botaoLoop) {
+    const aplicarLoop = (ativo) => {
+      video.loop = ativo;
+      botaoLoop.classList.toggle('ativo', ativo);
+      botaoLoop.setAttribute('aria-pressed', ativo ? 'true' : 'false');
     };
 
-    const abrirLista = (abrir) => {
-      listaVelocidade.hidden = !abrir;
-      botaoVelocidade.setAttribute('aria-expanded', String(abrir));
-    };
-
-    const aplicarTaxa = (taxa) => {
-      video.defaultPlaybackRate = taxa;
-      video.playbackRate = taxa;
-      marcarTaxa(taxa);
-    };
-
-    botaoVelocidade.addEventListener('click', (evento) => {
-      evento.stopPropagation();
-      abrirLista(listaVelocidade.hidden);
-    });
-
-    const escolherItem = (evento) => {
-      const item = evento.target.closest('[data-taxa]');
-      if (!item) return;
-      evento.preventDefault();
-      aplicarTaxa(Number(item.dataset.taxa));
-      abrirLista(false);
-      botaoVelocidade.focus();
-    };
-
-    listaVelocidade.addEventListener('click', escolherItem);
-    listaVelocidade.addEventListener('keydown', (evento) => {
-      if (evento.key === 'Enter' || evento.key === ' ') escolherItem(evento);
-    });
-
-    document.addEventListener('click', (evento) => {
-      if (!(evento.target instanceof Element) || !evento.target.closest('.velocidade-menu')) {
-        abrirLista(false);
-      }
-    });
-
-    document.addEventListener('keydown', (evento) => {
-      if (evento.key === 'Escape') abrirLista(false);
-    });
-
-    // Mantém o rótulo sincronizado com mudanças na reprodução.
-    video.addEventListener('ratechange', () => {
-      const taxa = video.playbackRate;
-      marcarTaxa(taxa);
-      if (video.defaultPlaybackRate !== taxa) video.defaultPlaybackRate = taxa;
-    });
-
-    marcarTaxa(Number(video.playbackRate) || 1);
+    aplicarLoop(video.loop);
+    botaoLoop.addEventListener('click', () => aplicarLoop(!video.loop));
   }
+
+  // Velocidades rápidas (0.5x / 0.75x / Normal) direto na barra do player.
+  const botoesVelocidade = Array.from(
+    document.querySelectorAll('.btn-velocidade[data-velocidade]')
+  );
+
+  const marcarVelocidade = (taxa) => {
+    botoesVelocidade.forEach((botao) => {
+      const ativo = Number(botao.dataset.velocidade) === Number(taxa);
+      botao.classList.toggle('ativo', ativo);
+      botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+  };
+
+  const aplicarVelocidade = (taxa) => {
+    // defaultPlaybackRate garante que a velocidade escolhida continue valendo
+    // quando o vídeo do próximo termo é carregado.
+    video.defaultPlaybackRate = taxa;
+    video.playbackRate = taxa;
+    marcarVelocidade(taxa);
+  };
+
+  botoesVelocidade.forEach((botao) => {
+    botao.addEventListener('click', () => aplicarVelocidade(Number(botao.dataset.velocidade)));
+  });
+
+  // Mantém os botões sincronizados caso a taxa mude por outro caminho.
+  video.addEventListener('ratechange', () => marcarVelocidade(video.playbackRate));
+
+  marcarVelocidade(Number(video.playbackRate) || 1);
 }
 
 function alternarFavorito(nomeDoTermo) {
@@ -396,6 +349,11 @@ function renderizarLista() {
   const container = document.getElementById('termsList');
   if (!container) return;
 
+  // A tag da área só aparece em "Todas as áreas" / "Favoritos".
+  // Ao filtrar por uma área específica ela fica redundante e é ocultada.
+  const AREAS = ['hardware', 'software', 'programacao', 'eletricidade', 'redes'];
+  container.classList.toggle('ocultar-area', AREAS.includes(categoriaSelecionada));
+
   const { termos: filtrados, aviso } = filtrarDados();
   document.getElementById('avisoBusca').textContent = aviso;
   const contador = document.getElementById('termsCount');
@@ -411,7 +369,6 @@ function renderizarLista() {
   filtrados.forEach((item) => {
     const ativo = !!(termoAtual && termoAtual.termo === item.termo);
     const ehFavorito = favoritos.includes(item.termo);
-    const cor = CORES_DAS_AREAS[item.categoria] || '#8B5CF6';
 
     const linha = document.createElement('div');
     linha.className = `term-item${ativo ? ' active' : ''}`;
@@ -420,7 +377,7 @@ function renderizarLista() {
         <span class="dot ${MAPA_DE_PONTOS[item.categoria] || 'purple'}"></span>
         <div class="term-text">
           <strong>${item.termo}</strong>
-          <small>${item.categoria}</small>
+          <small class="term-area-tag">${item.categoria}</small>
         </div>
       </div>
       <button class="btn-fav" type="button" title="${ehFavorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}"
@@ -428,16 +385,6 @@ function renderizarLista() {
         ${estrelaFavoritoHtml(ehFavorito)}
       </button>
     `;
-
-    if (ativo) {
-      // Somente o item selecionado recebe o fundo na cor da área.
-      // A borda única e o fundo ficam dentro do raio, sem borda dupla.
-      linha.style.setProperty('--termo-fundo-ativo', fundoDaArea(cor, 0.12));
-      linha.style.borderColor = cor;
-
-      const nomeEl = linha.querySelector('.term-item-content strong');
-      if (nomeEl) nomeEl.style.color = cor;
-    }
 
     linha.querySelector('.term-item-content').addEventListener('click', () => {
       termoAtual = item;
