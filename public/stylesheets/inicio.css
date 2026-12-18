@@ -77,6 +77,33 @@
   background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
 }
 
+/* Seta decorativa no rodapé do hero: indica mais conteúdo abaixo.
+   Não é clicável (pointer-events: none) e não interfere nos botões/mascote. */
+.hero-scroll-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(10px, 1.8vw, 20px);
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.72);
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
+  animation: hero-hint-bob 2.8s ease-in-out infinite;
+}
+
+.hero-scroll-hint svg {
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes hero-hint-bob {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;
@@ -513,7 +540,8 @@
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 3.4vw, 56px);
+  /* Colunas mais próximas: player e mascote ficam equilibrados lado a lado */
+  gap: clamp(14px, 1.8vw, 28px);
 }
 
 /* Coluna esquerda: texto + player empilhados */
@@ -542,269 +570,53 @@
   line-height: 1.65;
 }
 
-/* Card do player: mesmo componente customizado do Sinalário e do Quiz,
-   reproduzido aqui com escopo próprio (a home não carrega sinalario.css) */
-.video-player-card {
+/* Placeholder discreto do vídeo de apresentação (substitui o player) */
+.video-placeholder {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  padding: 14px;
-  background: var(--cor-card);
-  border: 1px solid var(--cor-borda);
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(46, 16, 101, 0.10);
-}
-
-.video-player-card .video-wrapper {
-  position: relative;
-  width: 100%;
-}
-
-/* O vídeo de apresentação é 16:9: preenche o card sem tarjas */
-.video-player-card .video-sinal {
-  display: block;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 0;
-  border-radius: 12px;
-  background: var(--cor-texto);
-  object-fit: contain;
-  overflow: hidden;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+  background: var(--cor-fundo-alt);
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px;
+  color: var(--cor-texto-suave);
 }
 
-.video-player-card .controles-sinal {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.video-player-card .controles-sinal[hidden],
-.video-player-card .acao-video[hidden] {
-  display: none;
-}
-
-.video-player-card .linha-reproducao {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--cor-texto-medio);
-}
-
-.video-player-card .acao-video {
-  flex: none;
+.video-placeholder-icon {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: var(--borda);
+  width: 56px;
+  height: 56px;
+  margin-bottom: 6px;
   border-radius: 50%;
-  background: var(--cor-card);
-  color: var(--cor-lilas-texto);
-  cursor: pointer;
-  transition: var(--transicao);
-}
-
-.video-player-card .acao-video:hover {
   background: var(--cor-lilas-claro);
-}
-
-.video-player-card .acao-video svg {
-  width: 16px;
-  height: 16px;
-}
-
-.video-player-card .linha-reproducao :focus-visible {
-  outline: 2px solid var(--cor-lilas-texto);
-  outline-offset: 2px;
-}
-
-.video-player-card .linha-reproducao input[type="range"] {
-  flex: 1;
-  min-width: 0;
-  height: 14px;
-  margin: 0;
-  background: transparent;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-
-/* Progresso em gradiente da marca, igual ao Sinalário */
-.video-player-card .linha-reproducao input[type="range"]::-webkit-slider-runnable-track {
-  height: 6px;
-  border-radius: 999px;
-  background:
-    linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%) 0 0 / var(--progresso-sinal, 0%) 100% no-repeat,
-    var(--cor-trilho);
-}
-
-.video-player-card .linha-reproducao input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  margin-top: -4px;
-  border-radius: 50%;
-  border: 2px solid var(--cor-card);
-  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
-  cursor: pointer;
-}
-
-.video-player-card .linha-reproducao input[type="range"]::-moz-range-track {
-  height: 6px;
-  border-radius: 999px;
-  background: var(--cor-trilho);
-}
-
-.video-player-card .linha-reproducao input[type="range"]::-moz-range-progress {
-  height: 6px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
-}
-
-.video-player-card .linha-reproducao input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--cor-card);
-  background: linear-gradient(135deg, #6d28d9 0%, #9333ea 45%, #f5b301 100%);
-  cursor: pointer;
-}
-
-.video-player-card .linha-reproducao input[type="range"]:disabled {
-  opacity: 0.75;
-  cursor: default;
-}
-
-.video-player-card .tempo-sinal {
-  font-size: 0.75rem;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Tela cheia: o card ocupa toda a área, como no Sinalário */
-.video-player-card:fullscreen {
-  width: 100%;
-  height: 100%;
-  padding: 12px;
-  border: 0;
-  border-radius: 0;
-}
-
-.video-player-card:fullscreen .video-wrapper {
-  flex: 1;
-  min-height: 0;
-}
-
-.video-player-card:fullscreen .video-sinal {
-  height: 100%;
-  aspect-ratio: auto;
-  background: #131016;
-}
-
-/* Seletor de velocidade (mesmo padrão do Sinalário/Quiz) */
-.video-player-card .controle-velocidade {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--cor-texto-medio);
-  font-size: 0.82rem;
-  line-height: 1.25;
-}
-
-.video-player-card .velocidade-icone {
-  display: inline-flex;
-  align-items: center;
   color: var(--cor-lilas-texto);
 }
 
-.video-player-card .velocidade-menu {
-  position: relative;
-  display: inline-flex;
+.video-placeholder-icon svg {
+  width: 26px;
+  height: 26px;
 }
 
-.video-player-card .velocidade-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 5px 10px 5px 12px;
-  border: var(--borda);
-  border-radius: 999px;
-  background: var(--cor-card);
-  color: var(--cor-lilas-2-texto);
-  font: inherit;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.video-player-card .velocidade-toggle:hover,
-.video-player-card .velocidade-toggle[aria-expanded="true"] {
-  border-color: var(--cor-primaria-texto);
-}
-
-.video-player-card .velocidade-toggle:focus-visible {
-  outline: 2px solid var(--cor-lilas-texto);
-  outline-offset: 2px;
-}
-
-.video-player-card .velocidade-seta {
-  transition: transform 0.2s ease;
-}
-
-.video-player-card .velocidade-toggle[aria-expanded="true"] .velocidade-seta {
-  transform: rotate(180deg);
-}
-
-.video-player-card .velocidade-lista {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 8px);
-  z-index: 30;
-  min-width: 120px;
+.video-placeholder-title {
   margin: 0;
-  padding: 6px;
-  list-style: none;
-  background: var(--cor-card);
-  border: var(--borda);
-  border-radius: 10px;
-  box-shadow: 0 12px 28px rgba(20, 10, 40, 0.18);
-}
-
-.video-player-card .velocidade-lista[hidden] {
-  display: none;
-}
-
-.video-player-card .velocidade-lista li {
-  padding: 8px 12px;
-  border-radius: 7px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--cor-texto);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.video-player-card .velocidade-lista li:hover,
-.video-player-card .velocidade-lista li:focus-visible {
-  background: var(--cor-lilas-claro);
-  outline: none;
-}
-
-.video-player-card .velocidade-lista li[aria-selected="true"] {
-  background: var(--cor-lilas-claro);
-  color: var(--cor-primaria-texto);
+  font-size: 1.02rem;
   font-weight: 800;
+  color: var(--cor-texto-medio);
+}
+
+.video-placeholder-text {
+  margin: 0;
+  max-width: 320px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--cor-texto-suave);
 }
 
 /* Coluna direita: mascote em tamanho proporcional ao conjunto */
@@ -939,25 +751,18 @@
 }
 
 /* =====================================================================
-   CHAMADA FINAL — TÍTULO/BOTÃO NO MEIO-TERMO ENTRE AS ONDAS
-   A seção tem fundo claro; a onda (SVG) é preenchida com o gradiente
-   oficial da marca (roxo -> magenta/rosa -> laranja) e encosta na borda
-   inferior da seção (margin-bottom: -1px), sem frestas brancas.
-   ViewBox 0 0 1440 320 com o vale central em y=265: sobram 55 unidades
-   de gradiente sólido abaixo do vale, então a base nunca corta reto.
-   Com height: 430px a escala vertical é 1.34375 (430 / 320): os picos
-   laterais sobem até ~54px do topo e o fundo do vale fica a ~356px,
-   formando uma moldura orgânica mais alta ao redor do centro.
+   CHAMADA FINAL — TÍTULO/BOTÃO SOBRE A ONDA
+   A seção tem fundo claro; a onda (SVG) usa o gradiente oficial da marca
+   e escala proporcionalmente com a largura (viewBox 1440x320, height:auto).
+   CTA e onda compartilham a mesma célula do grid: a altura da seção é a
+   maior das duas, então em qualquer zoom/celular a onda nunca corta nem
+   fica achatada, e o conteúdo permanece sobre o vale central.
    ===================================================================== */
 .final-cta {
-  --cta-onda-altura: 430px;
-  /* Frações do viewBox usadas para ancorar o texto sobre a onda */
-  --cta-vale-base: 0.171875; /*  55 / 320 — do fundo do vale até a base */
-  --cta-folga-vale: 150px;   /* mais respiro sobre o vale, ainda entre os picos */
-  /* O gradiente da onda é definido diretamente no SVG (views/index.hbs),
-     equilibrado metade/metade com transição suave pelo rosa/magenta. */
+  --cta-folga-vale: clamp(56px, 10vw, 180px);
   position: relative;
   isolation: isolate;
+  display: grid;
   width: 100%;
   margin-top: clamp(56px, 8vw, 104px);
   padding: 0;
@@ -967,38 +772,43 @@
   scroll-margin-top: 12px;
 }
 
-/* A onda fica no rodapé da seção, de ponta a ponta e encostada na base */
+.cta-inner,
 .cta-wave {
+  grid-area: 1 / 1;
+}
+
+/* A onda ocupa toda a largura, encostada na base, mantendo a proporção do viewBox */
+.cta-wave {
+  position: relative;
+  z-index: 0;
+  align-self: end;
   display: block;
   width: 100%;
-  line-height: 0;
   margin-bottom: -1px;
+  line-height: 0;
   pointer-events: none;
 }
 
 .cta-wave svg {
   display: block;
   width: 100%;
-  height: var(--cta-onda-altura);
+  height: auto;
+  aspect-ratio: 1440 / 320;
 }
 
-/* Bloco do CTA sobreposto à onda: ancorado pela base da seção, a borda
-   inferior do botão termina sempre --cta-folga-vale acima da linha mais
-   baixa do vale central (y=265), dentro do abraço dos picos laterais. */
+/* CTA sobre o vale central, com folga proporcional acima da base */
 .cta-inner {
-  position: absolute;
+  position: relative;
   z-index: 1;
-  left: 50%;
-  bottom: calc(
-    var(--cta-onda-altura) * var(--cta-vale-base) + var(--cta-folga-vale)
-  );
-  transform: translateX(-50%);
+  align-self: end;
+  justify-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: clamp(16px, 2.2vw, 28px);
   width: min(92%, 640px);
   margin: 0;
+  padding: 0 0 var(--cta-folga-vale);
   text-align: center;
 }
 
@@ -1097,11 +907,6 @@
     max-width: 280px;
   }
 
-  .final-cta {
-    --cta-onda-altura: 300px;
-    --cta-folga-vale: 80px;
-  }
-
   .cta-inner {
     gap: 16px;
   }
@@ -1169,18 +974,12 @@
   }
 
   .hero::before,
+  .hero-scroll-hint,
   .mascot-ring--outer,
   .mascot-ring--middle,
   .mascot-bubble--oi,
   .mascot-bubble--bora,
   .video-mascot-img {
     animation: none;
-  }
-}
-
-/* Em telas de toque, o seletor de velocidade ganha área maior (igual ao Sinalário) */
-@media (pointer: coarse) {
-  .video-player-card .velocidade-toggle {
-    min-height: 40px;
   }
 }

@@ -592,15 +592,11 @@
   overflow: hidden;
 }
 
-/* O vídeo nunca ultrapassa o card nem invade a coluna das alternativas. */
+/* O vídeo segue o player padrão do Sinalário (.player-sinal): 16:9, sem cortar. */
 .quiz-media-col .video-sinal {
   display: block;
   width: 100%;
   max-width: 100%;
-  height: auto;
-  max-height: 460px;
-  object-fit: cover;
-  border-radius: 14px;
 }
 
 .quiz-video-box {
@@ -897,10 +893,6 @@
 @media (max-width: 900px) {
   .quiz-body-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .quiz-media-col .video-sinal {
-    max-height: 420px;
   }
 }
 

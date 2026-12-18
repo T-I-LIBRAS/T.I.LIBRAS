@@ -333,14 +333,16 @@ function atualizarContadorDaPergunta(indice, total) {
   contador.textContent = `Pergunta ${atual} de ${totalSeguro}`;
 }
 
+function definirVideoIndisponivel(estado) {
+  const aviso = avisoDaPergunta();
+  if (aviso) aviso.classList.toggle('esta-visivel', !!estado);
+  const controles = document.getElementById('prVideoControles');
+  if (controles) controles.hidden = !!estado;
+}
+
 function carregarVideoDaPergunta(pergunta) {
   const video = videoDaPergunta();
-  const aviso = avisoDaPergunta();
-  const controles = document.getElementById('prVideoControles');
   if (!video) return;
-
-  if (aviso) aviso.classList.remove('esta-visivel');
-  if (controles) controles.hidden = false;
 
   const fonte = pergunta && pergunta.video ? pergunta.video : '';
 
@@ -349,18 +351,21 @@ function carregarVideoDaPergunta(pergunta) {
     video.style.display = '';
     video.removeAttribute('src');
     video.load();
-    if (aviso) aviso.classList.add('esta-visivel');
-    if (controles) controles.hidden = true;
+    definirVideoIndisponivel(true);
     return;
   }
 
+  definirVideoIndisponivel(false);
+
   // Link do YouTube: toca no iframe, sem controles para não entregar a resposta.
   if (window.VideoYoutube && window.VideoYoutube.exibir(video, fonte, { controles: false })) {
+    const controles = document.getElementById('prVideoControles');
     if (controles) controles.hidden = true;
     return;
   }
 
   video.pause();
+  video.muted = true;
   video.src = fonte;
   video.currentTime = 0;
   video.load();
@@ -370,7 +375,7 @@ function carregarVideoDaPergunta(pergunta) {
 }
 
 // Player customizado idêntico ao do Sinalário:
-// play/pause, barra de progresso em gradiente, tempo, velocidade e tela cheia.
+// play/pause, barra de progresso em gradiente, tempo, loop, velocidades rápidas e tela cheia.
 function conectarPlayerDoQuiz() {
   const video = videoDaPergunta();
   if (!video) return;
@@ -462,75 +467,44 @@ function conectarPlayerDoQuiz() {
     });
   }
 
-  const menuVelocidade = document.querySelector('#prVideoPlayer .velocidade-menu');
-  const botaoVelocidade = document.getElementById('prVelocidade');
-  const listaVelocidade = document.getElementById('prVelocidadeLista');
-  const rotuloVelocidade = document.getElementById('prVelocidadeAtual');
-
-  if (menuVelocidade && botaoVelocidade && listaVelocidade && rotuloVelocidade
-      && !menuVelocidade.dataset.pronto) {
-    menuVelocidade.dataset.pronto = 'true';
-
-    const rotuloDaTaxa = (taxa) => (Number(taxa) === 1
-      ? 'Normal'
-      : `${Number(taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×`);
-
-    const marcarTaxa = (taxa) => {
-      rotuloVelocidade.textContent = rotuloDaTaxa(taxa);
-      Array.from(listaVelocidade.querySelectorAll('[data-taxa]')).forEach((item) => {
-        item.setAttribute('aria-selected', String(Number(item.dataset.taxa) === Number(taxa)));
-      });
+  // Repetir / Loop: ativo por padrão, igual ao Sinalário.
+  const botaoLoop = document.getElementById('prLoop');
+  if (botaoLoop) {
+    const aplicarLoop = (ativo) => {
+      video.loop = ativo;
+      botaoLoop.classList.toggle('ativo', ativo);
+      botaoLoop.setAttribute('aria-pressed', ativo ? 'true' : 'false');
     };
 
-    const abrirLista = (abrir) => {
-      listaVelocidade.hidden = !abrir;
-      botaoVelocidade.setAttribute('aria-expanded', String(abrir));
-    };
-
-    const aplicarTaxa = (taxa) => {
-      video.defaultPlaybackRate = taxa;
-      video.playbackRate = taxa;
-      marcarTaxa(taxa);
-    };
-
-    botaoVelocidade.addEventListener('click', (evento) => {
-      evento.stopPropagation();
-      abrirLista(listaVelocidade.hidden);
-    });
-
-    const escolherItem = (evento) => {
-      const item = evento.target.closest('[data-taxa]');
-      if (!item) return;
-      evento.preventDefault();
-      aplicarTaxa(Number(item.dataset.taxa));
-      abrirLista(false);
-      botaoVelocidade.focus();
-    };
-
-    listaVelocidade.addEventListener('click', escolherItem);
-    listaVelocidade.addEventListener('keydown', (evento) => {
-      if (evento.key === 'Enter' || evento.key === ' ') escolherItem(evento);
-    });
-
-    document.addEventListener('click', (evento) => {
-      if (!(evento.target instanceof Element)
-        || !evento.target.closest('#prVideoPlayer .velocidade-menu')) {
-        abrirLista(false);
-      }
-    });
-
-    document.addEventListener('keydown', (evento) => {
-      if (evento.key === 'Escape') abrirLista(false);
-    });
-
-    video.addEventListener('ratechange', () => {
-      const taxa = video.playbackRate;
-      marcarTaxa(taxa);
-      if (video.defaultPlaybackRate !== taxa) video.defaultPlaybackRate = taxa;
-    });
-
-    marcarTaxa(Number(video.playbackRate) || 1);
+    aplicarLoop(video.loop);
+    botaoLoop.addEventListener('click', () => aplicarLoop(!video.loop));
   }
+
+  // Velocidades rápidas (0.5x / 0.75x / Normal) direto na barra do player.
+  const botoesVelocidade = Array.from(
+    document.querySelectorAll('#prVideoPlayer .btn-velocidade[data-velocidade]')
+  );
+
+  const marcarVelocidade = (taxa) => {
+    botoesVelocidade.forEach((botaoTaxa) => {
+      const ativo = Number(botaoTaxa.dataset.velocidade) === Number(taxa);
+      botaoTaxa.classList.toggle('ativo', ativo);
+      botaoTaxa.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+  };
+
+  const aplicarVelocidade = (taxa) => {
+    video.defaultPlaybackRate = taxa;
+    video.playbackRate = taxa;
+    marcarVelocidade(taxa);
+  };
+
+  botoesVelocidade.forEach((botaoTaxa) => {
+    botaoTaxa.addEventListener('click', () => aplicarVelocidade(Number(botaoTaxa.dataset.velocidade)));
+  });
+
+  video.addEventListener('ratechange', () => marcarVelocidade(video.playbackRate));
+  marcarVelocidade(Number(video.playbackRate) || 1);
 
   atualizarBotao();
   atualizarPosicao();
@@ -824,14 +798,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   const video = videoDaPergunta();
-  const aviso = avisoDaPergunta();
 
   conectarPlayerDoQuiz();
 
   if (video) {
-    video.addEventListener('error', () => {
-      if (aviso) aviso.classList.add('esta-visivel');
-    });
+    video.addEventListener('error', () => definirVideoIndisponivel(true));
   }
 
   const parametros = new URLSearchParams(window.location.search);

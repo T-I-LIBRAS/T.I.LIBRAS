@@ -502,9 +502,8 @@
   border-radius: 50%;
 }
 
-/* ---- Player do Sinalário: card sem padding, vídeo 16:9 e controles
-   sobre a área inferior do vídeo (escopo .player-sinal para não afetar
-   os players do Quiz/Praticar que compartilham esta folha). ---- */
+/* ---- Player padrão do projeto (Sinalário, Quiz e Praticar): card sem
+   padding, vídeo 16:9 e controles sobre a área inferior do vídeo. ---- */
 .card-video-container.player-sinal {
   flex: 0 0 auto;
   display: flex;
@@ -759,6 +758,12 @@
   opacity: 0.85;
 }
 
+.video-indisponivel svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.85;
+}
+
 /* ================= CARDS DE INFORMAÇÃO ================= */
 .detalhes-column {
   display: grid;
@@ -964,5 +969,12 @@
 
   .player-sinal .btn-velocidade {
     padding: 3px 6px;
+  }
+}
+
+/* Em telas de toque, os botões do player ganham área maior */
+@media (pointer: coarse) {
+  .player-sinal .btn-velocidade {
+    min-height: 30px;
   }
 }

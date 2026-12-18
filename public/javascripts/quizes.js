@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const controlesVideo = document.getElementById('quizVideoControles');
   const playerVideo = document.getElementById('quizVideoPlayer');
   const telaCheiaVideo = document.getElementById('quizTelaCheia');
+  const avisoVideo = document.getElementById('quizVideoAviso');
   const barraProgresso = document.getElementById('quizProgress');
   const preenchimentoProgresso = document.getElementById('quizProgressFill');
 
@@ -121,6 +122,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     else videoQuiz.pause();
   }
 
+  function definirVideoIndisponivel(estado) {
+    if (avisoVideo) avisoVideo.classList.toggle('esta-visivel', !!estado);
+    if (controlesVideo) controlesVideo.hidden = !!estado;
+  }
+
   function carregarVideoDaPergunta(pergunta) {
     if (!videoQuiz) return;
 
@@ -131,16 +137,20 @@ document.addEventListener('DOMContentLoaded', async () => {
       videoQuiz.style.display = '';
       videoQuiz.removeAttribute('src');
       videoQuiz.load();
-      if (controlesVideo) controlesVideo.hidden = true;
+      definirVideoIndisponivel(true);
       atualizarIconeDoVideo();
       atualizarPosicaoDoVideo();
       return;
     }
 
+    definirVideoIndisponivel(false);
+
     // Link do YouTube: toca no iframe e esconde os controles do <video>.
     const ehYoutube = !!(window.VideoYoutube && window.VideoYoutube.exibir(videoQuiz, fonte, { controles: false }));
-    if (controlesVideo) controlesVideo.hidden = ehYoutube;
-    if (ehYoutube) return;
+    if (ehYoutube) {
+      if (controlesVideo) controlesVideo.hidden = true;
+      return;
+    }
 
     videoQuiz.muted = true;
     videoQuiz.src = fonte;
@@ -150,7 +160,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     atualizarPosicaoDoVideo();
   }
 
-  // Player customizado (mesma experiência do Sinalário)
+  // Player customizado idêntico ao do Sinalário:
+  // play/pause, barra em gradiente, tempo, loop, velocidades rápidas e tela cheia.
   function conectarPlayerDoQuiz() {
     if (!videoQuiz) return;
 
@@ -170,6 +181,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
+    videoQuiz.addEventListener('volumechange', () => {
+      if (!videoQuiz.muted) videoQuiz.muted = true;
+    });
+
+    videoQuiz.addEventListener('error', () => definirVideoIndisponivel(true));
+
     if (telaCheiaVideo && playerVideo && document.fullscreenEnabled && playerVideo.requestFullscreen) {
       telaCheiaVideo.hidden = false;
       telaCheiaVideo.addEventListener('click', async () => {
@@ -187,75 +204,44 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
     }
 
-    const botaoVelocidade = document.getElementById('quizVelocidade');
-    const listaVelocidade = document.getElementById('quizVelocidadeLista');
-    const rotuloVelocidade = document.getElementById('quizVelocidadeAtual');
-    const menuVelocidade = document.querySelector('.quiz-video-card .velocidade-menu');
-
-    if (botaoVelocidade && listaVelocidade && rotuloVelocidade && menuVelocidade
-        && !menuVelocidade.dataset.pronto) {
-      menuVelocidade.dataset.pronto = 'true';
-
-      const rotuloDaTaxa = (taxa) => (Number(taxa) === 1
-        ? 'Normal'
-        : `${Number(taxa).toLocaleString('pt-BR', { maximumFractionDigits: 2 })}×`);
-
-      const marcarTaxa = (taxa) => {
-        rotuloVelocidade.textContent = rotuloDaTaxa(taxa);
-        Array.from(listaVelocidade.querySelectorAll('[data-taxa]')).forEach((item) => {
-          item.setAttribute('aria-selected', String(Number(item.dataset.taxa) === Number(taxa)));
-        });
+    // Repetir / Loop: ativo por padrão, igual ao Sinalário.
+    const botaoLoop = document.getElementById('quizLoop');
+    if (botaoLoop) {
+      const aplicarLoop = (ativo) => {
+        videoQuiz.loop = ativo;
+        botaoLoop.classList.toggle('ativo', ativo);
+        botaoLoop.setAttribute('aria-pressed', ativo ? 'true' : 'false');
       };
 
-      const abrirLista = (abrir) => {
-        listaVelocidade.hidden = !abrir;
-        botaoVelocidade.setAttribute('aria-expanded', String(abrir));
-      };
-
-      const aplicarTaxa = (taxa) => {
-        videoQuiz.defaultPlaybackRate = taxa;
-        videoQuiz.playbackRate = taxa;
-        marcarTaxa(taxa);
-      };
-
-      botaoVelocidade.addEventListener('click', (evento) => {
-        evento.stopPropagation();
-        abrirLista(listaVelocidade.hidden);
-      });
-
-      const escolherItem = (evento) => {
-        const item = evento.target.closest('[data-taxa]');
-        if (!item) return;
-        evento.preventDefault();
-        aplicarTaxa(Number(item.dataset.taxa));
-        abrirLista(false);
-        botaoVelocidade.focus();
-      };
-
-      listaVelocidade.addEventListener('click', escolherItem);
-      listaVelocidade.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Enter' || evento.key === ' ') escolherItem(evento);
-      });
-
-      document.addEventListener('click', (evento) => {
-        if (!(evento.target instanceof Element)
-          || !evento.target.closest('.quiz-video-card .velocidade-menu')) {
-          abrirLista(false);
-        }
-      });
-
-      document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape') abrirLista(false);
-      });
-
-      videoQuiz.addEventListener('ratechange', () => {
-        const taxa = videoQuiz.playbackRate;
-        marcarTaxa(taxa);
-        if (videoQuiz.defaultPlaybackRate !== taxa) videoQuiz.defaultPlaybackRate = taxa;
-      });
-
-      marcarTaxa(Number(videoQuiz.playbackRate) || 1);
+      aplicarLoop(videoQuiz.loop);
+      botaoLoop.addEventListener('click', () => aplicarLoop(!videoQuiz.loop));
     }
+
+    // Velocidades rápidas (0.5x / 0.75x / Normal) direto na barra do player.
+    const botoesVelocidade = Array.from(
+      document.querySelectorAll('#quizVideoPlayer .btn-velocidade[data-velocidade]')
+    );
+
+    const marcarVelocidade = (taxa) => {
+      botoesVelocidade.forEach((botao) => {
+        const ativo = Number(botao.dataset.velocidade) === Number(taxa);
+        botao.classList.toggle('ativo', ativo);
+        botao.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+      });
+    };
+
+    const aplicarVelocidade = (taxa) => {
+      videoQuiz.defaultPlaybackRate = taxa;
+      videoQuiz.playbackRate = taxa;
+      marcarVelocidade(taxa);
+    };
+
+    botoesVelocidade.forEach((botao) => {
+      botao.addEventListener('click', () => aplicarVelocidade(Number(botao.dataset.velocidade)));
+    });
+
+    videoQuiz.addEventListener('ratechange', () => marcarVelocidade(videoQuiz.playbackRate));
+    marcarVelocidade(Number(videoQuiz.playbackRate) || 1);
   }
 
   function montarOpcao(opcao, pergunta, indice) {

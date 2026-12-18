@@ -21,10 +21,10 @@ const paginas = [
     urls: ['/', '/index.html'],
     view: 'index',
     title: 'T.I. Libras - Aprenda termos de TI em Libras',
-    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=8', '/stylesheets/inicio.css?v=10', '/stylesheets/auth.css'],
+    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=8', '/stylesheets/inicio.css?v=11', '/stylesheets/auth.css'],
     // termos.js entra aqui para os números reais da plataforma (total de termos)
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/inicio.js?v=6', '/javascripts/auth.js', '/javascripts/auth-guard.js']
+    scripts: ['/javascripts/inicio.js?v=7', '/javascripts/auth.js', '/javascripts/auth-guard.js']
   },
   {
     urls: ['/home.html'],
@@ -51,9 +51,9 @@ const paginas = [
     // Aqui o Font Awesome vem DEPOIS do CSS do site (era assim no <head> original).
     // quiz.css também é carregado porque as duas páginas de quiz dividem .quiz-card e .quiz-header.
     // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
-    styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=6', '/stylesheets/sinalario.css?v=8', '/stylesheets/quiz.css?v=13', FONT_AWESOME_6_5_2],
+    styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=7', '/stylesheets/sinalario.css?v=9', '/stylesheets/quiz.css?v=14', FONT_AWESOME_6_5_2],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=65']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=66']
   },
   {
     urls: ['/quiz.html'],
@@ -61,9 +61,9 @@ const paginas = [
     title: 'T.I. Libras - Quiz Interativo',
     // Sem Font Awesome (como no original). praticar.css entra porque quiz-card/quiz-header estão definidos nele também.
     // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
-    styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=6', '/stylesheets/sinalario.css?v=8', '/stylesheets/quiz.css?v=13'],
+    styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=7', '/stylesheets/sinalario.css?v=9', '/stylesheets/quiz.css?v=14'],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=52']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=53']
   },
   {
     urls: ['/ficha-tecnica.html'],
@@ -85,7 +85,7 @@ const paginas = [
     urls: ['/sinalario.html'],
     view: 'sinalario/index',
     title: 'T.I Libras - Sinalário',
-    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=8', '/stylesheets/sinalario.css?v=8'],
+    styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=8', '/stylesheets/sinalario.css?v=9'],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
     scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/youtube-video.js', '/javascripts/busca-sinalario.js', '/javascripts/sinalario.js?v=55']
   }
