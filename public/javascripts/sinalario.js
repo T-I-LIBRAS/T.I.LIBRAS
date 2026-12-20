@@ -377,7 +377,7 @@ function renderizarLista() {
         <span class="dot ${MAPA_DE_PONTOS[item.categoria] || 'purple'}"></span>
         <div class="term-text">
           <strong>${item.termo}</strong>
-          <small class="term-area-tag">${item.categoria}</small>
+          <small class="term-area-tag">${rotuloDaCategoria(item.categoria)}</small>
         </div>
       </div>
       <button class="btn-fav" type="button" title="${ehFavorito ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}"
@@ -415,7 +415,8 @@ function exibirTermoAtual() {
   if (cabecalho) cabecalho.style.setProperty('--cor-categoria', cor);
 
   document.getElementById('displayTerm').textContent = termoAtual.termo;
-  document.getElementById('displayCategory').textContent = termoAtual.categoria.toUpperCase();
+  document.getElementById('displayCategory').textContent =
+    rotuloDaCategoria(termoAtual.categoria).toUpperCase();
   document.getElementById('displayDef').textContent = termoAtual.descricao || '';
 
   const iconeCategoria = document.getElementById('displayCategoryIcon');

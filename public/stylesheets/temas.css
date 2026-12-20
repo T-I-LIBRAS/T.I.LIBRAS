@@ -257,6 +257,46 @@
   background: var(--cor-primaria-texto);
 }
 
+:root[data-contraste="alto"] .scene-overall-bar {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+}
+
+:root[data-contraste="alto"] .scene-overall-bar > span {
+  background: var(--cor-primaria-texto);
+}
+
+/* Preenchimento sólido no alto contraste: shimmer desligado */
+:root[data-contraste="alto"] .scene-overall-bar > span::after {
+  display: none;
+}
+
+/* Perfil oficial: mesma barra sóbria e shimmer desligado no alto contraste */
+:root[data-contraste="alto"] .perfil-barra {
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+}
+
+:root[data-contraste="alto"] .perfil-barra span {
+  background: var(--cor-primaria-texto);
+}
+
+:root[data-contraste="alto"] .perfil-barra span::after {
+  display: none;
+}
+
+/* Conquistas do perfil: apenas contorno flat e legível */
+:root[data-contraste="alto"] .conquista,
+:root[data-contraste="alto"] .conquista.desbloqueada {
+  border: 2px solid var(--cor-borda);
+  background: var(--cor-card);
+}
+
+:root[data-contraste="alto"] .conquista.bloqueada {
+  border-style: dashed;
+  background: var(--cor-card);
+}
+
 :root[data-contraste="alto"] .quick-card.amarelo {
   background: var(--cor-amarelo);
   border: 2px solid var(--cor-borda);
@@ -265,6 +305,74 @@
 
 :root[data-contraste="alto"] .quick-card.amarelo * {
   color: #000000;
+}
+
+/* Landing: acentos legíveis no tema escuro */
+:root[data-tema="escuro"] .landing {
+  --landing-rosa: #f9a8d4;
+  --landing-rosa-claro: rgba(236, 72, 153, 0.18);
+  --cor-roxo-titulo: #c2b0ee;
+}
+
+/* Landing: títulos com roxo legível no alto contraste */
+:root[data-contraste="alto"] .landing {
+  --cor-roxo-titulo: #3b0764;
+}
+
+:root[data-tema="escuro"][data-contraste="alto"] .landing {
+  --cor-roxo-titulo: #e9d5ff;
+}
+
+/* Landing: benefícios, cenas flutuantes e pílulas de categoria no alto contraste */
+:root[data-contraste="alto"] .pillars-panel,
+:root[data-contraste="alto"] .pillar-icon,
+:root[data-contraste="alto"] .cat-pill,
+:root[data-contraste="alto"] .scene-el,
+:root[data-contraste="alto"] .scene-tag,
+:root[data-contraste="alto"] .scene-spark,
+:root[data-contraste="alto"] .scene-orb,
+:root[data-contraste="alto"] .scene-overall,
+:root[data-contraste="alto"] .scene-streak {
+  border: 2px solid var(--cor-borda);
+}
+
+:root[data-contraste="alto"] .scene-ach-head {
+  border-bottom: 2px solid var(--cor-borda);
+}
+
+/* Landing: itens de conquista e badge de fogo no alto contraste */
+:root[data-contraste="alto"] .scene-ach-item {
+  background: var(--cor-card);
+  border: 2px solid var(--cor-borda);
+}
+
+:root[data-contraste="alto"] .scene-ach-item.is-pending {
+  opacity: 1;
+}
+
+:root[data-contraste="alto"] .scene-ach-placeholder {
+  background: var(--cor-texto);
+}
+
+:root[data-contraste="alto"] .scene-ach-lines .mini-skeleton {
+  background: var(--cor-texto);
+}
+
+:root[data-contraste="alto"] .scene-streak-flame {
+  background: var(--cor-primaria);
+  border: 2px solid var(--cor-borda);
+  color: #ffffff;
+}
+
+:root[data-contraste="alto"] .scene-streak-dots span {
+  border: 1px solid var(--cor-borda);
+}
+
+/* Mini-réplica do Sinalário na landing no alto contraste */
+:root[data-contraste="alto"] .mini-sinalario-header,
+:root[data-contraste="alto"] .mini-sinalario-def-head,
+:root[data-contraste="alto"] .mini-aux-head {
+  border: 2px solid var(--cor-borda);
 }
 
 /* ---------- Botão e painel de acessibilidade (cabeçalho) ---------- */

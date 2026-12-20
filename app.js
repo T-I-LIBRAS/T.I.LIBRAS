@@ -37,6 +37,8 @@ app.use(cors({
 app.use(express.json({ limit: '32kb' }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+// Alias para que imagens em public/images também respondam em /img/...
+app.use('/img', express.static(path.join(__dirname, 'public/images')));
 
 // Rotas
 app.use('/', indexRouter); // páginas (home.html, sinalario.html, ...)

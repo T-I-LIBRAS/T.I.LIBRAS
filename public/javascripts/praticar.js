@@ -535,7 +535,7 @@ function carregarPergunta(indice) {
   if (tituloEl) {
     // A área em roxo + negrito; o restante do enunciado em texto normal.
     tituloEl.innerHTML =
-      `Qual termo de <span class="quiz-area">${escaparHtml(pergunta.categoria)}</span> está sendo sinalizado?`;
+      `Qual termo de <span class="quiz-area">${escaparHtml(rotuloDaCategoria(pergunta.categoria))}</span> está sendo sinalizado?`;
   }
 
   // Mantém o contador e a barra sincronizados com a pergunta exibida.
@@ -767,7 +767,8 @@ function mostrarResultado() {
   const desempenho = classificarDesempenho(percentual);
 
   definirTexto('resultTitle', desempenho.titulo);
-  definirTexto('resultSubtitle', desempenho.subtitulo.replace('{categoria}', categoriaAtual));
+  definirTexto('resultSubtitle',
+    desempenho.subtitulo.replace('{categoria}', rotuloDaCategoria(categoriaAtual)));
   definirTexto('resultPercentual', `${percentual}%`);
   definirTexto('resultPontuacao', `${acertos}/${total}`);
   definirTexto('resultAcertos', String(acertos));

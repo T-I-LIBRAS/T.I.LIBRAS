@@ -11,19 +11,19 @@
             </div>
 
             <h1 class="hero-title">
-              Aprenda termos de
+              <span class="hero-title-line">Aprenda termos de</span>
               <span class="hero-rotator" id="heroRotator" aria-hidden="true">
-                <span class="hero-word is-active">Redes</span>
+                <span class="hero-word is-active">Redes e Internet</span>
                 <span class="hero-word">Programação</span>
                 <span class="hero-word">Eletricidade</span>
                 <span class="hero-word">Hardware</span>
                 <span class="hero-word">Software</span>
               </span>
               <span class="sr-only">TI</span>
-              <span class="hero-title-break">em <span class="hero-highlight">Libras</span></span>
+              <span class="hero-title-line hero-title-break">em <span class="hero-highlight">Libras</span></span>
             </h1>
 
-            <p class="hero-subtitle">Vídeos de sinais, quizzes interativos e sinalário com várias categorias. Tecnologia acessível, do jeito que você precisa.</p>
+            <p class="hero-subtitle">Vídeos de sinais, quizzes interativos e um sinalário com várias áreas da TI. Uma forma acessível de aprender, no seu ritmo e para qualquer pessoa.</p>
 
             <div class="hero-actions">
               <button class="btn btn-light btn-3d" id="openRegister" type="button">
@@ -37,15 +37,17 @@
 
           <!-- ===== Coluna do mascote ===== -->
           <div class="hero-media">
+            <!-- Balão principal à esquerda do mascote, puxado para perto do robô -->
+            <span class="mascot-bubble mascot-bubble--estudar" aria-hidden="true">Bora estudar?<svg class="mascot-bubble-tail" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 0C6.4 7.6 9.2 13.6 10.7 18.7C11.05 20.15 12.95 20.15 13.3 18.7C14.8 13.6 17.6 7.6 22 0Z"/></svg></span>
+
             <div class="mascot-stage">
               <!-- Anéis/círculos translúcidos de fundo -->
               <span class="mascot-ring mascot-ring--outer" aria-hidden="true"></span>
               <span class="mascot-ring mascot-ring--middle" aria-hidden="true"></span>
               <span class="mascot-ring mascot-ring--inner" aria-hidden="true"></span>
 
-              <!-- Balões flutuantes animados -->
-              <span class="mascot-bubble mascot-bubble--oi" aria-hidden="true">Oi!</span>
-              <span class="mascot-bubble mascot-bubble--bora" aria-hidden="true">Bora aprender?</span>
+              <!-- Balão flutuante animado -->
+              <span class="mascot-bubble mascot-bubble--oi" aria-hidden="true">Oi!<svg class="mascot-bubble-tail" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 0C6.4 7.6 9.2 13.6 10.7 18.7C11.05 20.15 12.95 20.15 13.3 18.7C14.8 13.6 17.6 7.6 22 0Z"/></svg></span>
 
               <!-- Centro dos anéis: imagem oficial do mascote -->
               <div class="mascot-slot">
@@ -63,91 +65,451 @@
           </div>
         </div>
 
-        <!-- Seta decorativa (não clicável) indicando que há mais conteúdo abaixo -->
+        <!-- Indicador de rolagem: três setas largas em cascata (rastro/eco) -->
         <span class="hero-scroll-hint" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" focusable="false">
-            <path d="M12 4v15"/>
-            <path d="m6 13 6 6 6-6"/>
+          <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M5 8.5 24 21 43 8.5"/>
+          </svg>
+          <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M5 8.5 24 21 43 8.5"/>
+          </svg>
+          <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M5 8.5 24 21 43 8.5"/>
           </svg>
         </span>
       </section>
 
-      <!-- ===== Bloco 1 — Números e diferenciais da plataforma (5 cards integrados) ===== -->
-      <section class="section stats-section" id="numeros">
+      <!-- ===== Bloco 1 — Destaques da plataforma (container único de fundo) ===== -->
+      <section class="section pillars-section" id="pilares">
         <div class="section-inner">
-          <div class="stats-grid">
-            <article class="stat-card">
-              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-hands-asl-interpreting"></i></span>
-              <strong class="stat-number">+60</strong>
-              <span class="stat-title">Termos</span>
-              <p class="stat-desc">Sinais em vídeo com exemplos</p>
+          <div class="pillars-panel">
+            <div class="pillars-grid">
+              <article class="pillar">
+                <span class="pillar-icon pillar-icon--sinais" aria-hidden="true">
+                  <i class="fa-solid fa-hands-asl-interpreting" aria-hidden="true"></i>
+                </span>
+                <h3>+60 sinais técnicos</h3>
+                <p>Vocabulário técnico em Libras com vídeos demonstrativos, exemplos de uso e filtros por área para estudar com clareza.</p>
+              </article>
+
+              <article class="pillar">
+                <span class="pillar-icon pillar-icon--acessivel" aria-hidden="true">
+                  <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+                </span>
+                <h3>Acessível</h3>
+                <p>Plataforma gratuita, que funciona em qualquer aparelho e conta com recursos de acessibilidade.</p>
+              </article>
+
+              <article class="pillar">
+                <span class="pillar-icon pillar-icon--sincronizado" aria-hidden="true">
+                  <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                </span>
+                <h3>Progresso sincronizado</h3>
+                <p>Seus acertos, favoritos e conquistas ficam salvos na sua conta para continuar de onde parou em qualquer sessão.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Categorias disponíveis (faixa de pílulas centralizada) ===== -->
+      <section class="section categories" id="categorias">
+        <div class="section-inner">
+          <header class="section-head">
+            <h2>Categorias disponíveis</h2>
+          </header>
+
+          <ul class="cat-pills" aria-label="Áreas de TI disponíveis">
+            <li class="cat-pill cat-pill--hardware">
+              <span class="cat-pill-icon" aria-hidden="true"><i class="fa-solid fa-desktop"></i></span>
+              Hardware
+            </li>
+            <li class="cat-pill cat-pill--software">
+              <span class="cat-pill-icon" aria-hidden="true"><i class="fa-solid fa-compact-disc"></i></span>
+              Software
+            </li>
+            <li class="cat-pill cat-pill--programacao">
+              <span class="cat-pill-icon" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i></span>
+              Programação
+            </li>
+            <li class="cat-pill cat-pill--redes">
+              <span class="cat-pill-icon" aria-hidden="true"><i class="fa-solid fa-tower-broadcast"></i></span>
+              Redes e Internet
+            </li>
+            <li class="cat-pill cat-pill--eletricidade">
+              <span class="cat-pill-icon" aria-hidden="true"><i class="fa-solid fa-plug"></i></span>
+              Eletricidade
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===== Bloco 2 — Conheça a Plataforma (abertura do conteúdo) ===== -->
+      <section class="section what-section" id="o-que-e">
+        <div class="section-inner">
+          <header class="section-head">
+            <h2>Conheça a Plataforma</h2>
+          </header>
+        </div>
+      </section>
+
+      <!-- ===== Bloco 3 — Funcionalidades principais (zig-zag editorial) ===== -->
+      <section class="section features-section" id="recursos">
+        <div class="section-inner">
+          <h2 class="sr-only">Funcionalidades da plataforma</h2>
+
+          <div class="feature-rows">
+            <!-- Funcionalidade 1 — Sinalário -->
+            <article class="feature-row feature-row--sinalario">
+              <div class="feature-copy">
+                <h3>Um dicionário vivo de termos em Libras</h3>
+                <p>Consulte sempre que tiver conexão, no seu ritmo. Encontre explicações completas, vídeos demonstrativos de sinais em Libras, filtros práticos por área técnica e a possibilidade de favoritar seus termos mais importantes para revisar depois.</p>
+                <a class="btn btn-primary btn-3d feature-cta" href="/sinalario" data-abrir-auth="register">
+                  Explorar Sinalário <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+
+              <div class="feature-art feature-art--sinalario" aria-hidden="true">
+                <div class="mini-sinalario">
+                  <!-- Menu lateral simulado: decorativo, sem dados reais nem cliques -->
+                  <div class="mini-sinalario-menu" aria-hidden="true">
+                    <div class="mini-menu-head">
+                      <span class="mini-menu-filter">
+                        <i class="fa-solid fa-shapes mini-menu-filter-icon"></i>
+                        <span class="mini-menu-filter-label">Filtros</span>
+                        <i class="fa-solid fa-chevron-down mini-menu-filter-arrow"></i>
+                      </span>
+                      <span class="mini-menu-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Buscar termo ou sinônimo</span>
+                      </span>
+                    </div>
+                    <div class="mini-menu-scroll">
+                      <!-- Lista duplicada já pronta no DOM para o loop contínuo iniciar sem atraso -->
+                      <div class="mini-sinalario-menu-track">
+                        <div class="mini-sinalario-menu-group">
+                          <span class="mini-term is-active"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Monitor</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Processador</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Teclado</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Mouse</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Memória RAM</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Placa-mãe</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">SSD</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Impressora</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--programacao"></span><span class="mini-term-name">JavaScript</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--programacao"></span><span class="mini-term-name">HTML</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--software"></span><span class="mini-term-name">Linux</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--software"></span><span class="mini-term-name">Windows</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--redes"></span><span class="mini-term-name">Google Chrome</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--redes"></span><span class="mini-term-name">Roteador</span></span>
+                        </div>
+                        <div class="mini-sinalario-menu-group" aria-hidden="true">
+                          <span class="mini-term is-active"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Monitor</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Processador</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Teclado</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Mouse</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Memória RAM</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Placa-mãe</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">SSD</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--hardware"></span><span class="mini-term-name">Impressora</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--programacao"></span><span class="mini-term-name">JavaScript</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--programacao"></span><span class="mini-term-name">HTML</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--software"></span><span class="mini-term-name">Linux</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--software"></span><span class="mini-term-name">Windows</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--redes"></span><span class="mini-term-name">Google Chrome</span></span>
+                          <span class="mini-term"><span class="mini-term-dot mini-term-dot--redes"></span><span class="mini-term-name">Roteador</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Conteúdo central inspirado no Sinalário (estático e leve) -->
+                  <div class="mini-sinalario-main">
+                    <header class="mini-sinalario-header">
+                      <span class="mini-sinalario-cat">
+                        <i class="fa-solid fa-desktop"></i>
+                        <span>HARDWARE</span>
+                      </span>
+                      <div class="mini-sinalario-title-row">
+                        <strong>Monitor</strong>
+                        <span class="mini-sinalario-star">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <defs>
+                              <linearGradient id="gradEstrelaMiniLanding" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FDE047" />
+                                <stop offset="52%" stop-color="#F59E0B" />
+                                <stop offset="100%" stop-color="#D946EF" />
+                              </linearGradient>
+                            </defs>
+                            <path d="M12 2.6l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.62l-5.88 3.09 1.12-6.55-4.76-4.64 6.58-.96L12 2.6Z"
+                              fill="url(#gradEstrelaMiniLanding)"
+                              stroke="#ffffff"
+                              stroke-width="1.1"
+                              stroke-linejoin="round" stroke-linecap="round" />
+                          </svg>
+                        </span>
+                      </div>
+                    </header>
+
+                    <div class="mini-sinalario-player">
+                      <div class="mini-sinalario-screen">
+                        <span class="mini-sinalario-media-icon"><i class="fa-solid fa-hands-asl-interpreting"></i></span>
+                        <span class="mini-sinalario-badge">Sinal em Libras</span>
+                        <div class="mini-sinalario-progress">
+                          <span class="mini-sinalario-bar"><span></span></span>
+                          <span class="mini-sinalario-time">0:04 / 0:05</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mini-sinalario-def">
+                      <div class="mini-sinalario-def-head">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Definição do termo</span>
+                      </div>
+                      <div class="mini-sinalario-def-body">
+                        <span class="mini-skeleton mini-skeleton--100"></span>
+                        <span class="mini-skeleton mini-skeleton--75"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Coluna auxiliar compacta (barras/esqueleto, sem textos reais) -->
+                  <div class="mini-sinalario-aux">
+                    <div class="mini-aux-card">
+                      <div class="mini-aux-head">
+                        <i class="fa-solid fa-image"></i>
+                        <span>Imagem do termo</span>
+                      </div>
+                      <div class="mini-aux-body mini-aux-body--frame">
+                        <span class="mini-aux-frame"><i class="fa-solid fa-image"></i></span>
+                      </div>
+                    </div>
+                    <div class="mini-aux-card">
+                      <div class="mini-aux-head">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Exemplo em português</span>
+                      </div>
+                      <div class="mini-aux-body">
+                        <span class="mini-skeleton mini-skeleton--100"></span>
+                        <span class="mini-skeleton mini-skeleton--60"></span>
+                      </div>
+                    </div>
+                    <div class="mini-aux-card">
+                      <div class="mini-aux-head">
+                        <i class="fa-solid fa-hands"></i>
+                        <span>Exemplo em Libras</span>
+                      </div>
+                      <div class="mini-aux-body">
+                        <span class="mini-skeleton mini-skeleton--75"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Ícones circulares decorativos nas laterais -->
+                  <span class="mini-sinalario-dot mini-sinalario-dot--a"><i class="fa-solid fa-magnifying-glass"></i></span>
+                  <span class="mini-sinalario-dot mini-sinalario-dot--b"><i class="fa-solid fa-star"></i></span>
+                  <span class="mini-sinalario-dot mini-sinalario-dot--c"><i class="fa-solid fa-comment-dots"></i></span>
+                  <span class="mini-sinalario-dot mini-sinalario-dot--d"><i class="fa-solid fa-play"></i></span>
+                  <span class="mini-sinalario-dot mini-sinalario-dot--e"><i class="fa-solid fa-image"></i></span>
+                </div>
+              </div>
             </article>
 
-            <article class="stat-card">
-              <span class="stat-icon stat-icon--amarelo" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
-              <strong class="stat-number">5</strong>
-              <span class="stat-title">Áreas de TI</span>
-              <p class="stat-desc">Redes, Programação, Eletricidade, Hardware e Software</p>
+            <!-- Funcionalidade 2 — Praticar -->
+            <article class="feature-row feature-row--reverse">
+              <div class="feature-copy">
+                <h3>Pratique com quizzes e fixe cada sinal</h3>
+                <p>Aprenda testando seus conhecimentos de forma leve e divertida. Participe de quizzes focados no vocabulário de tecnologia, receba feedback imediato sobre cada resposta e reforce o conteúdo sem qualquer pressão.</p>
+                <a class="btn btn-primary btn-3d feature-cta" href="/quiz" data-abrir-auth="register">
+                  Praticar Agora <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
+
+              <div class="feature-art feature-art--praticar" aria-hidden="true">
+                <div class="scene scene--praticar">
+                  <div class="scene-el scene-question">
+                    <strong>Qual termo corresponde ao sinal?</strong>
+                  </div>
+
+                  <!-- Palco central: mascote estático + formas/bolinhas em zig-zag -->
+                  <div class="scene-stage">
+                    <figure class="scene-mascot">
+                      <img
+                        src="/img/mascote3.png"
+                        alt="Mascote do T.I. Libras com uma prancheta de quiz"
+                        width="360"
+                        height="480"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='/images/mascote3.png';}else{this.onerror=null;this.src='/images/mascote.png';}">
+                    </figure>
+
+                    <span class="scene-spark scene-spark--a">
+                      <svg class="scene-spark-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true" focusable="false">
+                        <circle cx="10.5" cy="13.5" r="8" />
+                        <circle cx="10.5" cy="13.5" r="3.4" />
+                        <path d="M21 3 10.5 13.5" />
+                        <path d="M10.5 9.5v4h4" />
+                      </svg>
+                    </span>
+                    <span class="scene-forma forma-a scene-forma--a">A</span>
+                    <span class="scene-forma forma-b scene-forma--b">B</span>
+                    <span class="scene-spark scene-spark--b"><i class="fa-solid fa-bolt"></i></span>
+                    <span class="scene-spark scene-spark--c"><i class="fa-solid fa-check"></i></span>
+                    <span class="scene-forma forma-c scene-forma--c">C</span>
+                    <span class="scene-forma forma-d scene-forma--d">D</span>
+                    <span class="scene-spark scene-spark--d"><i class="fa-solid fa-question"></i></span>
+                  </div>
+
+                  <!-- Trilha de estrelas de volta à base do Praticar -->
+                  <div class="scene-stars">
+                    <span class="scene-star preenchida"><i class="fa-solid fa-star"></i></span>
+                    <span class="scene-star preenchida"><i class="fa-solid fa-star"></i></span>
+                    <span class="scene-star preenchida"><i class="fa-solid fa-star"></i></span>
+                    <span class="scene-star preenchida"><i class="fa-solid fa-star"></i></span>
+                    <span class="scene-star"><i class="fa-regular fa-star"></i></span>
+                    <span class="scene-star"><i class="fa-regular fa-star"></i></span>
+                  </div>
+
+                </div>
+              </div>
             </article>
 
-            <article class="stat-card">
-              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-gift"></i></span>
-              <strong class="stat-number">100%</strong>
-              <span class="stat-title">Gratuito</span>
-              <p class="stat-desc">Acesso livre para estudantes e entusiastas</p>
-            </article>
+            <!-- Funcionalidade 3 — Progresso e perfil -->
+            <article class="feature-row">
+              <div class="feature-copy">
+                <h3>Acompanhe sua evolução e conquistas</h3>
+                <p>Construa uma rotina de estudos com a ofensiva diária, acompanhe seu progresso geral e o histórico de atividades, desbloqueie conquistas e mantenha o seu perfil atualizado, tudo em um painel único e sincronizado.</p>
+                <a class="btn btn-primary btn-3d feature-cta" href="/perfil" data-abrir-auth="login">
+                  Ver meu Perfil <span aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+                </a>
+              </div>
 
-            <article class="stat-card">
-              <span class="stat-icon stat-icon--amarelo" aria-hidden="true"><i class="fa-solid fa-universal-access"></i></span>
-              <strong class="stat-number stat-number--texto">Acessível</strong>
-              <p class="stat-desc">Interface pensada para ser usada por qualquer pessoa</p>
-            </article>
+              <div class="feature-art feature-art--progresso" aria-hidden="true">
+                <div class="scene scene--progresso">
+                  <!-- Cards superiores simétricos: "Meu perfil" + ofensiva minimalista -->
+                  <div class="scene-el scene-profile">
+                    <span class="scene-avatar">M</span>
+                    <span class="scene-profile-text">Meu perfil</span>
+                  </div>
+                  <!-- Ofensiva: fogo branco em badge amarelo/laranja + contador curto -->
+                  <div class="scene-streak">
+                    <span class="scene-streak-flame" aria-hidden="true"><i class="fa-solid fa-fire"></i></span>
+                    <span class="scene-streak-count">
+                      <strong>5</strong>
+                      <small>dias</small>
+                    </span>
+                    <span class="scene-streak-dots">
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span></span>
+                      <span class="scene-streak-off"></span>
+                      <span class="scene-streak-off"></span>
+                    </span>
+                  </div>
 
-            <article class="stat-card">
-              <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
-              <strong class="stat-number stat-number--texto">Progresso Sincronizado</strong>
-              <p class="stat-desc">Salve favoritos e acompanhe seu avanço na conta</p>
+                  <!-- Centro da composição: imagem oficial do troféu + órbita em arco -->
+                  <div class="scene-progresso-palco">
+                    <div class="scene-trophy">
+                      <img
+                        class="scene-trophy-img"
+                        src="/images/trofeu.png"
+                        alt=""
+                        width="1024"
+                        height="1024"
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false">
+                    </div>
+
+                    <span class="scene-orb scene-orb--progresso"><i class="fa-solid fa-chart-line"></i></span>
+                    <span class="scene-orb scene-orb--ofensiva"><i class="fa-solid fa-fire"></i></span>
+                    <span class="scene-orb scene-orb--historico"><i class="fa-solid fa-calendar-days"></i></span>
+                    <span class="scene-orb scene-orb--quizzes"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="scene-orb scene-orb--perfil"><i class="fa-solid fa-user"></i></span>
+                    <span class="scene-orb scene-orb--trofeu"><i class="fa-solid fa-trophy"></i></span>
+                  </div>
+
+                  <!-- Progresso geral: barra inline com a porcentagem ao lado -->
+                  <div class="scene-overall">
+                    <span class="scene-overall-bar"><span style="width: 78%"></span></span>
+                    <span class="scene-overall-pct">78%</span>
+                  </div>
+
+                  <!-- Conquistas: grade horizontal com 5 itens (2 concluídas e 3 em esqueleto) -->
+                  <div class="scene-el scene-achievements">
+                    <div class="scene-ach-head">
+                      <i class="fa-solid fa-medal"></i>
+                      <span>Conquistas</span>
+                      <span class="scene-ach-count">2/5</span>
+                    </div>
+                    <div class="scene-ach-body">
+                      <div class="scene-ach-item is-done">
+                        <span class="scene-ach-check"><i class="fa-solid fa-check"></i></span>
+                        <div class="scene-ach-lines">
+                          <span class="mini-skeleton mini-skeleton--75"></span>
+                          <span class="mini-skeleton mini-skeleton--45"></span>
+                        </div>
+                      </div>
+                      <div class="scene-ach-item is-done">
+                        <span class="scene-ach-check"><i class="fa-solid fa-check"></i></span>
+                        <div class="scene-ach-lines">
+                          <span class="mini-skeleton mini-skeleton--60"></span>
+                          <span class="mini-skeleton mini-skeleton--45"></span>
+                        </div>
+                      </div>
+                      <div class="scene-ach-item is-pending">
+                        <span class="scene-ach-placeholder"></span>
+                        <div class="scene-ach-lines">
+                          <span class="mini-skeleton mini-skeleton--75"></span>
+                          <span class="mini-skeleton mini-skeleton--45"></span>
+                        </div>
+                      </div>
+                      <div class="scene-ach-item is-pending">
+                        <span class="scene-ach-placeholder"></span>
+                        <div class="scene-ach-lines">
+                          <span class="mini-skeleton mini-skeleton--60"></span>
+                          <span class="mini-skeleton mini-skeleton--45"></span>
+                        </div>
+                      </div>
+                      <div class="scene-ach-item is-pending">
+                        <span class="scene-ach-placeholder"></span>
+                        <div class="scene-ach-lines">
+                          <span class="mini-skeleton mini-skeleton--75"></span>
+                          <span class="mini-skeleton mini-skeleton--45"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ===== Bloco 2 — Conheça a plataforma (texto + player à esquerda, mascote à direita) ===== -->
-      <section class="section video-section" id="video">
+      <!-- ===== Bloco 5 — Sobre nós (2 colunas: texto + mascote4) ===== -->
+      <section class="section about-section" id="sobre">
         <div class="section-inner">
-          <div class="video-feature">
-            <!-- Coluna esquerda: cabeçalho alinhado à esquerda acima do player -->
-            <div class="video-column">
-              <header class="video-head">
-                <span class="eyebrow">Conheça a plataforma</span>
-                <h2>Veja como a plataforma funciona</h2>
-                <p>Em poucos minutos você entende como aprender os sinais, praticar com quizzes e acompanhar o seu progresso.</p>
-              </header>
-
-              <!-- Placeholder discreto: o vídeo de apresentação ainda não está disponível -->
-              <div class="video-placeholder" role="img"
-                aria-label="Vídeo de apresentação da plataforma indisponível no momento">
-                <span class="video-placeholder-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                    stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                    <rect x="2.5" y="6" width="13" height="12" rx="3"/>
-                    <path d="M15.5 10.5 21.5 7.5v9l-6-3z"/>
-                    <path d="M4 20 20 4"/>
-                  </svg>
-                </span>
-                <p class="video-placeholder-title">Vídeo em breve</p>
-                <p class="video-placeholder-text">O vídeo de apresentação da plataforma está sendo finalizado.</p>
-              </div>
+          <div class="about-layout">
+            <div class="about-narrative">
+              <h2 class="about-title">Sobre nós</h2>
+              <p>O <strong>T.I. Libras</strong> é um projeto de extensão construído por estudantes do curso <strong>Técnico Integrado em Informática</strong> do <strong>IFRN Campus Santa Cruz</strong>, com orientação docente e parceria com uma intérprete de Libras.</p>
             </div>
 
-            <figure class="video-mascot">
+            <figure class="about-mascot-col">
               <img
-                class="video-mascot-img"
-                src="/images/mascote2.png"
-                alt="Mascote do T.I. Libras pensando"
-                width="864"
-                height="1152"
+                class="about-mascot"
+                src="/images/mascote4.png"
+                alt="Mascote do T.I. Libras acenando"
+                width="1086"
+                height="1448"
                 loading="lazy"
                 decoding="async"
                 draggable="false">
@@ -156,98 +518,29 @@
         </div>
       </section>
 
-      <!-- ===== Bloco 3 — Categorias disponíveis ===== -->
-      <section class="section categories" id="categorias">
-        <div class="section-inner">
-          <header class="section-head">
-            <span class="eyebrow">Explore o conteúdo</span>
-            <h2>Categorias disponíveis</h2>
-            <p>Cinco áreas da Tecnologia da Informação para você aprender no seu ritmo.</p>
-          </header>
-
-          <div class="cat-showcase-grid">
-            <div class="cat-tile cat-redes">
-              <span class="cat-tile-icon"><i class="fa-solid fa-tower-broadcast"></i></span>
-              <strong>Redes</strong>
-              <small>Internet e Conexões</small>
-            </div>
-            <div class="cat-tile cat-programacao">
-              <span class="cat-tile-icon"><i class="fa-solid fa-laptop-code"></i></span>
-              <strong>Programação</strong>
-              <small>Código e Algoritmos</small>
-            </div>
-            <div class="cat-tile cat-eletricidade">
-              <span class="cat-tile-icon"><i class="fa-solid fa-plug"></i></span>
-              <strong>Eletricidade</strong>
-              <small>Circuitos Elétricos</small>
-            </div>
-            <div class="cat-tile cat-hardware">
-              <span class="cat-tile-icon"><i class="fa-solid fa-desktop"></i></span>
-              <strong>Hardware</strong>
-              <small>Peças e Componentes</small>
-            </div>
-            <div class="cat-tile cat-software">
-              <span class="cat-tile-icon"><i class="fa-solid fa-compact-disc"></i></span>
-              <strong>Software</strong>
-              <small>Sistemas e Apps</small>
-            </div>
+      <!-- ===== Chamada final — título/botão + onda decorativa na base ===== -->
+        <section class="final-cta" id="comecar">
+          <div class="cta-inner">
+            <h2>Tecnologia e Libras no mesmo espaço.</h2>
+            <button class="btn btn-cta btn-3d" id="ctaComecar" type="button">
+              <i class="fa-solid fa-rocket"></i> Começar agora
+            </button>
           </div>
-        </div>
-      </section>
-
-      <!-- ===== Bloco 4 — Quem somos? (pílula + título centralizados, card clean) ===== -->
-      <section class="section about-section" id="sobre">
-        <div class="section-inner">
-          <!-- Cabeçalho centralizado FORA do card, no mesmo padrão da seção de vídeo -->
-          <header class="section-head">
-            <span class="eyebrow">Sobre o projeto</span>
-            <h2>Quem somos?</h2>
-          </header>
-
-          <!-- Card clean: sem sombra, borda sutil e apenas os parágrafos -->
-          <div class="about-card">
-            <p>Somos estudantes do <strong>curso técnico integrado em Informática</strong> (turno vespertino) do <strong>IFRN Campus Santa Cruz</strong>, reunidos em um projeto de extensão desenvolvido com o apoio e a orientação de uma <strong>intérprete de Libras</strong> e de nossos <strong>professores</strong>.</p>
-            <p>A partir dessa parceria dentro do campus, unimos os conhecimentos da área de tecnologia com a prática da Língua Brasileira de Sinais para criar uma ferramenta educacional que facilite o aprendizado de vocabulário técnico de informática de forma visual, acessível e bem estruturada.</p>
-            <p>O <strong>T.I. Libras</strong> reúne todo esse trabalho em uma plataforma gratuita e aberta para estudantes, docentes e entusiastas. Aqui, você pode explorar um sinalário organizado por áreas da computação, assistir a vídeos demonstrativos com exemplos de uso e testar seus conhecimentos na prática com quizzes interativos, acompanhando seu progresso ao longo dos estudos.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== Chamada final — título/botão no meio-termo entre as ondas laterais ===== -->
-      <section class="final-cta" id="comecar">
-        <!-- Bloco do CTA: sobreposto à onda, no vale central entre os picos laterais -->
-        <div class="cta-inner">
-          <h2>Pronto para começar?</h2>
-          <button class="btn btn-cta btn-3d" id="ctaComecar" type="button">
-            <i class="fa-solid fa-rocket"></i> Começar agora
-          </button>
-        </div>
-
-        <div class="cta-wave" aria-hidden="true">
-          <!-- preserveAspectRatio proporcional + largura 100%: a onda escala
-               junto com a tela, sem distorcer nem cortar em celular/zoom. -->
-          <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMid meet" focusable="false">
-            <!-- Gradiente equilibrado metade/metade: roxo na onda esquerda,
-                 transição longa e suave pelo rosa/magenta no vale central e
-                 laranja/amarelado em toda a onda direita. -->
+  
+          <svg class="onda-final-svg" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="gradiente-onda-cta" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#6D28D9"></stop>
-                <stop offset="22%" stop-color="#7C3AED"></stop>
-                <stop offset="50%" stop-color="#C026D3"></stop>
-                <stop offset="76%" stop-color="#EC4899"></stop>
-                <stop offset="100%" stop-color="#F59E0B"></stop>
+              <linearGradient id="gradOndaFinal" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#6d28d9" />
+                <stop offset="52%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#f59e0b" />
               </linearGradient>
             </defs>
-            <!-- Duas ondas suaves e simétricas. O ponto mais baixo do vale central fica
-                 em y=265 (de 320), sobrando 55 unidades de gradiente sólido contínuo
-                 abaixo do vale: o preenchimento desce até y=320 e nunca corta reto. -->
             <path
-              fill="url(#gradiente-onda-cta)"
-              d="M0,40 C160,40 220,175 370,175 C490,175 560,265 720,265 C880,265 950,175 1070,175 C1220,175 1280,40 1440,40 L1440,320 L0,320 Z"></path>
+              fill="url(#gradOndaFinal)"
+              d="M0,36 C200,36 300,252 720,252 C1140,252 1240,36 1440,36 L1440,360 L0,360 Z"
+            />
           </svg>
-        </div>
-      </section>
+        </section>
     </div>
 
     {{> login-view}}

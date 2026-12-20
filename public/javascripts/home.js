@@ -99,7 +99,8 @@
 
     const ehQuiz = atividade.tipo === 'quiz';
     const icone = ehQuiz ? 'fa-graduation-cap' : 'fa-hand';
-    const titulo = ehQuiz ? `Quiz de ${atividade.rotulo} concluído` : `Sinal visto: ${atividade.rotulo}`;
+    const rotuloAtividade = ehQuiz ? rotuloDaCategoria(atividade.rotulo) : atividade.rotulo;
+    const titulo = ehQuiz ? `Quiz de ${rotuloAtividade} concluído` : `Sinal visto: ${rotuloAtividade}`;
     const destino = ehQuiz ? 'praticar.html' : 'sinalario.html';
 
     area.innerHTML = `

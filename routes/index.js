@@ -21,10 +21,10 @@ const paginas = [
     urls: ['/', '/index.html'],
     view: 'index',
     title: 'T.I. Libras - Aprenda termos de TI em Libras',
-    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=8', '/stylesheets/inicio.css?v=11', '/stylesheets/auth.css'],
+    styles: [FONT_AWESOME_6_5_1, '/stylesheets/style.css?v=8', '/stylesheets/inicio.css?v=36', '/stylesheets/auth.css'],
     // termos.js entra aqui para os números reais da plataforma (total de termos)
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/inicio.js?v=7', '/javascripts/auth.js', '/javascripts/auth-guard.js']
+    scripts: ['/javascripts/inicio.js?v=11', '/javascripts/auth.js', '/javascripts/auth-guard.js']
   },
   {
     urls: ['/home.html'],
@@ -33,16 +33,16 @@ const paginas = [
     styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=8', '/stylesheets/home.css?v=5'],
     // termos.js entra aqui para o "Progresso total" saber quantos termos existem
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/home.js?v=7']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js?v=1', '/javascripts/progresso.js?v=4', '/javascripts/home.js?v=8']
   },
   {
-    urls: ['/perfil.html'],
+    urls: ['/perfil.html', '/perfil'],
     view: 'perfil/index',
     title: 'T.I Libras - Meu Perfil',
     styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=8', '/stylesheets/perfil.css'],
     // termos.js entra aqui para o progresso geral saber quantos termos existem
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/perfil.js?v=3']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js?v=1', '/javascripts/progresso.js?v=4', '/javascripts/perfil.js?v=3']
   },
   {
     urls: ['/praticar.html'],
@@ -53,17 +53,17 @@ const paginas = [
     // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
     styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=7', '/stylesheets/sinalario.css?v=9', '/stylesheets/quiz.css?v=14', FONT_AWESOME_6_5_2],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=66']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js?v=1', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/praticar.js?v=67']
   },
   {
-    urls: ['/quiz.html'],
+    urls: ['/quiz.html', '/quiz'],
     view: 'quiz/index',
     title: 'T.I. Libras - Quiz Interativo',
     // Sem Font Awesome (como no original). praticar.css entra porque quiz-card/quiz-header estão definidos nele também.
     // sinalario.css fornece o player customizado (.card-video-container, .linha-reproducao etc.).
     styles: ['/stylesheets/style.css?v=8', '/stylesheets/praticar.css?v=7', '/stylesheets/sinalario.css?v=9', '/stylesheets/quiz.css?v=14'],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=53']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js?v=1', '/javascripts/progresso.js?v=4', '/javascripts/tentativas-quiz.js', '/javascripts/youtube-video.js', '/javascripts/quizes.js?v=54']
   },
   {
     urls: ['/ficha-tecnica.html'],
@@ -82,12 +82,12 @@ const paginas = [
     scripts: ['/javascripts/auth.js']
   },
   {
-    urls: ['/sinalario.html'],
+    urls: ['/sinalario.html', '/sinalario'],
     view: 'sinalario/index',
     title: 'T.I Libras - Sinalário',
     styles: [FONT_AWESOME_6_5_2, '/stylesheets/style.css?v=8', '/stylesheets/sinalario.css?v=9'],
     headScripts: ['/javascripts/components.js?v=4', '/javascripts/api-config.js', '/data/termos.js'],
-    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js', '/javascripts/progresso.js?v=4', '/javascripts/youtube-video.js', '/javascripts/busca-sinalario.js', '/javascripts/sinalario.js?v=55']
+    scripts: ['/javascripts/auth.js', '/data/categorias-quiz.js?v=1', '/javascripts/progresso.js?v=4', '/javascripts/youtube-video.js', '/javascripts/busca-sinalario.js', '/javascripts/sinalario.js?v=56']
   }
 ];
 

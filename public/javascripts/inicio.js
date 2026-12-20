@@ -18,7 +18,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function mostrarAutenticacao(modo) {
-    mostrarVisao(modo === 'register' ? 'register' : 'login');
+    const visao = modo === 'register' ? 'register' : 'login';
+    mostrarVisao(visao);
+
+    // Mantém a rota de cadastro/login sincronizada com a URL (?auth=...)
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('auth') !== visao) {
+      url.searchParams.set('auth', visao);
+      history.replaceState(null, '', url.toString());
+    }
+  }
+
+  function usuarioAutenticado() {
+    return !!(window.Auth && window.Auth.isLoggedIn && window.Auth.isLoggedIn());
   }
 
   function voltarParaInicio() {
@@ -32,9 +44,34 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.querySelectorAll('[data-abrir-auth]').forEach((el) => {
-    el.addEventListener('click', (e) => {
+    el.addEventListener('click', async (e) => {
+      const modo = el.getAttribute('data-abrir-auth');
+      const href = el.getAttribute('href');
+
+      if (!href) {
+        e.preventDefault();
+        mostrarAutenticacao(modo);
+        return;
+      }
+
+      // Cliques com modificadores (nova aba) seguem o link normalmente
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      // Links da landing: sem sessão abrem cadastro/login inline;
+      // com sessão, seguem para o destino real do link.
       e.preventDefault();
-      mostrarAutenticacao(el.getAttribute('data-abrir-auth'));
+      if (window.Auth && window.Auth.pronta) {
+        try {
+          await window.Auth.pronta;
+        } catch (erro) {
+          // segue como visitante se a verificação falhar
+        }
+      }
+      if (usuarioAutenticado()) {
+        window.location.href = href;
+        return;
+      }
+      mostrarAutenticacao(modo);
     });
   });
 

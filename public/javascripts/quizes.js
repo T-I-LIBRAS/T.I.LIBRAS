@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const parametros = new URLSearchParams(window.location.search);
   const categoriaDaUrl = parametros.get('categoria') || 'hardware';
   const nomeCategoria = nomeDaCategoria(categoriaDaUrl);
+  const rotuloCategoria = rotuloDaCategoria(nomeCategoria);
 
   const termos = termosDoProjeto().filter((item) => item.categoria === nomeCategoria);
   const { perguntas: perguntasAtivas, respostas } = TentativasQuiz.abrir(nomeCategoria, termos);
@@ -293,12 +294,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     atualizarBarraDeProgresso(progresso);
 
-    caminhoQuiz.innerText = `${nomeCategoria} · Questão ${indicePerguntaAtual + 1} de ${total}`;
+    caminhoQuiz.innerText = `${rotuloCategoria} · Questão ${indicePerguntaAtual + 1} de ${total}`;
     porcentagemQuiz.innerText = `${progresso}% concluído`;
     numeroPergunta.innerText = String(indicePerguntaAtual + 1);
 
     document.querySelector('.quiz-header h2').innerText =
-      `Qual termo de ${nomeCategoria} está sendo sinalizado?`;
+      `Qual termo de ${rotuloCategoria} está sendo sinalizado?`;
 
     carregarVideoDaPergunta(pergunta);
 
@@ -359,7 +360,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           </div>
         </div>
         <p style="color: #64748b; margin-bottom: 20px;">
-          ${TentativasQuiz.resumoResultado(nomeCategoria, respostas)}
+          ${TentativasQuiz.resumoResultado(rotuloCategoria, respostas)}
         </p>
         <a href="praticar.html" class="btn btn-primary">Voltar para Praticar</a>
       </div>

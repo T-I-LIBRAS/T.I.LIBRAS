@@ -10,6 +10,11 @@
 .landing {
   --raio-landing: 18px;
   --sombra-suave: 0 14px 34px rgba(46, 16, 101, 0.10);
+  /* Acento rosa da marca usado na landing (adaptado no tema escuro em temas.css) */
+  --landing-rosa: #be185d;
+  --landing-rosa-claro: rgba(236, 72, 153, 0.14);
+  /* Roxo escuro legível para os títulos da landing */
+  --cor-roxo-titulo: #2d1654;
   flex: 1;
   width: 100%;
 }
@@ -77,31 +82,73 @@
   background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 70%);
 }
 
-/* Seta decorativa no rodapé do hero: indica mais conteúdo abaixo.
-   Não é clicável (pointer-events: none) e não interfere nos botões/mascote. */
+/* Indicador de rolagem: três setas largas em cascata (rastro/eco).
+   A seta principal fica no topo e na frente; as seguintes ecos logo abaixo.
+   Decorativo, sem cliques e sem intervir nos botões/mascote. */
 .hero-scroll-hint {
   position: absolute;
   left: 50%;
-  bottom: clamp(10px, 1.8vw, 20px);
+  bottom: clamp(8px, 1.5vw, 16px);
   z-index: 1;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.72);
+  line-height: 0;
+  color: #ffffff;
   transform: translateX(-50%);
   pointer-events: none;
   user-select: none;
-  animation: hero-hint-bob 2.8s ease-in-out infinite;
+  -webkit-user-select: none;
+  animation: hero-scroll-hint-descer 2.6s ease-in-out infinite;
 }
 
 .hero-scroll-hint svg {
-  width: 22px;
-  height: 22px;
+  /* Conjunto compacto: espessura do traço e ângulo escalam com o viewBox,
+     e o espaçamento em cascata (margem negativa) acompanha a nova largura
+     na mesma proporção, sem alterar o efeito de rastro/eco. */
+  --seta-largura: clamp(34px, 3.9vw, 44px);
+  --seta-opacidade: 1;
+  --seta-opacidade-min: 0.7;
+  position: relative;
+  display: block;
+  width: var(--seta-largura);
+  height: auto;
+  margin-top: calc(var(--seta-largura) * -0.17);
+  opacity: var(--seta-opacidade);
+  animation: hero-scroll-onda 2.6s ease-in-out infinite;
 }
 
-@keyframes hero-hint-bob {
-  0%, 100% { transform: translate(-50%, 0); }
+.hero-scroll-hint svg:first-child {
+  margin-top: 0;
+  z-index: 3;
+  --seta-opacidade: 1;
+  --seta-opacidade-min: 0.72;
+  animation-delay: -0.54s;
+}
+
+.hero-scroll-hint svg:nth-child(2) {
+  z-index: 2;
+  --seta-opacidade: 0.55;
+  --seta-opacidade-min: 0.2;
+  animation-delay: -0.27s;
+}
+
+.hero-scroll-hint svg:nth-child(3) {
+  z-index: 1;
+  --seta-opacidade: 0.25;
+  --seta-opacidade-min: 0.07;
+  animation-delay: 0s;
+}
+
+@keyframes hero-scroll-hint-descer {
+  0%, 100% { transform: translate(-50%, -3px); }
   50% { transform: translate(-50%, 6px); }
+}
+
+@keyframes hero-scroll-onda {
+  0%, 100% { opacity: var(--seta-opacidade-min); }
+  42% { opacity: var(--seta-opacidade); }
 }
 
 .hero-grid {
@@ -142,7 +189,14 @@
   backdrop-filter: blur(4px);
 }
 
+/* Título do Hero em três linhas de fluxo normal (flex-col com gap uniforme):
+   1) "Aprenda termos de"; 2) card da área; 3) "em Libras". Todas herdam o
+   mesmo font-size/line-height e partem da mesma borda esquerda (x = 0). */
 .hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1em;
   font-size: clamp(1.95rem, 4.2vw, 3.15rem);
   line-height: 1.22;
   font-weight: 900;
@@ -151,33 +205,47 @@
   margin: 0 0 18px;
 }
 
+.hero-title-line {
+  display: block;
+  align-self: flex-start;
+}
+
 .hero-highlight {
   color: #ffffff;
   text-shadow: 0 2px 18px rgba(255, 255, 255, 0.22);
 }
 
-/* "em Libras" desce para a linha de baixo, liberando a caixa das áreas */
+/* "em Libras" desce para a linha de baixo; o gap uniforme cuida do respiro */
 .hero-title-break {
   display: block;
-  margin-top: 4px;
+  margin-top: 0;
 }
 
-/* Caixa dinâmica: largura medida no JS para abraçar exatamente a palavra atual */
+/* Caixa dinâmica: largura medida no JS para abraçar exatamente a palavra atual.
+   É um bloco de linha própria, alinhado à borda esquerda do h1 (sem margem,
+   sem translateX e sem vertical-align), herdando font-size e line-height do
+   título. Altura fixa + padding vertical simétrico mantêm o card estável na
+   troca de área, sem encostar nas linhas vizinhas. */
 .hero-rotator {
   position: relative;
-  display: inline-block;
+  display: block;
+  flex: 0 0 auto;
+  align-self: flex-start;
   box-sizing: border-box;
-  height: 1.24em;
-  margin: 0 0.12em;
-  padding: 0;
-  vertical-align: middle;
+  height: 1.5em;
+  max-width: 100%;
+  margin: 0;
+  margin-left: 0;
+  top: auto;
+  padding: 0.14em 0;
   overflow: hidden;
   white-space: nowrap;
-  line-height: 1;
+  line-height: inherit;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.18);
   border: 1px solid rgba(255, 255, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: none;
+  transform: none;
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -188,7 +256,7 @@
   align-items: center;
   justify-content: flex-start;
   text-align: left;
-  padding: 0 0.34em 0.08em;
+  padding: 0 0.34em;
   color: #ffffff;
   opacity: 0;
   transform: translateY(105%);
@@ -263,19 +331,26 @@
   background: rgba(255, 255, 255, 0.26);
 }
 
-/* --- Área do mascote: moldura animada (anéis + balões) com centro vazio --- */
+/* --- Área do mascote: balão à esquerda + moldura animada (anéis) --- */
 .hero-media {
+  position: relative;
   min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: clamp(6px, 1.2vw, 12px);
+  /* Recupera parte do vão do grid para o balão à esquerda sem invadir o texto */
+  margin-left: calc(clamp(28px, 5vw, 64px) * -0.95);
   padding: clamp(8px, 2vw, 20px) 0;
 }
 
 .mascot-stage {
   position: relative;
+  flex: 1 1 auto;
   width: min(100%, 468px);
-  margin: 0 auto;
+  max-width: 468px;
+  min-width: 0;
+  margin: 0;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
@@ -298,8 +373,8 @@
 
 .mascot-ring--middle {
   inset: 11%;
-  border: 1px dashed rgba(255, 255, 255, 0.34);
-  animation: mascot-spin 34s linear infinite;
+  /* Linha contínua (sem tracejado) e estática */
+  border: 1px solid rgba(255, 255, 255, 0.34);
 }
 
 .mascot-ring--inner {
@@ -309,17 +384,17 @@
 }
 
 /* Centro dos anéis: imagem oficial do mascote (retrato 3:4).
-   62% de largura => ~83% de altura, com folga nos anéis externos e nos balões. */
+   60% de largura => ~80% de altura, com folga nos anéis externos e nos balões. */
 .mascot-slot {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 62%;
-  max-width: 300px;
+  width: 60%;
+  max-width: 290px;
   aspect-ratio: 3 / 4;
-  /* leve subida para não encostar no balão "Bora aprender?" */
+  /* leve subida para centralizar o mascote entre os anéis */
   transform: translateY(-2%);
   pointer-events: none;
 }
@@ -339,7 +414,7 @@
   -webkit-user-drag: none;
 }
 
-/* Balões flutuantes ao redor do mascote */
+/* Balões flutuantes ao redor do mascote (estilo flat: sem box-shadow) */
 .mascot-bubble {
   position: absolute;
   z-index: 2;
@@ -350,42 +425,63 @@
   font-size: 0.92rem;
   font-weight: 800;
   white-space: nowrap;
-  box-shadow: 0 12px 26px rgba(46, 16, 101, 0.18);
+  box-shadow: none;
 }
 
-.mascot-bubble::after {
-  content: '';
+/* Cauda única dos dois balões: mesmo SVG suave e levemente arredondado,
+   com base larga embutida no fundo branco do balão, garantindo junção
+   contínua e sem degrau sobre a borda. */
+.mascot-bubble-tail {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: #ffffff;
-  transform: rotate(45deg);
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+  shape-rendering: geometricPrecision;
+  pointer-events: none;
 }
 
-/* Balão "Oi!" na diagonal superior direita, rente à cabeça/mão que acena:
-   próximo o bastante para parecer que o mascote fala, mas fora do desenho. */
+/* Balão "Oi!" na diagonal superior direita, mais próximo do mascote:
+   desceu e avançou para a esquerda mantendo respiro em relação à cabeça
+   e à mão que acena. */
 .mascot-bubble--oi {
-  top: 26%;
-  right: 13%;
+  top: 33%;
+  right: 18%;
   animation: mascot-float 4.6s ease-in-out infinite;
 }
 
-.mascot-bubble--oi::after {
-  bottom: -5px;
-  left: 22%;
+/* Cauda do "Oi!" no trecho reto da base, apontando para o mascote */
+.mascot-bubble--oi .mascot-bubble-tail {
+  left: 28%;
+  bottom: -10px;
 }
 
-/* Balão inferior esquerdo mantendo o equilíbrio diagonal com o "Oi!" */
-.mascot-bubble--bora {
-  bottom: 6%;
-  left: -2%;
-  animation: mascot-float 5.4s ease-in-out infinite 0.8s;
+/* Balão "Bora estudar?" à esquerda do mascote, descido de verdade até a altura
+   do ombro/braço esquerdo (bem abaixo da borda inferior do fone) e puxado mais
+   para perto do robô: a margem negativa consome o vão à esquerda e avança sobre
+   a borda externa dos anéis mantendo respiro seguro do corpo (inclusive no
+   float). O deslocamento vertical vive em variável CSS e é embutido nos
+   keyframes, então a animação/transform nunca o sobrescreve. */
+.mascot-bubble--estudar {
+  --estudar-offset-y: clamp(18px, 2.5vw, 40px);
+  position: relative;
+  z-index: 2;
+  flex: 0 0 auto;
+  transform: translateY(var(--estudar-offset-y));
+  margin-right: clamp(-136px, -12vw, -44px);
+  /* Mesma flutuação suave do "Oi!", com defasagem para não parecer robótico */
+  animation: mascot-float-estudar 4.6s ease-in-out infinite;
+  animation-delay: -1.5s;
 }
 
-.mascot-bubble--bora::after {
-  top: -5px;
-  right: 22%;
+/* Mesma cauda do "Oi!", centralizada na lateral direita e apontando reta
+   para o mascote, com a base embutida no balão (sem degrau nem serrilhado). */
+.mascot-bubble--estudar .mascot-bubble-tail {
+  top: 50%;
+  right: -13px;
+  margin-top: -10px;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
 }
 
 @keyframes mascot-float {
@@ -393,15 +489,18 @@
   50% { transform: translateY(-12px); }
 }
 
+/* Flutuação do "Bora estudar?" preservando o offset do ombro em todos os
+   quadros (e também quando animation: none em prefers-reduced-motion). */
+@keyframes mascot-float-estudar {
+  0%, 100% { transform: translateY(var(--estudar-offset-y)); }
+  50% { transform: translateY(calc(var(--estudar-offset-y) - 12px)); }
+}
+
 @keyframes mascot-pulse {
   0%, 100% { transform: scale(1); opacity: 0.9; }
   50% { transform: scale(1.03); opacity: 1; }
 }
 
-@keyframes mascot-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
 
 /* =====================================================================
    ESTRUTURA DAS SEÇÕES (largura ampla, sem afunilar no centro)
@@ -413,29 +512,31 @@
 }
 
 .section-inner {
-  width: 94%;
-  max-width: 1440px;
+  /* Largura útil um pouco maior, com respiro lateral enxuto: ocupa melhor
+     as laterais sem encostar nas bordas nem gerar overflow horizontal. */
+  width: 96%;
+  max-width: 1520px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4vw, 44px);
+  padding: 0 clamp(18px, 3.2vw, 40px);
 }
 
 .section-head {
-  max-width: 640px;
+  max-width: 700px;
   margin: 0 auto clamp(24px, 3vw, 36px);
   text-align: center;
 }
 
 .section-head h2 {
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.65rem, 2.9vw, 2.35rem);
   color: var(--cor-texto);
   margin: 10px 0 8px;
 }
 
 .section-head p {
   margin: 0;
-  color: var(--cor-texto-suave);
-  font-size: 1rem;
-  line-height: 1.65;
+  color: var(--cor-texto);
+  font-size: clamp(1.02rem, 1.1vw, 1.12rem);
+  line-height: 1.7;
 }
 
 .eyebrow {
@@ -444,384 +545,2324 @@
   border-radius: 999px;
   background: var(--cor-lilas-claro);
   color: var(--cor-primaria-texto);
-  font-size: 0.76rem;
+  font-size: clamp(0.76rem, 0.85vw, 0.86rem);
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
+/* Títulos principais da landing com roxo escuro legível */
+.what-section .section-head h2,
+.categories .section-head h2 {
+  color: var(--cor-roxo-titulo);
+}
+
 /* =====================================================================
-   BLOCO 1 — NÚMEROS E DIFERENCIAIS (5 cards compactos lado a lado)
+   BLOCO 1 — BENEFÍCIOS (container único de fundo, estética da marca)
    ===================================================================== */
-.stats-section {
-  padding-top: clamp(34px, 5vw, 58px);
+.pillars-section {
+  padding-top: clamp(40px, 5.5vw, 68px);
 }
 
-.stats-grid {
+.pillars-panel {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(26px, 3.6vw, 44px) clamp(22px, 3.4vw, 42px);
+  background: var(--cor-card);
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 24px;
+}
+
+.pillars-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  width: 100%;
+  margin: 0 auto;
 }
 
-.stat-card {
+.pillar {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
-  padding: clamp(16px, 1.5vw, 22px);
-  background: var(--cor-card);
-  border: 1px solid var(--cor-borda);
-  border-radius: 16px;
-  box-shadow: none !important;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  min-width: 0;
+  padding: 0 clamp(18px, 2.4vw, 34px);
+  text-align: left;
+  background: transparent;
+  border: 0;
 }
 
-.stat-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--cor-borda-forte);
+.pillar:first-child {
+  padding-left: 0;
 }
 
-.stat-icon {
-  width: 40px;
-  height: 40px;
+.pillar:last-child {
+  padding-right: 0;
+}
+
+.pillar + .pillar {
+  border-left: var(--largura-borda) solid var(--cor-borda);
+}
+
+.pillar-icon {
   display: grid;
   place-items: center;
-  margin-bottom: 8px;
-  border-radius: 12px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.pillar-icon i {
+  line-height: 1;
+}
+
+.pillar-icon--sinais {
   background: var(--cor-lilas-claro);
   color: var(--cor-primaria-texto);
-  font-size: 1.05rem;
 }
 
-/* Alternância de cores: cards pares (2 e 4) usam o amarelo/laranja da marca */
-.stat-icon--amarelo {
+.pillar-icon--acessivel {
   background: var(--cor-amarelo-claro);
-  color: #f59e0b;
+  color: var(--cor-amarelo-escuro);
 }
 
-.stat-number {
-  font-size: clamp(1.5rem, 1.9vw, 2rem);
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+.pillar-icon--sincronizado {
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+}
+
+.pillar h3 {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  line-height: 1.25;
   color: var(--cor-titulo);
 }
 
-/* Cards que não têm número: o destaque é a própria palavra */
-.stat-number--texto {
-  font-size: clamp(1.02rem, 1.15vw, 1.2rem);
-  line-height: 1.25;
-  letter-spacing: -0.01em;
+.pillar p {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
 }
 
-.stat-title {
+/* =====================================================================
+   BLOCO 2 — CONHEÇA A PLATAFORMA (abertura do conteúdo)
+   ===================================================================== */
+.what-section {
+  position: relative;
+  /* O respiro fica nas margens do cabeçalho, dentro do fluxo da seção */
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Divisão flat entre as seções: linha fina e suave, no tom da borda */
+.what-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(96%, 1240px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--cor-borda);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Contém a margem superior do cabeçalho sem colapsar com a seção */
+.what-section .section-inner {
+  display: flow-root;
+}
+
+/* Título centralizado, com respiro generoso acima e abaixo (antes do Sinalário) */
+.what-section .section-head {
+  width: 100%;
+  max-width: 860px;
+  margin: clamp(56px, 7.5vw, 100px) auto clamp(44px, 5.6vw, 72px);
+  text-align: center;
+}
+
+.what-section .section-head h2 {
+  margin: 0;
+  /* Discreto em relação ao título principal da réplica do Sinalário */
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+}
+
+/* O respiro abaixo do título já conecta a réplica ao bloco acima */
+.what-section + .features-section {
+  padding-top: 0;
+}
+
+/* =====================================================================
+   BLOCO 3 — FUNCIONALIDADES (zig-zag editorial com cenas flutuantes)
+   ===================================================================== */
+.features-section {
+  padding-top: clamp(52px, 7vw, 90px);
+}
+
+.feature-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.feature-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 5.5vw, 96px);
+  padding: clamp(44px, 6vw, 80px) 0;
+}
+
+.feature-row:first-child {
+  padding-top: 0;
+}
+
+.feature-row:last-child {
+  padding-bottom: 0;
+}
+
+.feature-row + .feature-row {
+  border-top: var(--largura-borda) solid var(--cor-borda);
+}
+
+/* Alternância esquerda/direita no desktop */
+.feature-row--reverse .feature-copy {
+  order: 2;
+}
+
+.feature-row--reverse .feature-art {
+  order: 1;
+}
+
+.feature-copy {
+  min-width: 0;
+}
+
+.feature-copy h3 {
+  margin: 0 0 14px;
+  font-size: clamp(1.78rem, 3.1vw, 2.45rem);
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--cor-roxo-titulo);
+}
+
+.feature-copy p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(1.04rem, 1.15vw, 1.16rem);
+  line-height: 1.75;
+  color: var(--cor-texto);
+}
+
+.feature-cta {
+  margin-top: 24px;
+}
+
+.feature-cta span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.feature-cta:hover span {
+  transform: translateX(3px);
+}
+
+.feature-cta:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* --- Cenas editoriais com elementos flutuantes --- */
+.feature-art {
+  width: 100%;
+  max-width: 460px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+.scene-el {
+  background: var(--cor-card);
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 16px;
+  color: var(--cor-texto);
+}
+
+.scene-el,
+.scene-tags,
+.scene-spark,
+.scene-mascot,
+.scene-trophy,
+.scene-orb {
+  animation: scene-float 6s ease-in-out infinite;
+}
+
+@keyframes scene-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Sinalário */
+.scene--sinalario {
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 0 auto;
+}
+
+/* Card principal do vídeo: flat, borda fina e sem caixas extras */
+.scene-player {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  animation-delay: -0.4s;
+}
+
+.scene-player-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  border-radius: 12px;
+  background: var(--cor-lilas-claro);
+}
+
+.scene-play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: #ffffff;
   font-size: 0.92rem;
+}
+
+.scene-play i {
+  margin-left: 2px;
+}
+
+/* Badge "Vídeo" sóbrio, sem destaque excessivo */
+.scene-player-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cor-card);
+  border: var(--largura-borda) solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: 0.64rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.scene-player-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scene-player-info strong {
+  font-size: 0.9rem;
   font-weight: 800;
   color: var(--cor-texto);
 }
 
-.stat-desc {
-  margin: 4px 0 0;
+/* "Hardware" no card: contraste real (sem cinza apagado) */
+.scene-player-info span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--cor-roxo-titulo);
+}
+
+/* Barra discreta com o gradiente da marca */
+.scene-player-bar {
+  display: block;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--cor-trilho);
+  overflow: hidden;
+}
+
+.scene-player-bar span {
+  display: block;
+  width: 62%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradiente-marca);
+}
+
+/* Pills superiores: mesma borda, raio e hierarquia */
+.scene-bubble,
+.scene-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--cor-card);
+  border: var(--largura-borda) solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.scene-bubble {
+  justify-self: start;
+  animation-delay: -1s;
+}
+
+.scene-search {
+  justify-self: end;
+  animation-delay: -1.4s;
+}
+
+.scene-bubble i,
+.scene-search i {
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  line-height: 1;
+  color: var(--cor-roxo-titulo);
+}
+
+/* "Ver sinal" e "Definição": altura, respiro e ícone uniformes */
+.scene--sinalario .scene-bubble--b,
+.scene--sinalario .scene-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--cor-card);
+  border: var(--largura-borda) solid var(--cor-borda);
+  color: var(--cor-texto);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  align-self: stretch;
+  transition: border-color 0.2s ease;
+}
+
+.scene--sinalario .scene-bubble--b {
+  justify-self: end;
+  animation-delay: -2.2s;
+}
+
+.scene--sinalario .scene-term {
+  justify-self: start;
+  animation-delay: -3s;
+}
+
+/* Hover só na borda, sem preenchimento pesado nem sombra */
+.scene--sinalario .scene-bubble--b:hover,
+.scene--sinalario .scene-term:hover {
+  border-color: var(--cor-primaria);
+  background: var(--cor-card);
+}
+
+.scene-term-icon,
+.scene--sinalario .scene-bubble--b i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
   font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--cor-texto-suave);
+  line-height: 1;
+}
+
+.scene-term-icon {
+  background: var(--cor-lilas-claro);
+  color: var(--cor-roxo-titulo);
+}
+
+.scene--sinalario .scene-bubble--b i {
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+}
+
+.scene-term-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.scene-term-text strong {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--cor-texto);
+}
+
+/* "Imagem e exemplos de uso": contraste real */
+.scene-term-text small {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--cor-texto);
+}
+
+/* Chips inferiores com a mesma linguagem dos pills superiores */
+.scene-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.scene--sinalario .scene-tags {
+  grid-column: 1 / -1;
+  justify-content: center;
+  animation-delay: -1.8s;
+}
+
+.scene-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  background: var(--cor-card);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.scene-tag--purple {
+  color: var(--cor-roxo-titulo);
+}
+
+.scene-tag--amber {
+  color: var(--cor-amarelo-escuro);
+}
+
+.scene-tag--pink {
+  color: var(--landing-rosa);
 }
 
 /* =====================================================================
-   BLOCO 2 — CONHEÇA A PLATAFORMA
-   Duas colunas: à esquerda o cabeçalho (tag, título e subtítulo) alinhado
-   à esquerda logo acima do player; à direita a ilustração do mascote.
+   MINI-RÉPLICA DO SINALÁRIO (landing — estática e leve)
    ===================================================================== */
-.video-feature {
+.feature-art--sinalario {
   width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-  align-items: center;
-  justify-content: center;
-  /* Colunas mais próximas: player e mascote ficam equilibrados lado a lado */
-  gap: clamp(14px, 1.8vw, 28px);
-}
-
-/* Coluna esquerda: texto + player empilhados */
-.video-column {
-  min-width: 0;
-}
-
-/* Cabeçalho da seção no fluxo da coluna, alinhado à esquerda */
-.video-head {
   max-width: 620px;
-  margin: 0 0 clamp(16px, 2vw, 24px);
-  text-align: left;
 }
 
-.video-head h2 {
-  font-size: clamp(1.5rem, 2.7vw, 2.05rem);
-  line-height: 1.25;
-  color: var(--cor-titulo);
-  margin: 10px 0 8px;
+/* Em telas largas, dá mais espaço editorial à composição do Sinalário */
+@media (min-width: 1000px) {
+  .feature-row--sinalario {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
 }
 
-.video-head p {
-  margin: 0;
-  color: var(--cor-texto-suave);
-  font-size: 1rem;
-  line-height: 1.65;
+.mini-sinalario {
+  position: relative;
+  display: grid;
+  /* Menu mais largo para termos longos; colunas à direita cedem só um pouco */
+  grid-template-columns: 196px minmax(0, 1fr) 92px;
+  grid-template-areas: "menu main aux";
+  gap: 11px;
+  align-items: stretch;
+  width: 100%;
+  /* Réplica não interativa: nenhum clique/seleção dentro do Sinalário simulado */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-/* Placeholder discreto do vídeo de apresentação (substitui o player) */
-.video-placeholder {
+/* --- Menu lateral simulado: cabeçalho fixo + lista com rolagem em CSS --- */
+.mini-sinalario-menu {
+  grid-area: menu;
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 220px;
-  padding: 24px;
-  text-align: center;
-  background: var(--cor-fundo-alt);
-  border: 1px solid var(--cor-borda);
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--largura-borda) solid var(--cor-borda);
   border-radius: 16px;
-  color: var(--cor-texto-suave);
+  background: var(--cor-card);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
-.video-placeholder-icon {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: 6px;
-  border-radius: 50%;
-  background: var(--cor-lilas-claro);
-  color: var(--cor-lilas-texto);
+.mini-menu-head {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 11px 10px;
+  border-bottom: var(--largura-borda) solid var(--cor-borda);
 }
 
-.video-placeholder-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.video-placeholder-title {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: var(--cor-texto-medio);
-}
-
-.video-placeholder-text {
-  margin: 0;
-  max-width: 320px;
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--cor-texto-suave);
-}
-
-/* Coluna direita: mascote em tamanho proporcional ao conjunto */
-.video-mascot {
+.mini-menu-filter {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin: 0;
+  gap: 6px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 10px;
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.mini-menu-filter-icon,
+.mini-menu-filter-arrow {
+  flex: 0 0 auto;
+  color: var(--cor-texto-suave);
+  line-height: 1;
+}
+
+.mini-menu-filter-icon { font-size: 0.64rem; }
+.mini-menu-filter-arrow { font-size: 0.56rem; }
+
+/* Rótulo curto ("Filtros"): sem reticências nem corte */
+.mini-menu-filter-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.mini-menu-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 10px;
+  background: var(--cor-card);
+  color: var(--cor-texto-suave);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.mini-menu-search i {
+  flex: 0 0 auto;
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.mini-menu-search span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-menu-scroll {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.mini-sinalario-menu-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  pointer-events: none;
+  /* Lista duplicada já no DOM: o delay negativo faz o loop já estar em
+     movimento no primeiro paint, eliminando o atraso inicial. */
+  animation: mini-menu-scroll 26s linear infinite;
+  animation-delay: -6s;
+  /* Apenas o trilho ativo recebe will-change, reduzindo custo de composição */
+  will-change: transform;
+}
+
+.mini-sinalario-menu-group {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes mini-menu-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.mini-term {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 2px 5px;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--cor-texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mini-term.is-active {
+  background: var(--cor-lilas-claro);
+  border-color: var(--cor-borda-forte);
+  color: var(--cor-primaria-texto);
+}
+
+.mini-term-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-term-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b5cf6;
+}
+
+.mini-term-dot--programacao { background: #f59e0b; }
+.mini-term-dot--software { background: #2e86de; }
+.mini-term-dot--redes { background: #10b981; }
+
+/* --- Conteúdo central --- */
+.mini-sinalario-main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
   min-width: 0;
 }
 
-.video-mascot-img {
+.mini-sinalario-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 15px 12px;
+  border-radius: 16px;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.mini-sinalario-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.mini-sinalario-cat i {
+  font-size: 0.70rem;
+  line-height: 1;
+}
+
+.mini-sinalario-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 44px;
+}
+
+.mini-sinalario-title-row strong {
+  font-size: 1.62rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.mini-sinalario-star {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  transform: translateY(-50%);
+}
+
+.mini-sinalario-star svg {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.mini-sinalario-player {
+  position: relative;
+  min-width: 0;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-card);
+  overflow: hidden;
+}
+
+.mini-sinalario-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: #0b0713;
+  overflow: hidden;
+}
+
+.mini-sinalario-media-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.14);
+  font-size: 3.2rem;
+  pointer-events: none;
+}
+
+.mini-sinalario-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Barra de progresso embutida na base da área escura (sem play central) */
+.mini-sinalario-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 24px 12px 10px;
+  background: linear-gradient(to top, rgba(8, 4, 18, 0.9) 0%, rgba(8, 4, 18, 0) 100%);
+}
+
+.mini-sinalario-bar {
+  flex: 1 1 auto;
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+
+.mini-sinalario-bar span {
+  display: block;
+  width: 80%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #F59E0B 0%, #D946EF 100%);
+}
+
+.mini-sinalario-time {
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-sinalario-def {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-card);
+  overflow: hidden;
+}
+
+.mini-sinalario-def-head,
+.mini-aux-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--cor-primaria);
+  color: #ffffff;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.mini-sinalario-def-head {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.mini-aux-head {
+  padding: 7px 10px;
+  font-size: 0.74rem;
+}
+
+.mini-sinalario-def-head i,
+.mini-aux-head i {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+}
+
+.mini-sinalario-def-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 13px 14px;
+}
+
+/* Barras/esqueleto translúcidas no lugar de textos reais */
+.mini-skeleton {
   display: block;
   width: 100%;
-  max-width: 305px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--cor-trilho);
+  opacity: 0.85;
+}
+
+.mini-skeleton--100 { width: 100%; }
+.mini-skeleton--90 { width: 90%; }
+.mini-skeleton--75 { width: 75%; }
+.mini-skeleton--60 { width: 60%; }
+.mini-skeleton--45 { width: 45%; }
+
+/* --- Coluna auxiliar compacta --- */
+.mini-sinalario-aux {
+  grid-area: aux;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mini-aux-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 15px;
+  background: var(--cor-card);
+  overflow: hidden;
+}
+
+.mini-aux-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px;
+}
+
+.mini-aux-body .mini-skeleton {
+  height: 7px;
+}
+
+.mini-aux-body--frame {
+  padding: 6px;
+}
+
+.mini-aux-frame {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 10px;
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto-suave);
+  font-size: 1.25rem;
+  opacity: 0.8;
+}
+
+/* --- Ícones circulares decorativos nas laterais da composição --- */
+.mini-sinalario-dot {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--largura-borda) solid var(--cor-borda-forte);
+  border-radius: 50%;
+  background: var(--cor-amarelo-claro);
+  color: var(--cor-amarelo-escuro);
+  font-size: 0.8rem;
+  line-height: 1;
+  pointer-events: none;
+  animation: scene-float-suave 5.6s ease-in-out infinite;
+}
+
+.mini-sinalario-dot--a {
+  top: 12%;
+  left: -42px;
+  animation-delay: -0.7s;
+}
+
+.mini-sinalario-dot--b {
+  top: 24%;
+  right: -42px;
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  animation-delay: -2.1s;
+}
+
+.mini-sinalario-dot--c {
+  bottom: 12%;
+  left: -42px;
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+  animation-delay: -3.2s;
+}
+
+.mini-sinalario-dot--d {
+  top: 54%;
+  right: -42px;
+  animation-delay: -1.4s;
+}
+
+.mini-sinalario-dot--e {
+  top: 42%;
+  left: -42px;
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  animation-delay: -2.7s;
+}
+
+/* Abaixo de 1200px: duas colunas, faixa auxiliar limpa e bolinhas na calha interna */
+@media (max-width: 1199px) {
+  .mini-sinalario {
+    grid-template-columns: 168px minmax(0, 1fr);
+    grid-template-areas:
+      "menu main"
+      "aux aux";
+    gap: 11px;
+    padding-inline: 36px;
+  }
+
+  .mini-sinalario-aux {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .mini-sinalario-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 0.64rem;
+  }
+
+  .mini-sinalario-dot--a,
+  .mini-sinalario-dot--c,
+  .mini-sinalario-dot--e {
+    left: 3px;
+  }
+
+  .mini-sinalario-dot--b,
+  .mini-sinalario-dot--d {
+    right: 3px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mini-sinalario {
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 10px;
+    padding-inline: 28px;
+  }
+
+  .mini-menu-head {
+    padding: 10px 8px 9px;
+  }
+
+  .mini-menu-filter {
+    padding: 6px 7px;
+    gap: 4px;
+    font-size: 0.64rem;
+  }
+
+  .mini-sinalario-header {
+    padding: 9px 11px 10px;
+  }
+
+  .mini-sinalario-title-row {
+    padding-right: 32px;
+  }
+
+  .mini-sinalario-title-row strong {
+    font-size: 1.22rem;
+  }
+
+  .mini-sinalario-star {
+    right: 8px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .mini-sinalario-star svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mini-sinalario-badge {
+    top: 7px;
+    left: 7px;
+    padding: 4px 8px;
+    font-size: 0.62rem;
+  }
+
+  .mini-sinalario-progress {
+    gap: 7px;
+    padding: 20px 9px 8px;
+  }
+
+  .mini-sinalario-time {
+    font-size: 0.62rem;
+  }
+
+  .mini-sinalario-dot {
+    width: 22px;
+    height: 22px;
+    font-size: 0.58rem;
+  }
+
+  .mini-sinalario-dot--a,
+  .mini-sinalario-dot--c,
+  .mini-sinalario-dot--e {
+    left: 2px;
+  }
+
+  .mini-sinalario-dot--b,
+  .mini-sinalario-dot--d {
+    right: 2px;
+  }
+}
+
+@media (max-width: 460px) {
+  .mini-sinalario {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 6px;
+    padding-inline: 26px;
+  }
+
+  .mini-menu-head {
+    gap: 5px;
+    padding: 8px 5px 7px;
+  }
+
+  .mini-menu-filter {
+    padding: 5px 4px;
+    font-size: 0.56rem;
+    gap: 3px;
+  }
+
+  .mini-menu-filter-icon { font-size: 0.54rem; }
+  .mini-menu-filter-arrow { font-size: 0.48rem; }
+
+  .mini-menu-search {
+    padding: 5px 6px;
+    font-size: 0.6rem;
+    gap: 4px;
+  }
+
+  .mini-term {
+    margin: 2px 4px;
+    padding: 5px 6px;
+    gap: 5px;
+    font-size: 0.7rem;
+  }
+
+  .mini-sinalario-title-row strong { font-size: 1.12rem; }
+
+  .mini-sinalario-aux {
+    gap: 6px;
+  }
+
+  .mini-aux-head {
+    padding: 5px 6px;
+    font-size: 0.64rem;
+    gap: 5px;
+  }
+
+  .mini-aux-head i { font-size: 0.6rem; }
+
+  .mini-sinalario-dot {
+    width: 20px;
+    height: 20px;
+    font-size: 0.55rem;
+  }
+
+  .mini-sinalario-dot--a,
+  .mini-sinalario-dot--c,
+  .mini-sinalario-dot--e {
+    left: 2px;
+  }
+
+  .mini-sinalario-dot--b,
+  .mini-sinalario-dot--d {
+    right: 2px;
+  }
+}
+
+/* Praticar */
+.scene--praticar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  margin: 0 auto;
+  /* Robô e balão de volta ao espaço original; estrelas na base */
+  padding-top: 0;
+}
+
+/* Palco do mascote: colunas laterais fixas para as formas/bolinhas e
+   8 linhas alternadas. Cada elemento ocupa uma célula própria, em
+   zig-zag, sem nunca sobrepor o mascote nem outro elemento. */
+.scene-stage {
+  --praticar-deco-col: 60px;
+  --praticar-deco-row: 36px;
+  --praticar-zigzag-out: 7px;
+  --praticar-zigzag-in: 1px;
+  display: grid;
+  grid-template-columns: var(--praticar-deco-col) minmax(0, 1fr) var(--praticar-deco-col);
+  grid-template-rows: repeat(8, minmax(var(--praticar-deco-row), auto));
+  column-gap: 12px;
+  row-gap: 0;
+  align-items: center;
+  width: 100%;
+}
+
+.scene--praticar .scene-question {
+  position: relative;
+  top: 0;
+  justify-self: center;
+  width: min(100%, 310px);
+  /* Balão mais próximo da cabeça/estrela do mascote, mantendo folga
+     segura (a imagem tem respiro no topo, então não encosta). */
+  margin: 0 0 -4px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  /* Balão estático: sem flutuação, como pedido para esta seção */
+  animation: none;
+}
+
+/* Cauda mais evidente do balão, integrada à borda do card e apontando
+   para o robô, mantendo o acabamento flat e sem emenda aparente. */
+.scene--praticar .scene-question::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  background: var(--cor-card);
+  border-right: var(--largura-borda) solid var(--cor-borda);
+  border-bottom: var(--largura-borda) solid var(--cor-borda);
+  border-bottom-right-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.scene--praticar .scene-mascot {
+  position: relative;
+  top: 0;
+  grid-column: 2;
+  grid-row: 1 / span 8;
+  align-self: center;
+  min-height: 0;
+  margin: 0;
+  /* Mascote estático: sem float/balanço nesta seção */
+  animation: none;
+}
+
+.scene--praticar .scene-mascot img {
+  max-width: 100%;
+  max-height: 400px;
+}
+
+/* Formas e bolinhas em células próprias. Cada item alterna o lado e
+   recebe um leve deslocamento horizontal em relação ao centro da sua
+   coluna, formando um zig-zag discreto sem encostar no mascote. */
+.scene--praticar .scene-forma,
+.scene--praticar .scene-spark {
+  position: relative;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: var(--zigzag-x, 0);
+  justify-self: center;
+  align-self: center;
+}
+
+/* Flutuação orgânica das bolinhas e formas ao redor do mascote:
+   mais perceptível que o micro-movimento anterior, mas limpa e contida
+   dentro da própria célula do zig-zag. */
+.scene--praticar .scene-spark,
+.scene--praticar .scene-forma {
+  animation-name: scene-bubble-float;
+  animation-duration: 4.6s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes scene-bubble-float {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(2px, -7px, 0) scale(1.04); }
+  50% { transform: translate3d(0, -12px, 0) scale(1.06); }
+  75% { transform: translate3d(-2px, -6px, 0) scale(1.03); }
+}
+
+@keyframes scene-float-suave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Alternância esquerda/direita descendo ao lado do robô, com leve
+   deslocamento horizontal alternado (para fora / para dentro). */
+.scene--praticar .scene-spark--a {
+  grid-row: 1;
+  grid-column: 1;
+  --zigzag-x: calc(var(--praticar-zigzag-out) * -1);
+}
+
+.scene--praticar .scene-forma--a {
+  grid-row: 2;
+  grid-column: 3;
+  --zigzag-x: calc(var(--praticar-zigzag-in) * -1);
+  animation-delay: -1.1s;
+}
+
+.scene--praticar .scene-forma--b {
+  grid-row: 3;
+  grid-column: 1;
+  --zigzag-x: var(--praticar-zigzag-in);
+  animation-delay: -2.4s;
+}
+
+.scene--praticar .scene-spark--b {
+  grid-row: 4;
+  grid-column: 3;
+  --zigzag-x: var(--praticar-zigzag-out);
+}
+
+.scene--praticar .scene-spark--c {
+  grid-row: 5;
+  grid-column: 1;
+  --zigzag-x: calc(var(--praticar-zigzag-out) * -1);
+}
+
+.scene--praticar .scene-forma--c {
+  grid-row: 6;
+  grid-column: 3;
+  --zigzag-x: calc(var(--praticar-zigzag-in) * -1);
+  animation-delay: -3.4s;
+}
+
+.scene--praticar .scene-forma--d {
+  grid-row: 7;
+  grid-column: 1;
+  --zigzag-x: var(--praticar-zigzag-in);
+  animation-delay: -1.7s;
+}
+
+.scene--praticar .scene-spark--d {
+  grid-row: 8;
+  grid-column: 3;
+  --zigzag-x: var(--praticar-zigzag-out);
+}
+
+/* Trilha de estrelas na base do palco do Praticar */
+.scene--praticar .scene-stars {
+  margin-top: clamp(6px, 1.4vw, 12px);
+}
+
+.scene-question {
+  position: relative;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  justify-self: stretch;
+  animation: none;
+}
+
+.scene-question strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--cor-texto);
+}
+
+/* Formas geométricas A-D orbitando o mascote, com as cores do quiz */
+.scene-forma {
+  position: absolute;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.scene-forma.forma-a {
+  background: #E53E3E;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  padding-top: 11px;
+}
+
+.scene-forma.forma-b {
+  background: #3182CE;
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.scene-forma.forma-c {
+  background: #D69E2E;
+  border-radius: 50%;
+}
+
+.scene-forma.forma-d {
+  background: #38A169;
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+}
+
+.scene-forma--a {
+  top: 5%;
+  left: 1%;
+}
+
+.scene-forma--b {
+  bottom: 20%;
+  left: 1%;
+}
+
+.scene-forma--c {
+  top: 18%;
+  right: 1%;
+}
+
+.scene-forma--d {
+  bottom: 14%;
+  right: 1%;
+}
+
+.scene-mascot {
+  position: relative;
+  top: -8px;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 260px;
+  margin: 0;
+  animation-delay: -0.8s;
+}
+
+.scene-mascot img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 320px);
+  max-height: 400px;
   height: auto;
-  max-height: min(365px, 100%);
   object-fit: contain;
-  filter: drop-shadow(0 18px 30px rgba(46, 16, 101, 0.16));
-  /* Mesma flutuação suave dos balões do hero */
-  animation: mascot-float 5.2s ease-in-out infinite;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* =====================================================================
-   BLOCO 3 — QUEM SOMOS (pílula + título centralizados, card clean)
-   Mesmo padrão da seção de vídeo: header centralizado FORA do card e
-   card branco sem sombra, com apenas os parágrafos descritivos.
-   ===================================================================== */
-.about-card {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: clamp(26px, 3.2vw, 44px) clamp(24px, 3.6vw, 48px);
-  background: var(--cor-card);
-  border: 1px solid var(--cor-borda);
-  border-radius: 22px;
-  box-shadow: none !important;
+.scene-spark {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: var(--largura-borda) solid var(--cor-borda);
+  background: var(--cor-amarelo-claro);
+  color: var(--cor-amarelo-escuro);
+  font-size: 0.9rem;
+  animation-duration: 5.2s;
 }
 
-.about-card p {
-  margin: 0 0 16px;
+/* Ícone SVG inline (alvo com flecha) no mesmo padrão dos demais ícones:
+   herda a cor da bolinha e acompanha o tamanho da fonte. */
+.scene-spark-svg {
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+}
+
+.scene-spark--a {
+  top: 1%;
+  left: 20%;
+  animation-delay: -0.6s;
+}
+
+.scene-spark--b {
+  top: 2%;
+  right: 12%;
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+  animation-delay: -1.8s;
+}
+
+/* Ícone circular de acerto, mesmo padrão das bolinhas de estrela e raio */
+.scene-spark--c {
+  top: 46%;
+  left: 0;
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  animation-delay: -2.6s;
+}
+
+/* Bolinha flutuante de interrogação, no mesmo padrão visual */
+.scene-spark--d {
+  top: 5%;
+  right: 0;
+  background: var(--cor-amarelo-claro);
+  color: var(--cor-amarelo-escuro);
+  animation-delay: -3.1s;
+}
+
+/* Trilha de estrelas (sem texto) de volta à base do Praticar */
+.scene-stars {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 4px 0;
+}
+
+.scene-stars::before,
+.scene-stars::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 8px;
+  border-radius: 999px;
+  transform: translateY(-50%);
+}
+
+.scene-stars::before {
+  right: 0;
+  background: var(--cor-trilho);
+}
+
+.scene-stars::after {
+  width: 66%;
+  background: var(--gradiente-marca);
+}
+
+.scene-star {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  border: 2px solid #c4b5fd;
+  color: #ffffff;
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.scene-star.preenchida {
+  background: #5b21b6;
+  border-color: #e9d5ff;
+  color: #ffffff;
+}
+
+/* Progresso e perfil */
+.scene--progresso {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "perfil streak"
+    "palco palco"
+    "overall overall"
+    "acesso acesso";
+  gap: 10px 12px;
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Palco central: troféu com bolinhas flat e órbita em arco ao redor da imagem */
+.scene-progresso-palco {
+  /* Recuos laterais da órbita: o arco usa um recuo maior nas diagonais
+     (topo/base) e menor no meio, evitando duas colunas retas. Valores
+     reduzidos para abrir espaço ao troféu maior, mantendo as 6 bolinhas
+     afastadas da imagem em todas as larguras sem gerar overflow horizontal. */
+  --orbita-meio: 2%;
+  --orbita-arco: 6%;
+  grid-area: palco;
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* Palco mais baixo: a órbita fica mais coesa ao redor do troféu, menos
+     esticada para cima/baixo, mantendo os ícones animados em arco. */
+  min-height: clamp(244px, 21vw, 276px);
+  padding: 6px 0;
+}
+
+/* Troféu estático: sem flutuação, mantendo o palco firme */
+.scene-trophy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+  animation: none;
+}
+
+/* Imagem oficial do troféu (PNG transparente, no lugar do SVG antigo):
+   object-fit: contain mantém a proporção e o respiro dentro da órbita das
+   6 bolinhas, sem distorcer e sem sombra/glow. Também não recebe animação
+   de flutuação (o pai .scene-trophy permanece com animation: none). */
+.scene-trophy-img {
+  display: block;
+  width: clamp(188px, 25.5vw, 240px);
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Bolinhas flat com ícones do pacote do projeto */
+.scene-orb {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  font-size: 0.95rem;
+  line-height: 1;
+  animation: scene-float 6s ease-in-out infinite;
+}
+
+.scene-orb i {
+  line-height: 1;
+}
+
+.scene-orb--progresso {
+  /* Diagonais superiores/inferiores aproximadas do centro do troféu */
+  top: 12%;
+  left: var(--orbita-arco);
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  animation-delay: -0.5s;
+}
+
+/* Quizzes (chapéu amarelo) na diagonal superior direita da órbita */
+.scene-orb--quizzes {
+  top: 12%;
+  right: var(--orbita-arco);
+  background: var(--cor-amarelo);
+  color: #ffffff;
+  animation-delay: -3.1s;
+}
+
+/* Histórico em rosa, com o calendário usado no site oficial */
+.scene-orb--historico {
+  top: calc(50% - 20px);
+  left: var(--orbita-meio);
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+  animation-delay: -2.4s;
+}
+
+/* Ofensiva (fogo rosa) na lateral direita, entre o topo e a base */
+.scene-orb--ofensiva {
+  top: calc(50% - 20px);
+  right: var(--orbita-meio);
+  background: var(--landing-rosa-claro);
+  color: var(--landing-rosa);
+  animation-delay: -1.7s;
+}
+
+.scene-orb--perfil {
+  bottom: 12%;
+  left: var(--orbita-arco);
+  background: var(--cor-lilas-claro);
+  color: var(--cor-primaria-texto);
+  animation-delay: -3.8s;
+}
+
+.scene-orb--trofeu {
+  bottom: 12%;
+  right: var(--orbita-arco);
+  background: var(--cor-amarelo);
+  color: #ffffff;
+  animation-delay: -4.6s;
+}
+
+/* Cards laterais simétricos: "Meu perfil" + ofensiva minimalista.
+   Largura um pouco menor que a coluna, centralizados, para abrir um vão
+   confortável entre os dois cards. */
+.scene-profile {
+  grid-area: perfil;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 91%;
+  justify-self: center;
+  min-width: 0;
+  min-height: 58px;
+  padding: 10px 12px;
+  /* Card estático: sem flutuação */
+  animation: none;
+}
+
+/* Avatar circular com degradê da marca, como no botão do header */
+.scene-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--cor-borda-forte);
+  background: var(--gradiente-marca);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.scene-profile-text {
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--cor-texto);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Ofensiva: badge amarelo/laranja com fogo branco, contador curto e dias */
+.scene-streak {
+  grid-area: streak;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  width: 91%;
+  justify-self: center;
+  min-width: 0;
+  min-height: 58px;
+  /* Badge puxado para o canto esquerdo, com microrespiro à direita */
+  padding: 10px 10px 10px 9px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-card);
+  color: var(--cor-texto);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* Fogo branco dentro do badge amarelo/laranja, no estilo do painel oficial */
+.scene-streak-flame {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  /* Pequeno deslocamento para a direita dentro do card */
+  margin-left: 2px;
+  border-radius: 11px;
+  background: linear-gradient(140deg, #f5b301, #ef7d00);
+  color: #ffffff;
+  font-size: 0.92rem;
+  line-height: 1;
+  box-shadow: none;
+  filter: none;
+  text-shadow: none;
+  animation: none;
+}
+
+.scene-streak-flame i {
+  line-height: 1;
+  color: inherit;
+}
+
+/* Contador simulado discreto, sem texto longo */
+.scene-streak-count {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  gap: 1px;
+  line-height: 1;
+}
+
+.scene-streak-count strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cor-titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-streak-count small {
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
   color: var(--cor-texto-suave);
-  font-size: 1rem;
+}
+
+.scene-streak-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scene-streak-dots span {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+}
+
+.scene-streak-dots .scene-streak-off {
+  background: var(--cor-trilho);
+}
+
+/* Progresso geral: barra inline com a porcentagem ao lado */
+.scene-overall {
+  grid-area: overall;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 14px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-radius: 16px;
+  background: var(--cor-card);
+  /* Card estático, sem flutuação */
+  animation: none;
+}
+
+.scene-overall-pct {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--cor-lilas-2-texto);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-overall-bar {
+  flex: 1 1 auto;
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--cor-trilho);
+  overflow: hidden;
+}
+
+.scene-overall-bar > span {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(90deg, #7a05e0 0%, #d234a2 38%, #f36c4f 66%, #fca32b 84%, #fcde26 100%);
+}
+
+/* Shimmer flat e discreto: faixa clara atravessando o preenchimento,
+   sem neon, sem brilho externo e sem box-shadow. */
+.scene-overall-bar > span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 42%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.14) 58%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: progresso-shimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes progresso-shimmer {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+
+/* Conquistas: card horizontal, sem preenchimento roxo interno e mais baixo */
+.scene-achievements {
+  grid-area: acesso;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--cor-primaria);
+  background: var(--cor-card);
+  /* Card estático, sem flutuação */
+  animation: none;
+}
+
+.scene-ach-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-bottom: var(--largura-borda) solid var(--cor-borda);
+  background: var(--cor-card);
+  color: var(--cor-titulo);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.scene-ach-head i {
+  font-size: 0.82rem;
+  color: var(--cor-primaria-texto);
+}
+
+/* Indicativo discreto de progresso/contagem, como o contador do perfil */
+.scene-ach-count {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--cor-lilas-claro);
+  color: var(--cor-lilas-texto);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5 conquistas em uma única linha, da esquerda para a direita */
+.scene-ach-body {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  padding: 7px 11px 8px;
+}
+
+/* Item de conquista: coluna compacta com selo e barras esqueleto */
+.scene-ach-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+  padding: 6px 5px;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 10px;
+  background: var(--cor-card);
+}
+
+/* Concluídas: selo com check e contorno da marca, sem preenchimento roxo */
+.scene-ach-item.is-done {
+  border-color: var(--cor-primaria);
+  background: var(--cor-card);
+}
+
+/* Não concluídas: esqueleto translúcido, sem cor de conquista */
+.scene-ach-item.is-pending {
+  border-color: var(--cor-borda);
+  background: var(--cor-fundo-alt);
+  opacity: 0.72;
+}
+
+.scene-ach-check,
+.scene-ach-placeholder {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.scene-ach-check {
+  background: var(--cor-amarelo);
+  color: #ffffff;
+  font-size: 0.64rem;
+  line-height: 1;
+}
+
+.scene-ach-check i {
+  line-height: 1;
+}
+
+.scene-ach-placeholder {
+  background: var(--cor-trilho);
+}
+
+.scene-ach-lines {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.scene-ach-lines .mini-skeleton {
+  height: 5px;
+  background: var(--cor-trilho);
+  opacity: 1;
+}
+
+.scene-ach-lines .mini-skeleton:last-child {
+  height: 5px;
+  opacity: 0.55;
+}
+
+.scene-ach-item.is-pending .scene-ach-lines .mini-skeleton {
+  background: var(--cor-trilho);
+  opacity: 0.9;
+}
+
+.scene-ach-item.is-pending .scene-ach-lines .mini-skeleton:last-child {
+  opacity: 0.6;
+}
+
+/* =====================================================================
+   BLOCO 4 — SOBRE NÓS (2 colunas: mascote4 à esquerda, texto à direita)
+   ===================================================================== */
+.about-section {
+  padding-top: clamp(52px, 6.5vw, 88px);
+  /* Folga enxuta abaixo do texto/mascote: aproxima a chamada final */
+  padding-bottom: clamp(4px, 1vw, 12px);
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-narrative {
+  min-width: 0;
+}
+
+.about-title {
+  margin: 0 0 16px;
+  color: var(--cor-roxo-titulo);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.about-narrative p {
+  margin: 0;
+  color: var(--cor-texto);
+  font-size: clamp(1.04rem, 1.15vw, 1.16rem);
+  font-weight: 500;
   line-height: 1.75;
 }
 
-.about-card p:last-child {
-  margin-bottom: 0;
+.about-narrative p + p {
+  margin-top: 16px;
 }
 
-.about-card p strong {
+.about-narrative strong {
   color: var(--cor-texto);
+  font-weight: 800;
+}
+
+/* Coluna do mascote: sem caixa/card, só a imagem em destaque.
+   No desktop ocupa a primeira coluna (esquerda) via order; no mobile
+   o order é restaurado para manter o texto primeiro no empilhamento. */
+.about-mascot-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  order: -1;
+}
+
+/* Mascote em destaque na coluna esquerda, na mesma faixa de altura
+   das demais ilustrações da landing (hero/praticar), com flutuação
+   suave desligada em reduced motion. */
+.about-mascot {
+  display: block;
+  width: clamp(250px, 23vw, 330px);
+  max-width: 100%;
+  height: auto;
+  max-height: 400px;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  animation: about-mascot-float 6s ease-in-out infinite;
+}
+
+@keyframes about-mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 /* =====================================================================
-   CATEGORIAS — cards flat, sem sombra
+   CATEGORIAS — pílulas maiores, faixa centralizada com presença
    ===================================================================== */
-.cat-showcase-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(14px, 2vw, 20px);
+.categories {
+  /* Mais respiro vertical separando a faixa de pílulas do bloco anterior */
+  padding-top: clamp(52px, 7vw, 92px);
+  /* Folga antes da linha divisória de "Conheça a Plataforma" */
+  padding-bottom: clamp(40px, 5.5vw, 64px);
 }
 
-.cat-tile {
-  --tile-cor: var(--cor-primaria);
-  --tile-tint: rgba(124, 58, 237, 0.1);
+.categories .section-head {
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+/* Separador flat e sutil logo abaixo de "Categorias disponíveis" */
+.categories .section-head::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 999px;
+  background: var(--cor-borda);
+  opacity: 0.75;
+}
+
+.cat-pills {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 22px 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-pill {
+  --pill-cor: var(--cor-primaria-texto);
+  --pill-tint: rgba(124, 58, 237, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 12px 24px 12px 14px;
+  border-radius: 18px;
+  border: var(--largura-borda) solid var(--cor-borda);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--cor-borda-forte);
   background: var(--cor-card);
-  border: 1px solid #E5E7EB;
-  border-radius: 16px;
-  box-shadow: none !important;
-  cursor: default;
-  transition: border-color 0.2s ease;
+  color: var(--cor-texto);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.cat-tile:hover {
-  border-color: var(--tile-cor);
+/* Elevação tátil: borda na cor da categoria e fundo neutro */
+.cat-pill:hover {
+  border-color: var(--pill-cor);
+  border-bottom-color: var(--pill-cor);
+  transform: translateY(-2px);
 }
 
-.cat-tile-icon {
-  width: 48px;
-  height: 48px;
+.cat-pill:active {
+  transform: translateY(1px);
+  border-bottom-width: 1px;
+}
+
+.cat-pill-icon {
   display: grid;
   place-items: center;
-  margin-bottom: 10px;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
   border-radius: 14px;
-  background: var(--tile-tint);
-  color: var(--tile-cor);
-  font-size: 1.3rem;
+  background: var(--pill-tint);
+  color: var(--pill-cor);
+  font-size: 1.1rem;
 }
 
-.cat-tile strong {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: var(--cor-texto);
+/* Cores originais de identificação de cada categoria (as mesmas do Sinalário) */
+.cat-pill--redes {
+  --pill-cor: #10b981;
+  --pill-tint: rgba(16, 185, 129, 0.12);
 }
 
-.cat-tile small {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--cor-texto-suave);
+.cat-pill--programacao {
+  --pill-cor: #f59e0b;
+  --pill-tint: rgba(245, 158, 11, 0.14);
 }
 
-.cat-tile.cat-redes {
-  --tile-cor: #10b981;
-  --tile-tint: rgba(16, 185, 129, 0.12);
+.cat-pill--eletricidade {
+  --pill-cor: #ef4444;
+  --pill-tint: rgba(239, 68, 68, 0.12);
 }
 
-.cat-tile.cat-programacao {
-  --tile-cor: #f59e0b;
-  --tile-tint: rgba(245, 158, 11, 0.14);
+.cat-pill--hardware {
+  --pill-cor: #8b5cf6;
+  --pill-tint: rgba(139, 92, 246, 0.12);
 }
 
-.cat-tile.cat-eletricidade {
-  --tile-cor: #ef4444;
-  --tile-tint: rgba(239, 68, 68, 0.12);
-}
-
-.cat-tile.cat-hardware {
-  --tile-cor: #8b5cf6;
-  --tile-tint: rgba(139, 92, 246, 0.12);
-}
-
-.cat-tile.cat-software {
-  --tile-cor: #2e86de;
-  --tile-tint: rgba(46, 134, 222, 0.12);
+.cat-pill--software {
+  --pill-cor: #2e86de;
+  --pill-tint: rgba(46, 134, 222, 0.12);
 }
 
 /* =====================================================================
-   CHAMADA FINAL — TÍTULO/BOTÃO SOBRE A ONDA
-   A seção tem fundo claro; a onda (SVG) usa o gradiente oficial da marca
-   e escala proporcionalmente com a largura (viewBox 1440x320, height:auto).
-   CTA e onda compartilham a mesma célula do grid: a altura da seção é a
-   maior das duas, então em qualquer zoom/celular a onda nunca corta nem
-   fica achatada, e o conteúdo permanece sobre o vale central.
+   CHAMADA FINAL — TÍTULO/BOTÃO + ONDA DECORATIVA NA BASE
+   A onda (SVG) fica absoluta na base da seção, atrás do conteúdo, e usa
+   o gradiente roxo -> rosa/coral -> âmbar da marca.
+   Formato: recorte côncavo/em U largo, com as bordas esquerda e direita
+   subindo bem alto e o centro afundando suavemente sob o texto, sem
+   fechar uma caixa em volta do conteúdo.
    ===================================================================== */
 .final-cta {
-  --cta-folga-vale: clamp(56px, 10vw, 180px);
   position: relative;
-  isolation: isolate;
-  display: grid;
+  overflow: hidden;
   width: 100%;
-  margin-top: clamp(56px, 8vw, 104px);
-  padding: 0;
+  margin-top: 0;
   background: var(--cor-fundo);
   color: var(--cor-texto);
-  overflow: hidden;
   scroll-margin-top: 12px;
 }
 
-.cta-inner,
-.cta-wave {
-  grid-area: 1 / 1;
-}
-
-/* A onda ocupa toda a largura, encostada na base, mantendo a proporção do viewBox */
-.cta-wave {
-  position: relative;
-  z-index: 0;
-  align-self: end;
-  display: block;
-  width: 100%;
-  margin-bottom: -1px;
-  line-height: 0;
-  pointer-events: none;
-}
-
-.cta-wave svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1440 / 320;
-}
-
-/* CTA sobre o vale central, com folga proporcional acima da base */
 .cta-inner {
   position: relative;
-  z-index: 1;
-  align-self: end;
-  justify-self: center;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 28px);
-  width: min(92%, 640px);
-  margin: 0;
-  padding: 0 0 var(--cta-folga-vale);
   text-align: center;
+  gap: clamp(18px, 2.5vw, 28px);
+  width: min(92%, 680px);
+  min-width: 0;
+  margin: 0 auto;
+  /* Respiro limpo acima do <h2> sem o vão antigo entre as seções */
+  padding-top: clamp(28px, 3.5vw, 52px);
+  /* Bloco descido para ficar dentro do recorte central: a folga inferior
+     mantém h2 + botão acima do fundo do vale e longe das curvas laterais
+     em qualquer largura/zoom. */
+  padding-bottom: clamp(150px, 15vw, 210px);
+}
+
+.onda-final-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(190px, 28vw, 340px);
+  z-index: 1;
+  pointer-events: none;
+  display: block;
 }
 
 .cta-inner h2 {
+  position: relative;
+  z-index: 2;
   margin: 0;
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  max-width: 100%;
+  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
   line-height: 1.2;
   color: var(--cor-titulo);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 /* Botão roxo com acabamento tátil 3D, sobre o vale claro */
 .btn-cta {
-  font-size: 1.05rem;
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  font-size: clamp(1.05rem, 1.15vw, 1.14rem);
   font-weight: 800;
   padding: 14px 30px;
   border-radius: 12px;
@@ -837,20 +2878,22 @@
   border-bottom-color: #4c1d95;
 }
 
-/* =====================================================================
-   RESPONSIVO
-   ===================================================================== */
-@media (max-width: 1180px) {
-  .cat-showcase-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Mobile: onda proporcional ao viewport (sem estourar a largura) e folga
+   inferior que mantém o bloco acima do fundo do vale e das curvas laterais,
+   inclusive no zoom. */
+@media (max-width: 768px) {
+  .cta-inner {
+    padding-bottom: clamp(170px, 30vw, 220px);
   }
 
-  /* 5 cards: 3 na primeira linha e 2 na segunda */
-  .stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .onda-final-svg {
+    height: clamp(180px, 40vw, 250px);
   }
 }
 
+/* =====================================================================
+   RESPONSIVO
+   ===================================================================== */
 @media (max-width: 900px) {
   .hero {
     padding: 36px 20px 56px;
@@ -864,79 +2907,138 @@
 
   .hero-media {
     order: 2;
+    margin-left: 0;
   }
 
   .mascot-stage {
     width: min(100%, 380px);
+    max-width: 380px;
+  }
+
+  /* Em coluna única, aproxima o balão do mascote proporcionalmente */
+  .mascot-bubble--estudar {
+    margin-right: clamp(-110px, -13.8vw, -42px);
   }
 
   .mascot-slot {
-    width: 63%;
-    max-width: 260px;
-  }
-
-  /* Player e mascote empilhados em telas estreitas (mascote centralizado) */
-  .video-feature {
-    grid-template-columns: 1fr;
-    gap: 26px;
-  }
-
-  .video-mascot-img {
-    max-width: 225px;
-    max-height: 275px;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 61%;
+    max-width: 252px;
   }
 }
 
 @media (max-width: 760px) {
-  .cat-showcase-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Pilares empilhados dentro do mesmo container */
+  .pillars-panel {
+    padding: 24px 22px;
+    border-radius: 20px;
   }
 
-  /* Card "Quem somos?": card clean com respiro menor em telas estreitas */
-  .about-card {
-    padding: 24px 22px;
-    border-radius: 18px;
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pillar {
+    padding: 0;
+  }
+
+  .pillar + .pillar {
+    padding-top: 24px;
+    border-left: 0;
+    border-top: var(--largura-borda) solid var(--cor-borda);
+  }
+
+  .pillar p {
+    max-width: 46ch;
+  }
+
+  /* Zig-zag vira coluna única: texto primeiro, ilustração depois */
+  .feature-rows {
+    gap: 0;
+  }
+
+  .feature-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  .feature-row:first-child {
+    padding-top: 0;
+  }
+
+  .feature-row:last-child {
+    padding-bottom: 0;
+  }
+
+  .feature-row--reverse .feature-copy,
+  .feature-row--reverse .feature-art {
+    order: initial;
+  }
+
+  .feature-copy {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Acompanha a mesma coluna do texto no layout em coluna única */
+  .what-section .section-head {
+    max-width: 560px;
+  }
+
+  .feature-art {
+    max-width: 450px;
   }
 
   .btn-cta {
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .cta-inner {
-    gap: 16px;
+    width: auto;
+    max-width: 100%;
+    padding: 14px 22px;
   }
 
   .cta-inner h2 {
-    font-size: clamp(1.45rem, 5.6vw, 1.95rem);
+    font-size: clamp(1.55rem, 5.8vw, 2.05rem);
   }
 
   .mascot-bubble {
     padding: 8px 13px;
     font-size: 0.82rem;
   }
-}
 
-@media (max-width: 600px) {
-  .stats-grid {
-    grid-template-columns: 1fr;
+  /* Balão em duas linhas no mobile, com o mascote centralizado */
+  .mascot-bubble--estudar {
+    white-space: normal;
+    width: min-content;
+    max-width: 100%;
+    margin-right: -90px;
+    text-align: left;
+    line-height: 1.15;
   }
 
-  .video-mascot-img {
-    max-width: 170px;
-    max-height: 230px;
+  /* Mascote centralizado e um pouco menor em telas pequenas */
+  .mascot-slot {
+    width: 58%;
+    max-width: 236px;
+  }
+
+  /* "Oi!" mais perto da cabeça/mão do mascote, sem cortar nas bordas */
+  .mascot-bubble--oi {
+    top: 30%;
+    right: 14%;
+  }
+
+  .mascot-bubble--oi .mascot-bubble-tail {
+    bottom: -9px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .cat-pills {
+    gap: 12px;
   }
 }
 
 @media (max-width: 460px) {
-  .cat-showcase-grid {
-    grid-template-columns: 1fr;
-  }
-
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -947,39 +3049,271 @@
   }
 
   .mascot-slot {
-    width: 60%;
-    max-width: 230px;
+    width: 56%;
+    max-width: 212px;
   }
 
   .mascot-bubble--oi {
-    top: 23%;
-    right: 8%;
+    top: 27%;
+    right: 12%;
   }
 
-  .mascot-bubble--bora {
-    bottom: 2%;
-    left: 0;
+  .mascot-bubble--oi .mascot-bubble-tail {
+    bottom: -8px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .mascot-bubble--estudar {
+    padding: 7px 11px;
+    font-size: 0.78rem;
+    margin-right: -80px;
+  }
+
+  .pillar-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    font-size: 1.5rem;
+  }
+
+  .pillar h3 {
+    font-size: 1.04rem;
+  }
+
+  .cat-pills {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    gap: 12px;
+  }
+
+  .cat-pill {
+    width: 100%;
+    min-height: 64px;
+    padding: 10px 18px 10px 12px;
+    font-size: 1rem;
+  }
+
+  .cat-pill-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+
+  .feature-art {
+    max-width: 100%;
+  }
+
+  .scene {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    gap: 10px;
+  }
+
+  .scene-bubble--a,
+  .scene-bubble--b,
+  .scene-search,
+  .scene-term,
+  .scene-tags {
+    justify-self: stretch;
+  }
+
+  .scene--sinalario {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .scene--sinalario .scene-bubble,
+  .scene--sinalario .scene-search,
+  .scene--sinalario .scene-bubble--b,
+  .scene--sinalario .scene-term {
+    justify-self: stretch;
+  }
+
+  .scene-stage {
+    --praticar-deco-col: 48px;
+    --praticar-deco-row: 32px;
+    --praticar-zigzag-out: 4px;
+    --praticar-zigzag-in: 1px;
+    column-gap: 8px;
+  }
+
+  .scene--praticar .scene-mascot img {
+    max-width: min(100%, 200px);
+    max-height: 270px;
+  }
+
+  .scene-stars {
+    max-width: 280px;
+  }
+
+  .scene-star {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  .scene-spark {
+    width: 32px;
+    height: 32px;
+    font-size: 0.74rem;
+  }
+
+  .scene-forma {
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+
+  .scene-forma.forma-a {
+    padding-top: 9px;
+  }
+
+  .scene-mascot {
+    min-height: 220px;
+  }
+
+  .scene-mascot img {
+    max-width: min(100%, 200px);
+    max-height: 270px;
+  }
+
+  .scene--progresso {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "perfil"
+      "streak"
+      "palco"
+      "overall"
+      "acesso";
+  }
+
+  .scene-overall {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .scene-trophy-img {
+    width: clamp(128px, 55vw, 180px);
+  }
+
+  .scene-progresso-palco {
+    /* Palco mais estreito no celular: recuos proporcionais menores para
+       a órbita em arco continuar coesa ao redor do troféu maior, com as
+       bolinhas afastadas da imagem e sem estourar a largura da tela. */
+    --orbita-meio: 1%;
+    --orbita-arco: 3%;
+    min-height: 232px;
+  }
+
+  .scene-orb {
+    width: 34px;
+    height: 34px;
+    font-size: 0.82rem;
+  }
+
+  /* Acompanha o diâmetro menor das bolinhas no celular (34px) */
+  .scene-orb--historico,
+  .scene-orb--ofensiva {
+    top: calc(50% - 17px);
+  }
+
+  /* Conquistas: grade de 5 itens permanece horizontal, só mais compacta */
+  .scene-ach-body {
+    gap: 5px;
+    padding: 8px 9px 9px;
+  }
+
+  .scene-ach-item {
+    gap: 5px;
+    padding: 6px 4px;
+    border-radius: 8px;
+  }
+
+  .scene-ach-check,
+  .scene-ach-placeholder {
+    width: 20px;
+    height: 20px;
+  }
+
+  .scene-ach-check {
+    font-size: 0.58rem;
+  }
+}
+
+/* Sobre nós: empilha em coluna única antes de espremer as duas colunas */
+@media (max-width: 860px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(22px, 4vw, 30px);
+  }
+
+  /* No empilhamento, texto primeiro e mascote depois */
+  .about-mascot-col {
+    order: initial;
+  }
+
+  .about-mascot {
+    max-width: 210px;
+  }
+}
+
+/* Mobile estreito: mascote proporcional sem estourar a largura */
+@media (max-width: 560px) {
+  .about-mascot {
+    max-width: 190px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rotator,
-  .hero-word {
-    transition: none;
-  }
-
-  .stat-card,
-  .cat-tile {
+  .hero-word,
+  .cat-pill,
+  .feature-cta span {
     transition: none;
   }
 
   .hero::before,
   .hero-scroll-hint,
+  .hero-scroll-hint svg,
   .mascot-ring--outer,
-  .mascot-ring--middle,
   .mascot-bubble--oi,
-  .mascot-bubble--bora,
-  .video-mascot-img {
+  .mascot-bubble--estudar,
+  .scene-el,
+  .scene-spark,
+  .scene-mascot,
+  .scene-trophy,
+  .scene-orb {
     animation: none;
+  }
+
+  /* Mascote do "Sobre nós": estático, sem flutuação nem deslocamento */
+  .about-mascot {
+    animation: none;
+    transform: none;
+  }
+
+  /* Shimmer da barra de progresso geral desligado */
+  .scene-overall-bar > span::after {
+    animation: none;
+  }
+
+  /* As bolinhas/formas e o balão do Praticar também são desligados */
+  .scene--praticar .scene-spark,
+  .scene--praticar .scene-forma,
+  .scene--praticar .scene-question {
+    animation: none;
+  }
+
+  /* Rolagem automática do menu simulado e bolinhas decorativas */
+  .mini-sinalario-menu-track,
+  .mini-sinalario-dot {
+    animation: none;
+  }
+
+  .mini-sinalario-menu-track {
+    will-change: auto;
   }
 }

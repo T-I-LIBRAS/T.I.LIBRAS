@@ -13,7 +13,7 @@ O servidor Node/Express entrega as páginas, os arquivos estáticos e uma API RE
 * Cadastro, login e logout (sessão por cookie `httpOnly` com JWT)
 * **LGPD**: o cadastro exige o aceite dos Termos de Uso e da Política de Privacidade (checkbox obrigatório, com data do consentimento gravada no banco) e há uma página pública `/termos.html`
 * **Exclusão de conta**: no perfil, o usuário apaga a própria conta (confirmando a senha). O progresso e as conquistas são apagados junto
-* **Sinalário**: consulta dos termos por categoria (Hardware, Software, Programação, Redes e Eletricidade), com busca, vídeo do sinal, definição e exemplos
+* **Sinalário**: consulta dos termos por categoria (Hardware, Software, Programação, Eletricidade e Redes e Internet), com busca, vídeo do sinal, definição e exemplos
 * **Praticar**: quiz prático por categoria
 * **Quiz interativo**: perguntas com vídeo do sinal
 * Termos favoritos
